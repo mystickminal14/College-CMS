@@ -38,6 +38,7 @@ const AboutUniversity = lazy(() => import("../website/pages/about-university/Abo
 const Infrastructure = lazy(() => import("../website/pages/infrastructure/Infrastructure"));
 const NewsPageWeb = lazy(() => import("../website/pages/news/News"));
 const ICTScholarship = lazy(() => import("../website/pages/admission/IctScholarship"));
+const LbefShield = lazy(() => import("../website/pages/lbef-shield/LbefShield"));
 const PaymentModes = lazy(() => import("../website/pages/payment-modes/PaymentModes"));
 const AlumniSpeaks = lazy(() => import("../website/pages/alumni-speaks/AlumniSpeaks"));
 const StudentAccess = lazy(() => import("../website/pages/StudentAccess/StudentAccess"));
@@ -226,6 +227,7 @@ export const websiteRoutes = [
         element: <MeritScholarship />,
       },
       { path: "ictregistration", element: <ICTRegistration /> },
+      { path: "lbef-shield", element: <LbefShield /> },
       { path: "vacancy", element: <VacancyWeb /> },
       { path: "vacancy/:id", element: <VacancyDetailWeb /> },
 
