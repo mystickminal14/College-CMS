@@ -575,7 +575,12 @@ export function NavBar() {
                                       {sub.dropdown?.map((nested) => (
                                         <button
                                           key={nested.name}
-                                          onClick={nested.onClick}
+                                          onClick={() => {
+                                            if (nested.disabled) return;
+                                            if (nested.onClick) nested.onClick();
+                                            else if (nested.link) navigate(nested.link);
+                                            setMobileOpen(false);
+                                          }}
                                           disabled={nested.disabled}
                                           className={`flex items-start gap-2 py-2 pl-8 w-full text-left ${nested.disabled ? "opacity-50 cursor-not-allowed" : ""
                                             }`}
