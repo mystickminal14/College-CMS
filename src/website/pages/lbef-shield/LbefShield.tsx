@@ -754,7 +754,7 @@ const LbefShield = () => {
 				<div className="w-full bg-white px-4 sm:px-6 lg:px-8 py-6">
 					<img
 						src={banner}
-						alt="LBEF EDU Shield – More than insurance. A support system for students."
+						alt="LBEF EduShield – Secure today. Evolve tomorrow. More than insurance. A support system for students."
 						className="w-full max-w-6xl mx-auto h-auto block rounded-xl"
 					/>
 				</div>
