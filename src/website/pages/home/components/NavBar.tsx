@@ -179,7 +179,7 @@ export function NavBar() {
         { name: "Downloads", link: "/downloads" },
         { name: "Notice Board", link: "/notice" },
         { name: "Student Access", link: "/online-libraries" },
-        { name: "LBEF Shield", link: "/lbef-shield" },
+        { name: "LBEF EduShield", link: "/lbef-edushield" },
         { name: "Contact List", link: "/contact-info" },
         { name: "Fee Planner", link: "/fee-payment-planners" },
         { name: "Payment Modes", link: "/payment-modes" },

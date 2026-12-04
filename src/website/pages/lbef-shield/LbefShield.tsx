@@ -61,7 +61,7 @@ const COVERAGE_OVERVIEW: [string, string][] = [
 	['Hospitalization Expenses', 'Up to Rs. 100,000'],
 	['Caretaker Allowance', 'Rs. 1,000/day, max. 10 days'],
 	['Accidental OPD Expenses', 'Up to Rs. 5,000'],
-	['Education Continuation', 'Up to Rs. 100,000'],
+	['Education Continuation', 'Up to Rs. 100,000 + Tuition Fee Waiver'],
 	['Uniform & Educational Materials', 'Up to Rs. 10,000'],
 	['Bicycle Accidental Damage', 'Up to Rs. 10,000'],
 	['School Property Damage Liability', 'Up to Rs. 20,000'],
@@ -172,7 +172,7 @@ const BENEFITS: Benefit[] = [
 		body: (
 			<>
 				<p className="text-gray-700">
-					A serious illness can create considerable financial and emotional pressure on a family. LBEF Shield
+					A serious illness can create considerable financial and emotional pressure on a family. LBEF EduShield
 					provides a lump-sum benefit upon the first diagnosis of a covered critical illness, subject to policy
 					terms.
 				</p>
@@ -204,7 +204,7 @@ const BENEFITS: Benefit[] = [
 		body: (
 			<>
 				<p className="text-gray-700">
-					LBEF Shield provides reimbursement for reasonable and customary medical expenses incurred for eligible
+					LBEF EduShield provides reimbursement for reasonable and customary medical expenses incurred for eligible
 					hospitalization due to illness or accidental injury during the policy period.
 				</p>
 				<h5 className="font-semibold text-gray-900 mt-5 mb-3">Hospitalization benefit sublimits</h5>
@@ -317,6 +317,18 @@ const BENEFITS: Benefit[] = [
 					Only core tuition fees are included. Hostel fees, transportation, books, uniforms and optional costs
 					are excluded from the definition of tuition fees. No waiting period applies to this benefit.
 				</Note>
+				<div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-5">
+					<p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+						Additional Support from LBEF
+					</p>
+					<h5 className="text-lg font-bold text-gray-900 mt-1">Tuition Fee Waiver</h5>
+					<p className="text-gray-700 mt-2 leading-relaxed">
+						In addition to the insurance coverage, LBEF provides institutional support by waiving the
+						student's remaining college tuition fees in the event of the accidental death or permanent
+						partial disability of their declared fee-paying parent or legal guardian. The waiver is effective
+						from the date of the incident, while applicable university fees remain payable by the student.
+					</p>
+				</div>
 			</>
 		),
 	},
@@ -402,14 +414,20 @@ const BENEFITS: Benefit[] = [
 ];
 
 const ELIGIBILITY: [string, string][] = [
-	['Age', '3 years to 40 years'],
-	['Student status', 'Student enrolled under the insured educational institution/group policy'],
-	['Minimum group size', '25 students'],
-	['Policy period', '1 year'],
+	['Student Status', 'Student must be enrolled at LBEF and included in the insurance policy schedule.'],
+	['Age Limit', 'Up to 40 years at the time of enrollment.'],
 	[
-		'Institution type',
-		'Educational institutions, including schools, colleges, universities, hostels and boarding schools',
+		'Declared Parent/Guardian',
+		'Must be registered at the time of insurance and declared as the fee-paying parent or legal guardian.',
 	],
+	['Enrollment', 'Student must be included in the insurance policy schedule.'],
+	['Policy Duration', 'Coverage is valid for the specified policy period of one year.'],
+];
+
+const ADDITIONAL_ELIGIBILITY = [
+	'Only one declared parent or legal guardian is permitted per student under the policy.',
+	"The declared parent or legal guardian must be responsible for the student's educational expenses.",
+	'Coverage is subject to the applicable policy commencement and expiry dates.',
 ];
 
 const EXCLUSIONS = [
@@ -436,17 +454,22 @@ const EXCLUSIONS = [
 
 const WAITING_PERIODS: [string, string][] = [
 	['Critical Illness', '90 days'],
-	['Hospitalization due to illness', '15 days'],
-	['Caretaker allowance', '15 days'],
-	['Accidental OPD cover', '15 days'],
-	['Personal accident & accidental injury benefits', 'No waiting period'],
-	['Education continuation benefit', 'No waiting period'],
+	['Hospitalization Due to Illness', '15 days'],
+	['Caretaker Allowance', '15 days'],
+	['Accidental OPD Cover', '15 days'],
+	['Personal Accident & Accidental Injury Benefits', 'No waiting period'],
+	['Education Continuation Benefit', 'No waiting period'],
+];
+
+const DISCLAIMER_DOCS: [string, string][] = [
+	['Click Here – Document 1 (PDF)', '/docs/lbef-edushield/disclaimer-1.pdf'],
+	['Click Here – Document 2 (PDF)', '/docs/lbef-edushield/disclaimer-2.pdf'],
 ];
 
 const CLAIM_STEPS = [
 	{
-		title: 'Notify LBEF / Siddhartha Premier Insurance',
-		text: 'Inform the designated LBEF contact or Siddhartha Premier Insurance Limited about the incident. Claims must be notified within 30 days, as specified in the policy document.',
+		title: 'Notify LBEF Sanjeevani',
+		text: 'Inform LBEF Sanjeevani about the incident. Claims must be notified within 30 days, as specified in the policy document.',
 	},
 	{
 		title: 'Collect the Required Documents',
@@ -454,7 +477,7 @@ const CLAIM_STEPS = [
 	},
 	{
 		title: 'Submit Your Claim',
-		text: 'Submit the completed claim documents to the designated LBEF support contact or the insurance company as instructed.',
+		text: 'Submit the completed claim form and all required supporting documents to LBEF Sanjeevani for further processing.',
 	},
 	{
 		title: 'Claim Verification',
@@ -580,20 +603,20 @@ const TERMS: [string, string][] = [
 
 const FAQS: [string, string][] = [
 	[
-		'What is LBEF Shield?',
-		'LBEF Shield is a student-focused insurance protection initiative offered by LBEF in partnership with Siddhartha Premier Insurance Limited. It provides eligible students with financial protection against covered accidents, specified critical illnesses, hospitalization and other insured risks.',
+		'What is LBEF EduShield?',
+		'LBEF EduShield is a student-focused insurance protection initiative offered by LBEF in partnership with Siddhartha Premier Insurance Limited. It provides eligible students with financial protection against covered accidents, specified critical illnesses, hospitalization and other insured risks.',
 	],
 	[
 		'Who is eligible?',
 		'Students officially admitted to LBEF, up to the age of 40 years, along with their declared parents or legal guardians, are eligible for coverage under the applicable group insurance policy, subject to policy requirements.',
 	],
 	[
-		'What does LBEF Shield cover?',
-		'LBEF Shield includes accidental death and permanent disability, specified critical illnesses, hospitalization, caretaker allowance, accidental OPD medical expenses, education continuation, accidental damage to educational materials and bicycles, school property damage liability and emergency ambulance expenses, subject to the applicable policy conditions.',
+		'What does LBEF EduShield cover?',
+		'LBEF EduShield includes accidental death and permanent disability, specified critical illnesses, hospitalization, caretaker allowance, accidental OPD medical expenses, education continuation, accidental damage to educational materials and bicycles, school property damage liability and emergency ambulance expenses, subject to the applicable policy conditions.',
 	],
 	[
 		'How can I claim insurance?',
-		'Notify LBEF or Siddhartha Premier Insurance Limited within 30 days of the incident, as specified in the policy. Collect the required documents and submit them through the designated claim submission process. The insurer will review and assess the claim.',
+		'Notify LBEF Sanjeevani and submit the completed claim form with all required documents within 30 days of the incident. LBEF Sanjeevani will forward them to SPIL for claim verification and settlement as per policy terms and conditions.',
 	],
 	[
 		'Do I need original medical bills?',
@@ -601,7 +624,7 @@ const FAQS: [string, string][] = [
 	],
 	[
 		'Can I visit any hospital?',
-		'The policy document does not specify a hospital network restriction for hospitalization reimbursement. However, hospitalization claims are subject to policy conditions. Please confirm the requirements with LBEF or Siddhartha Premier Insurance Limited before planned treatment whenever possible.',
+		'Yes, you may visit any hospital for treatment, subject to the coverage limits and policy terms and conditions.',
 	],
 	[
 		'Is every illness covered?',
@@ -613,11 +636,11 @@ const FAQS: [string, string][] = [
 	],
 	[
 		'How can I track my claim?',
-		"Contact LBEF's designated insurance support team or Siddhartha Premier Insurance Limited with your claim reference number and student details to request an update.",
+		'For claim status updates, please contact LBEF Sanjeevani or reach SPIL at 01-5329617 / 9851014898 for assistance.',
 	],
 	[
 		'Who should I contact?',
-		"Students and parents can contact LBEF's designated student insurance support team for guidance regarding coverage, claim submission, required documents and communication with Siddhartha Premier Insurance Limited.",
+		'For insurance claim-related assistance and support, students may contact LBEF Sanjeevani. Claim assessment and settlement are handled directly by Siddhartha Premier Insurance Limited (SPIL) in accordance with the policy terms and conditions.',
 	],
 ];
 
@@ -727,6 +750,7 @@ const NAV = [
 	['overview', 'Overview'],
 	['coverage', 'Coverage'],
 	['eligibility', 'Eligibility'],
+	['waiting-periods', 'Waiting Periods'],
 	['exclusions', 'Exclusions'],
 	['claims', 'How to Claim'],
 	['terms', 'Terms'],
@@ -744,9 +768,9 @@ const LbefShield = () => {
 	return (
 		<>
 			<Seo
-				title="LBEF Shield – Student Insurance | LBEF College Nepal"
-				description="LBEF Shield is a student insurance initiative by LBEF in collaboration with Siddhartha Premier Insurance Limited, providing financial protection against accidents, critical illness, hospitalization and more."
-				url={`${APP_URL}/lbef-shield`}
+				title="LBEF EduShield – Student Insurance | LBEF College Nepal"
+				description="LBEF EduShield is a student insurance initiative by LBEF in collaboration with Siddhartha Premier Insurance Limited, providing financial protection against accidents, critical illness, hospitalization and more."
+				url={`${APP_URL}/lbef-edushield`}
 			/>
 
 			<div className="bg-gray-50">
@@ -778,9 +802,9 @@ const LbefShield = () => {
 				<Section id="overview">
 					<div className="grid md:grid-cols-5 gap-10 items-center">
 						<div className="md:col-span-3">
-							<SectionHeading kicker="About the initiative" title="What is LBEF Shield?" />
+							<SectionHeading kicker="About the initiative" title="What is LBEF EduShield?" />
 							<p className="text-gray-700 leading-relaxed text-lg">
-								LBEF Shield is a student insurance initiative introduced by Lord Buddha Education Foundation
+								LBEF EduShield is a student insurance initiative introduced by Lord Buddha Education Foundation
 								(LBEF) in collaboration with <strong>Siddhartha Premier Insurance Limited (SPIL)</strong>,
 								designed to provide financial protection to students and their families against specified
 								unforeseen risks.
@@ -788,7 +812,7 @@ const LbefShield = () => {
 							<p className="text-gray-700 leading-relaxed mt-4">
 								Through this initiative, LBEF aims to support students and their families by helping reduce
 								the financial burden associated with eligible insured events, according to the applicable
-								insurance policy terms and conditions. LBEF Shield reflects LBEF's commitment to student
+								insurance policy terms and conditions. LBEF EduShield reflects LBEF's commitment to student
 								wellbeing, safety and a supportive learning environment, helping students focus on their
 								education with greater peace of mind.
 							</p>
@@ -807,14 +831,43 @@ const LbefShield = () => {
 							))}
 						</div>
 					</div>
+
+					<div
+						id="disclaimer"
+						className="scroll-mt-28 mt-10 bg-white border border-gray-200 border-l-4 border-l-red-600 rounded-r-xl p-6"
+					>
+						<h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+							<AlertCircle className="w-5 h-5 text-red-600" /> Disclaimer
+						</h3>
+						<p className="text-gray-700 leading-relaxed">
+							LBEF College pays the insurance premium to Siddhartha Premier Insurance Limited (SPIL) on
+							behalf of its students under the SPIL Vidyarthi Surakshya Policy. LBEF College has no
+							involvement or responsibility in the claim assessment or settlement process, which is handled
+							directly by SPIL in accordance with the policy terms and conditions.
+						</p>
+						<p className="text-gray-700 mt-3">For further information, please refer to:</p>
+						<div className="flex flex-wrap gap-3 mt-3">
+							{DISCLAIMER_DOCS.map(([label, href]) => (
+								<a
+									key={href}
+									href={href}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-full transition"
+								>
+									<FileText className="w-4 h-4" /> {label}
+								</a>
+							))}
+						</div>
+					</div>
 				</Section>
 
 				{/* 2. Why it matters */}
 				<Section className="bg-white">
 					<SectionHeading
-						kicker="Why LBEF Shield matters"
+						kicker="Why LBEF EduShield matters"
 						title="More than insurance. A support system for students."
-						sub="Unexpected accidents, medical emergencies, and serious illnesses can create financial uncertainty and disrupt a student's education. LBEF Shield reflects our commitment to student wellbeing by offering financial support during unforeseen circumstances, helping students stay focused on their educational journey."
+						sub="Unexpected accidents, medical emergencies, and serious illnesses can create financial uncertainty and disrupt a student's education. LBEF EduShield reflects our commitment to student wellbeing by offering financial support during unforeseen circumstances, helping students stay focused on their educational journey."
 					/>
 					<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
 						{PILLARS.map(({ icon: Icon, title, text }) => (
@@ -832,9 +885,9 @@ const LbefShield = () => {
 				{/* 3. Coverage overview */}
 				<Section id="coverage">
 					<SectionHeading
-						kicker="What your LBEF Shield covers"
+						kicker="What your LBEF EduShield covers"
 						title="A range of benefits designed to support students"
-						sub="LBEF Shield offers multiple insurance coverage designed to provide financial support against different unexpected situations."
+						sub="LBEF EduShield offers multiple insurance coverage designed to provide financial support against different unexpected situations."
 					/>
 					<KeyValueTable head={['Coverage', 'Coverage limit']} rows={COVERAGE_OVERVIEW} />
 					<Note>
@@ -860,10 +913,12 @@ const LbefShield = () => {
 				<Section id="eligibility" className="bg-white">
 					<SectionHeading
 						kicker="Eligibility criteria"
-						title="Who is eligible for LBEF Shield?"
-						sub="LBEF Shield is designed for students enrolled under the applicable group insurance arrangement."
+						title="Who is eligible for LBEF EduShield?"
+						sub="LBEF EduShield is designed for students enrolled under the applicable group insurance arrangement."
 					/>
-					<KeyValueTable head={['Criteria', 'Details']} rows={ELIGIBILITY} />
+					<KeyValueTable head={['Criteria', 'Eligibility requirements']} rows={ELIGIBILITY} />
+					<h3 className="text-lg font-semibold text-gray-900 mt-8">Additional eligibility conditions</h3>
+					<List items={ADDITIONAL_ELIGIBILITY} />
 					<Note>
 						The final eligibility of an individual student is subject to enrollment and inclusion in the policy
 						schedule issued by the insurer.
@@ -887,53 +942,56 @@ const LbefShield = () => {
 					</p>
 				</Section>
 
-				{/* 6. Exclusions */}
-				<Section id="exclusions">
+				{/* 6. Waiting periods */}
+				<Section id="waiting-periods">
+					<SectionHeading
+						kicker="Waiting periods"
+						title="Waiting Periods"
+						sub="The waiting period starts from the date your insurance coverage begins. You can access each benefit only after completing its specified waiting period."
+					/>
+					<KeyValueTable head={['Benefit', 'Waiting Period']} rows={WAITING_PERIODS} />
+					<Note>
+						<span className="font-semibold">Note:</span> Benefits with no waiting period are available from the
+						start of your insurance coverage, subject to the applicable terms and conditions.
+					</Note>
+				</Section>
+
+				{/* 7. Exclusions */}
+				<Section id="exclusions" className="bg-white">
 					<SectionHeading
 						kicker="Exclusions & limitations"
 						title="What is not covered?"
 						sub="Insurance coverage is subject to exclusions, waiting periods, deductibles, sublimits and other policy conditions."
 					/>
-					<div className="grid lg:grid-cols-5 gap-8">
-						<div className="lg:col-span-3 bg-white border border-gray-200 rounded-xl p-6">
-							<h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-								<AlertCircle className="w-5 h-5 text-red-600" /> Major exclusions include
-							</h3>
-							<ul className="space-y-2.5">
-								{EXCLUSIONS.map((e) => (
-									<li key={e} className="flex gap-2 text-gray-700 text-sm leading-relaxed">
-										<span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-2" />
-										<span>{e}</span>
-									</li>
-								))}
-							</ul>
-							<p className="text-sm text-gray-500 mt-5">
-								For the complete list of exclusions and limitations, please refer to the official insurance
-								policy document.
-							</p>
-						</div>
-						<div className="lg:col-span-2">
-							<h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-								<Clock className="w-5 h-5 text-blue-600" /> Waiting periods
-							</h3>
-							<KeyValueTable head={['Benefit', 'Waiting period']} rows={WAITING_PERIODS} />
-							<p className="text-sm text-gray-500 mt-3">
-								Waiting periods are counted from the policy commencement date.
-							</p>
-						</div>
+					<div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
+						<h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+							<AlertCircle className="w-5 h-5 text-red-600" /> Major exclusions include
+						</h3>
+						<ul className="grid md:grid-cols-2 gap-x-8 gap-y-2.5">
+							{EXCLUSIONS.map((e) => (
+								<li key={e} className="flex gap-2 text-gray-700 text-sm leading-relaxed">
+									<span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-2" />
+									<span>{e}</span>
+								</li>
+							))}
+						</ul>
+						<p className="text-sm text-gray-500 mt-5">
+							For the complete list of exclusions and limitations, please refer to the official insurance
+							policy document.
+						</p>
 					</div>
 				</Section>
 
-				{/* 7. How to claim */}
-				<Section id="claims" className="bg-white">
+				{/* 8. How to claim */}
+				<Section id="claims">
 					<SectionHeading
 						kicker="How to claim insurance reimbursement"
 						title="A simple step-by-step claim process"
-						sub="If a student experiences an event covered by LBEF Shield, the student or parent can initiate the reimbursement process with the assistance of LBEF's student support team."
+						sub="If a student experiences an event covered by LBEF EduShield, the student or parent can initiate the reimbursement process with the assistance of LBEF's student support team."
 					/>
 					<ol className="grid md:grid-cols-5 gap-5">
 						{CLAIM_STEPS.map((s, i) => (
-							<li key={s.title} className="relative bg-gray-50 border border-gray-200 rounded-xl p-5">
+							<li key={s.title} className="relative bg-white border border-gray-200 rounded-xl p-5">
 								<span className="w-9 h-9 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-3">
 									{i + 1}
 								</span>
@@ -948,7 +1006,7 @@ const LbefShield = () => {
 						required documentation and will be assessed according to the insurer's policy terms.
 					</Note>
 
-					{/* 8. Required documents */}
+					{/* 9. Required documents */}
 					<h3 className="text-xl md:text-2xl font-bold text-gray-900 mt-14 mb-2 flex items-center gap-2">
 						<FileText className="w-6 h-6 text-blue-600" /> Documents you may need for an insurance claim
 					</h3>
@@ -958,7 +1016,7 @@ const LbefShield = () => {
 					</p>
 					<div className="grid md:grid-cols-2 gap-5">
 						{REQUIRED_DOCS.map((d) => (
-							<div key={d.title} className="border border-gray-200 rounded-xl p-6 bg-gray-50">
+							<div key={d.title} className="border border-gray-200 rounded-xl p-6 bg-white">
 								<h4 className="font-semibold text-gray-900">{d.title}</h4>
 								<List items={d.items} />
 							</div>
@@ -969,7 +1027,7 @@ const LbefShield = () => {
 						Insurance Limited may request additional supporting documents during claim assessment.
 					</p>
 
-					{/* 9. Processing time */}
+					{/* 10. Processing time */}
 					<h3 className="text-xl md:text-2xl font-bold text-gray-900 mt-14 mb-4 flex items-center gap-2">
 						<Clock className="w-6 h-6 text-blue-600" /> How long does it take to process a claim?
 					</h3>
@@ -1007,12 +1065,12 @@ const LbefShield = () => {
 					</div>
 				</Section>
 
-				{/* 10. Terms */}
-				<Section id="terms">
+				{/* 11. Terms */}
+				<Section id="terms" className="bg-white">
 					<SectionHeading
 						kicker="Terms & conditions"
-						title="Important terms governing LBEF Shield"
-						sub="All benefits under LBEF Shield are subject to the official insurance policy terms, conditions, definitions, exclusions and limitations. The following conditions apply:"
+						title="Important terms governing LBEF EduShield"
+						sub="All benefits under LBEF EduShield are subject to the official insurance policy terms, conditions, definitions, exclusions and limitations. The following conditions apply:"
 					/>
 					<ol className="grid md:grid-cols-2 gap-x-10 gap-y-5">
 						{TERMS.map(([t, d], i) => (
@@ -1026,9 +1084,9 @@ const LbefShield = () => {
 					</ol>
 				</Section>
 
-				{/* 11. FAQs */}
-				<Section id="faqs" className="bg-white">
-					<SectionHeading kicker="Frequently asked questions" title="LBEF Shield FAQs" />
+				{/* 12. FAQs */}
+				<Section id="faqs">
+					<SectionHeading kicker="Frequently asked questions" title="LBEF EduShield FAQs" />
 					<div className="max-w-4xl">
 						{FAQS.map(([q, a]) => (
 							<FaqItem key={q} q={q} a={a} />
@@ -1036,17 +1094,17 @@ const LbefShield = () => {
 					</div>
 				</Section>
 
-				{/* 12. Contact */}
-				<Section id="contact">
+				{/* 13. Contact */}
+				<Section id="contact" className="bg-white">
 					<SectionHeading
 						kicker="Contact for insurance support"
 						title="We're here to help"
-						sub="Have questions about LBEF Shield, coverage, claim documents or the reimbursement process? Our designated support team is here to guide students and parents through the insurance process."
+						sub="Have questions about LBEF EduShield, coverage, claim documents or the reimbursement process? Our designated support team is here to guide students and parents through the insurance process."
 					/>
 					<div className="grid md:grid-cols-2 gap-6">
 						<div className="bg-blue-600 text-white rounded-xl p-7">
-							<p className="text-sm uppercase tracking-wider text-blue-100 mb-1">LBEF Shield Support</p>
-							<h3 className="text-xl font-bold mb-5">LBEF – Student Insurance Support</h3>
+							<p className="text-sm uppercase tracking-wider text-blue-100 mb-1">LBEF EduShield Support</p>
+							<h3 className="text-xl font-bold mb-5">LBEF Sanjeevani</h3>
 							<ul className="space-y-3">
 								<li className="flex items-center gap-3">
 									<Mail className="w-5 h-5 shrink-0" />
@@ -1066,26 +1124,29 @@ const LbefShield = () => {
 								</li>
 							</ul>
 						</div>
-						<div className="bg-white border border-gray-200 rounded-xl p-7">
+						<div className="bg-gray-50 border border-gray-200 rounded-xl p-7">
 							<p className="text-sm uppercase tracking-wider text-gray-500 mb-1">Insurance Partner</p>
-							<h3 className="text-xl font-bold text-gray-900 mb-5">Siddhartha Premier Insurance Limited</h3>
+							<h3 className="text-xl font-bold text-gray-900">Siddhartha Premier Insurance Limited</h3>
+							<p className="text-gray-700 mt-1 mb-5">
+								<span className="font-semibold text-gray-900">Kailash Karki</span>, Branch Incharge
+							</p>
 							<ul className="space-y-3 text-gray-700">
 								<li className="flex items-center gap-3">
 									<Phone className="w-5 h-5 shrink-0 text-blue-600" />
 									<span>
-										<a href="tel:015705766" className="hover:underline">
-											01-5705766
+										<a href="tel:015329617" className="hover:underline">
+											01-5329617
 										</a>{' '}
 										/{' '}
-										<a href="tel:015707190" className="hover:underline">
-											5707190
+										<a href="tel:9851014898" className="hover:underline">
+											9851014898
 										</a>
 									</span>
 								</li>
 								<li className="flex items-center gap-3">
 									<Mail className="w-5 h-5 shrink-0 text-blue-600" />
-									<a href="mailto:siddharthapremier@spil.com.np" className="hover:underline break-all">
-										siddharthapremier@spil.com.np
+									<a href="mailto:kailash.karki@spil.com.np" className="hover:underline break-all">
+										kailash.karki@spil.com.np
 									</a>
 								</li>
 							</ul>

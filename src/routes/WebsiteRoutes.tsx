@@ -1,4 +1,5 @@
 import { lazy } from "react";
+import { Navigate } from "react-router-dom";
 import { WebsiteLayout } from "../website/WebLayout";
 import CourseDetailsByID from "../pages/courses/CourseDetailsById";
 import PreviewBlog from "../pages/blogs/PreviewBlog";
@@ -227,7 +228,8 @@ export const websiteRoutes = [
         element: <MeritScholarship />,
       },
       { path: "ictregistration", element: <ICTRegistration /> },
-      { path: "lbef-shield", element: <LbefShield /> },
+      { path: "lbef-edushield", element: <LbefShield /> },
+      { path: "lbef-shield", element: <Navigate to="/lbef-edushield" replace /> },
       { path: "vacancy", element: <VacancyWeb /> },
       { path: "vacancy/:id", element: <VacancyDetailWeb /> },
 
