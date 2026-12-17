@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
+  ArrowRight,
   BookOpen,
   Cpu,
   Laptop,
@@ -10,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import smartClassroom from "../../../../assets/infrastructure/classroom-02.webp";
+import aiLabBanner from "../../../../assets/intel-ai-lab/banner.webp";
 import SectionHeading from "./SectionHeading";
 
 const facilities = [
@@ -130,6 +133,32 @@ const AcademicSpaces = () => {
               })}
             </div>
           </div>
+
+          {/* Intel AI lab feature, linking to its own page */}
+          <Link
+            to="/intel-unnati-ai-lab"
+            className="grid mt-6 overflow-hidden transition-shadow bg-white shadow-sm group lg:mt-8 rounded-3xl ring-1 ring-gray-100 hover:shadow-lg hover:ring-blue-100 md:grid-cols-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            <img
+              src={aiLabBanner}
+              alt="Intel® Unnati Multidisciplinary AI Lab at LBEF College"
+              loading="lazy"
+              className="object-cover w-full h-full aspect-2/1"
+            />
+            <div className="flex flex-col justify-center p-6 sm:p-8">
+              <h3 className="text-xl font-bold sm:text-2xl text-[#0B1220]">
+                Intel® Unnati Multidisciplinary AI Lab
+              </h3>
+              <p className="mt-3 leading-relaxed text-gray-600">
+                Intel® Xeon® 6 servers and an NVIDIA RTX PRO 4000 Blackwell GPU, where students build, train and
+                test their own AI models.
+              </p>
+              <span className="inline-flex items-center gap-2 mt-5 font-semibold text-blue-600">
+                Explore the AI lab
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </section>

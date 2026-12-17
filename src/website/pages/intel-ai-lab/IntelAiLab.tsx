@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import {
 	Monitor,
 	HeartPulse,
@@ -15,7 +16,7 @@ import {
 	Users,
 	CheckCircle,
 	Server,
-	HardDrive,
+	Gpu,
 	Router,
 	Database,
 	FlaskConical,
@@ -25,6 +26,7 @@ import {
 	Sparkles,
 	Rocket,
 	ExternalLink,
+	ArrowRight,
 } from 'lucide-react';
 import banner from '../../../assets/intel-ai-lab/banner.webp';
 import decoration from '../../../assets/decoration.webp';
@@ -91,59 +93,61 @@ const LBEF_OUTCOMES = [
 ];
 
 const KEY_INFRA = [
-	{ icon: Cpu, label: 'Dedicated GPU Computing Node' },
+	{ icon: Gpu, label: 'Dedicated GPU Computing Node' },
 	{ icon: Server, label: 'Dual-Socket Server Architecture' },
-	{ icon: Database, label: 'Login and Storage Server' },
+	{ icon: Database, label: 'Master Node for Login and Storage' },
 	{ icon: Router, label: 'High-Speed Computing Network' },
 	{ icon: FlaskConical, label: 'AI Development and Experimentation Environment' },
 	{ icon: Package, label: 'Intel AI Software and Development Tools' },
 ];
 
-const BUILDER_LAB_SPECS: [string, string][] = [
-	['Compute Nodes', '3 Nodes'],
-	['Processor', 'Dual Intel® Xeon® Gold 5318Y'],
-	['CPU Cores', '24 Cores per Processor'],
-	['Memory', '256 GB DDR4 ECC per Node'],
-	['Storage', '1 TB SSD per Node'],
-	['Storage Server', '4-Bay Network Attached Storage (NAS)'],
-	['Login Server', 'Intel® Xeon® Silver 4310'],
-	['Login Server RAM', '128 GB'],
-	['Login Server Storage', '500 GB SSD'],
-	['Network', '1Gbps Router and Network Switch'],
-];
-
-const DEPLOYMENT = [
+const SERVER_NODES: { title: string; note: string; specs: [string, string][] }[] = [
 	{
-		icon: Cpu,
-		title: 'GPU Computing Node',
-		items: ['2U Dual-Socket Server Solution', '5th Generation Intel® Xeon® Gold 6530 Processor'],
+		title: 'Compute Node',
+		note: '2U rackmount server for AI training and experimentation',
+		specs: [
+			['Processor', 'Dual Intel® Xeon® 6530P (2.3 GHz)'],
+			['CPU Cores', '32 cores / 64 threads per processor'],
+			['Cache', '144 MB per processor'],
+			['Memory', '256 GB DDR5 ECC (8 × 32 GB)'],
+			['Storage', '960 GB NVMe M.2 + 480 GB NVMe M.2'],
+			['GPU', 'NVIDIA RTX PRO 4000 Blackwell – 24 GB'],
+			['Network', '2 × 10GbE + 4 × 1GbE RJ45 ports'],
+			['Power Supply', '1600W 80+ Titanium'],
+		],
 	},
 	{
-		icon: HardDrive,
-		title: 'Login and Storage Server',
-		items: ['5th Generation Intel® Xeon® Silver 4510Y Processor'],
-	},
-	{
-		icon: Router,
-		title: 'Networking and Supporting Infrastructure',
-		items: [
-			'16-Port Unmanaged Gigabit Ethernet Switch',
-			'Network Patch Cables',
-			'Power Cables',
-			'Server Rack',
-			'Standard Server Accessories',
+		title: 'Master Node',
+		note: '1U rackmount login and storage server',
+		specs: [
+			['Processor', 'Dual Intel® Xeon® 6505P (2.2 GHz)'],
+			['CPU Cores', '12 cores / 24 threads per processor'],
+			['Cache', '48 MB per processor'],
+			['Memory', '128 GB DDR5 ECC (4 × 32 GB)'],
+			['Storage', '480 GB NVMe M.2 + 1.92 TB SATA SSD'],
+			['Network', '2 × 10GbE + 4 × 1GbE RJ45 ports'],
+			['Power Supply', '2000W 80+ Titanium'],
 		],
 	},
 ];
 
-const SOFTWARE = [
-	'Ubuntu* Operating System (Version 18.04 in the supplied configuration)',
-	'Intel® oneAPI Base Toolkit',
-	'Intel® AI Analytics Toolkit',
-	'Horovod* + Intel® MPI for distributed Deep Learning training with TensorFlow*',
-	'Intel® Extension for PyTorch* (IPEX)',
-	'Intel® Distribution of OpenVINO™ Toolkit',
-	'JupyterHub and JupyterLab for development and experimentation',
+const NETWORKING = [
+	'16-Port Unmanaged Gigabit Ethernet Switch',
+	'Network Patch Cables',
+	'Power Cables',
+	'Server Rack and Accessories',
+];
+
+const SOFTWARE: [string, string][] = [
+	['Ubuntu* 22.04 LTS', 'Stable Linux distribution for AI workloads.'],
+	['Intel® oneAPI Base Toolkit', 'Cross-platform toolkit for optimised performance across Intel® hardware.'],
+	['Intel® AI Tools', 'Accelerates data science workflows and AI model training.'],
+	['Intel® Extension for Scikit-learn*', 'Accelerates classical machine learning algorithms on Intel® CPUs.'],
+	['Intel® Extension for PyTorch* (IPEX)', 'Optimises PyTorch* performance on Intel® hardware.'],
+	['Intel® Distribution of OpenVINO™ Toolkit', 'Accelerates AI inference, especially for edge deployment.'],
+	['Intel® Deep Learning Boost (VNNI)', 'Enhances deep learning workloads on Intel® processors.'],
+	['Intel® Distribution of OpenCL™', 'Framework for cross-platform programming on CPUs, GPUs and FPGAs.'],
+	['TensorFlow* with Intel® Optimization', 'Performance-enhanced TensorFlow* for Intel® hardware.'],
 ];
 
 const GAINS = [
@@ -264,9 +268,9 @@ const IntelAiLab = () => (
 					<div className="md:col-span-2 grid grid-cols-2 gap-4">
 						{[
 							['30', 'User learning environment'],
-							['3', 'Compute nodes'],
-							['256 GB', 'ECC memory per node'],
-							['5th Gen', 'Intel® Xeon® processors'],
+							['24 GB', 'NVIDIA RTX PRO 4000 Blackwell GPU'],
+							['256 GB', 'DDR5 ECC memory in the compute node'],
+							['Xeon® 6', 'Intel® server processors'],
 						].map(([big, small]) => (
 							<div key={small} className="bg-white border border-gray-200 rounded-xl p-5 text-center">
 								<p className="text-2xl md:text-3xl font-bold text-blue-600">{big}</p>
@@ -359,43 +363,55 @@ const IntelAiLab = () => (
 					sub="The Intel® Unnati Multidisciplinary AI Lab follows Intel's AI Builder Lab reference architecture, supported by the server and networking infrastructure specified for the LBEF installation."
 				/>
 				<div className="grid lg:grid-cols-2 gap-8">
-					<div>
-						<h3 className="text-lg font-bold text-gray-900">Intel® Unnati AI Builder Lab</h3>
-						<p className="text-sm text-gray-600 mb-4">Designed for a 30-user learning environment</p>
-						<div className="overflow-x-auto border border-gray-200 rounded-xl bg-white">
-							<table className="w-full">
-								<thead className="bg-blue-600 text-white">
-									<tr>
-										<th className="px-5 py-3 text-left font-semibold">Component</th>
-										<th className="px-5 py-3 text-left font-semibold">Specification</th>
-									</tr>
-								</thead>
-								<tbody>
-									{BUILDER_LAB_SPECS.map(([k, v], i) => (
-										<tr key={k} className={i % 2 ? 'bg-white' : 'bg-gray-50'}>
-											<td className="px-5 py-3 text-gray-900 font-medium align-top">{k}</td>
-											<td className="px-5 py-3 text-gray-700">{v}</td>
+					{SERVER_NODES.map(({ title, note, specs }) => (
+						<div key={title}>
+							<h3 className="text-lg font-bold text-gray-900">{title}</h3>
+							<p className="text-sm text-gray-600 mb-4">{note}</p>
+							<div className="overflow-x-auto border border-gray-200 rounded-xl bg-white">
+								<table className="w-full">
+									<thead className="bg-blue-600 text-white">
+										<tr>
+											<th className="px-5 py-3 text-left font-semibold">Component</th>
+											<th className="px-5 py-3 text-left font-semibold">Specification</th>
 										</tr>
-									))}
-								</tbody>
-							</table>
+									</thead>
+									<tbody>
+										{specs.map(([k, v], i) => (
+											<tr key={k} className={i % 2 ? 'bg-white' : 'bg-gray-50'}>
+												<td className="px-5 py-3 text-gray-900 font-medium align-top">{k}</td>
+												<td className="px-5 py-3 text-gray-700">{v}</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
 						</div>
+					))}
+				</div>
+				<div className="grid lg:grid-cols-2 gap-8 mt-8">
+					<div className="bg-blue-600 text-white rounded-xl p-6">
+						<p className="text-sm uppercase tracking-wider text-blue-100 mb-1">GPU acceleration</p>
+						<h3 className="text-xl font-bold flex items-center gap-2">
+							<Gpu className="w-6 h-6 shrink-0" /> NVIDIA RTX PRO 4000 Blackwell
+						</h3>
+						<p className="mt-3 text-blue-50 leading-relaxed">
+							Installed in addition to the server configuration, with 24 GB of GPU memory for model training,
+							computer vision and generative AI work.
+						</p>
 					</div>
-					<div>
-						<h3 className="text-lg font-bold text-gray-900">LBEF Lab – Deployment Infrastructure</h3>
-						<p className="text-sm text-gray-600 mb-4">Hardware installed at LBEF College</p>
-						<div className="space-y-4">
-							{DEPLOYMENT.map(({ icon: Icon, title, items }) => (
-								<div key={title} className="bg-white border border-gray-200 rounded-xl p-5">
-									<h4 className="font-semibold text-gray-900 flex items-center gap-2">
-										<Icon className="w-5 h-5 text-blue-600" /> {title}
-									</h4>
-									<List items={items} />
-								</div>
-							))}
-						</div>
+					<div className="bg-white border border-gray-200 rounded-xl p-6">
+						<h3 className="font-semibold text-gray-900 flex items-center gap-2">
+							<Router className="w-5 h-5 text-blue-600" /> Networking and Supporting Infrastructure
+						</h3>
+						<List items={NETWORKING} />
 					</div>
 				</div>
+				<Link
+					to="/infrastructure"
+					className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-full transition"
+				>
+					Explore LBEF's campus infrastructure <ArrowRight className="w-4 h-4" />
+				</Link>
 			</Section>
 
 			{/* 6. Software */}
@@ -405,11 +421,14 @@ const IntelAiLab = () => (
 					title="The lab's software environment"
 					sub="The lab's specified software environment includes:"
 				/>
-				<ul className="grid md:grid-cols-2 gap-4">
-					{SOFTWARE.map((s) => (
-						<li key={s} className="flex gap-3 items-start rounded-xl border border-gray-200 bg-gray-50 p-5">
+				<ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+					{SOFTWARE.map(([name, text]) => (
+						<li key={name} className="flex gap-3 items-start rounded-xl border border-gray-200 bg-gray-50 p-5">
 							<Package className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-							<span className="text-gray-800">{s}</span>
+							<div>
+								<p className="font-medium text-gray-900">{name}</p>
+								<p className="text-sm text-gray-600 mt-1">{text}</p>
+							</div>
 						</li>
 					))}
 				</ul>
