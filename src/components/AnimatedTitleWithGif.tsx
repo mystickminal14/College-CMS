@@ -1,6 +1,7 @@
 // components/HeroTitleWithGif.jsx
 import { motion } from "framer-motion";
 import decoration from "../assets/decoration.webp";
+import { ButterflyTitle } from "./FlyingButterfly";
 
 interface HeroTitleWithGifProps {
   title: string;
@@ -117,7 +118,7 @@ const HeroTitleWithGif = ({
         >
           {/* Main Title */}
           <h1 className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold md:mt-8 leading-tight mb-8 ${titleClassName}`}>
-            {renderTitle()}
+            <ButterflyTitle>{renderTitle()}</ButterflyTitle>
           </h1>
 
           {/* Subtitle */}

@@ -14,6 +14,7 @@ import { fadeUp } from "../../comp/animation";
 import type { TeamMember } from "./model/team-model";
 import { APP_URL, IMAGE_URL } from "../../../constants";
 import Seo from "../../../context/seo";
+import { FlyingButterfly } from "../../../components/FlyingButterfly";
 
 const TeamDetail = () => {
   const location = useLocation();
@@ -83,6 +84,7 @@ const TeamDetail = () => {
                       alt="Decoration"
                       className="absolute left-0 bottom-0 w-full h-3"
                     />
+                    <FlyingButterfly />
                   </span>
                 </>
               );

@@ -8,6 +8,8 @@ import { Link } from 'react-router-dom';
 import { fadeUp } from '../../comp/animation';
 import Seo from '../../../context/seo';
 import { APP_URL } from '../../../constants';
+import { FlyingButterfly } from "../../../components/FlyingButterfly";
+
 const SCHEDULE_YEAR = '2083';
 
 const SCHEDULE = [
@@ -47,6 +49,7 @@ const ICTScholarship = () => {
 									alt="Decoration"
 									className="absolute left-1/2 -translate-x-1/2 bottom-0 w-full h-3"
 								/>
+								<FlyingButterfly />
 							</span>
 							<br />
 							<span className="text-gray-900 mt-2">Awards {SCHEDULE_YEAR} </span>

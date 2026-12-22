@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import {
 	ShieldCheck,
 	HeartPulse,
@@ -14,12 +14,14 @@ import {
 	Clock,
 	FileText,
 	CheckCircle,
+	Bandage,
+	Bike,
+	X,
 } from 'lucide-react';
 import banner from '../../../assets/lbef-shield/banner.webp';
-import decoration from '../../../assets/decoration.webp';
-import { fadeUp } from '../../comp/animation';
 import Seo from '../../../context/seo';
 import { APP_URL } from '../../../constants';
+import { ButterflyTitle, MorphoButterfly } from '../../../components/FlyingButterfly';
 
 /* ------------------------------------------------------------------ */
 /* Content                                                            */
@@ -106,10 +108,10 @@ type Benefit = {
 };
 
 const List = ({ items }: { items: string[] }) => (
-	<ul className="space-y-2 mt-3">
+	<ul className="mt-3 space-y-2">
 		{items.map((item) => (
-			<li key={item} className="flex gap-2 text-gray-700">
-				<CheckCircle className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+			<li key={item} className="flex gap-2.5 text-slate-700">
+				<CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#2aa7e8]" />
 				<span>{item}</span>
 			</li>
 		))}
@@ -117,7 +119,7 @@ const List = ({ items }: { items: string[] }) => (
 );
 
 const Note = ({ children }: { children: React.ReactNode }) => (
-	<p className="mt-4 text-sm text-gray-600 bg-blue-50 border-l-4 border-blue-600 px-4 py-3 rounded-r">
+	<p className="mt-5 max-w-[70ch] border-l-2 border-[#2aa7e8] pl-4 text-sm leading-relaxed text-slate-600">
 		{children}
 	</p>
 );
@@ -140,10 +142,10 @@ const BENEFITS: Benefit[] = [
 						'Permanent Partial Disability: Payable according to the approved benefit schedule.',
 					]}
 				/>
-				<h5 className="font-semibold text-gray-900 mt-6 mb-3">Permanent Partial Disability Benefit Schedule</h5>
-				<div className="overflow-x-auto border border-gray-200 rounded-lg">
+				<h5 className="mt-6 mb-3 font-semibold text-[#14233f]">Permanent Partial Disability Benefit Schedule</h5>
+				<div className="overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
 					<table className="w-full text-sm">
-						<thead className="bg-blue-600 text-white">
+						<thead className="border-b border-slate-200 bg-[#eaf2fb] text-[#14233f]">
 							<tr>
 								<th className="px-4 py-3 text-left w-14">S.N.</th>
 								<th className="px-4 py-3 text-left">Nature of Disability</th>
@@ -152,7 +154,7 @@ const BENEFITS: Benefit[] = [
 						</thead>
 						<tbody>
 							{PPD_SCHEDULE.map(([nature, pct], i) => (
-								<tr key={nature} className={i % 2 ? 'bg-white' : 'bg-gray-50'}>
+								<tr key={nature} className="border-t border-slate-100">
 									<td className="px-4 py-2.5 text-gray-600">{i + 1}</td>
 									<td className="px-4 py-2.5 text-gray-800">{nature}</td>
 									<td className="px-4 py-2.5 text-right font-medium text-gray-900">{pct}</td>
@@ -207,18 +209,18 @@ const BENEFITS: Benefit[] = [
 					LBEF EduShield provides reimbursement for reasonable and customary medical expenses incurred for eligible
 					hospitalization due to illness or accidental injury during the policy period.
 				</p>
-				<h5 className="font-semibold text-gray-900 mt-5 mb-3">Hospitalization benefit sublimits</h5>
-				<div className="overflow-x-auto border border-gray-200 rounded-lg">
+				<h5 className="mt-5 mb-3 font-semibold text-[#14233f]">Hospitalization benefit sublimits</h5>
+				<div className="overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
 					<table className="w-full text-sm">
-						<thead className="bg-blue-600 text-white">
+						<thead className="border-b border-slate-200 bg-[#eaf2fb] text-[#14233f]">
 							<tr>
 								<th className="px-4 py-3 text-left">Expense</th>
 								<th className="px-4 py-3 text-left">Policy limit</th>
 							</tr>
 						</thead>
 						<tbody>
-							{HOSPITAL_SUBLIMITS.map(([exp, lim], i) => (
-								<tr key={exp} className={i % 2 ? 'bg-white' : 'bg-gray-50'}>
+							{HOSPITAL_SUBLIMITS.map(([exp, lim]) => (
+								<tr key={exp} className="border-t border-slate-100">
 									<td className="px-4 py-2.5 text-gray-800">{exp}</td>
 									<td className="px-4 py-2.5 text-gray-800">{lim}</td>
 								</tr>
@@ -317,12 +319,13 @@ const BENEFITS: Benefit[] = [
 					Only core tuition fees are included. Hostel fees, transportation, books, uniforms and optional costs
 					are excluded from the definition of tuition fees. No waiting period applies to this benefit.
 				</Note>
-				<div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-5">
-					<p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
-						Additional Support from LBEF
+				<div className="relative mt-6 overflow-hidden rounded-2xl bg-[#14233f] p-6 text-white">
+					<MorphoButterfly size={96} className="pointer-events-none absolute -right-3 -top-3 w-24 opacity-90" />
+					<p className="relative text-sm font-medium text-sky-200">
+						Additional support from LBEF
 					</p>
-					<h5 className="text-lg font-bold text-gray-900 mt-1">Tuition Fee Waiver</h5>
-					<p className="text-gray-700 mt-2 leading-relaxed">
+					<h5 className="relative mt-1 text-lg font-bold">Tuition fee waiver</h5>
+					<p className="relative mt-2 max-w-[56ch] leading-relaxed text-slate-300">
 						In addition to the insurance coverage, LBEF provides institutional support by waiving the
 						student's remaining college tuition fees in the event of the accidental death or permanent
 						partial disability of their declared fee-paying parent or legal guardian. The waiver is effective
@@ -648,122 +651,159 @@ const FAQS: [string, string][] = [
 /* Building blocks                                                    */
 /* ------------------------------------------------------------------ */
 
-const SectionHeading = ({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) => (
-	<div className="mb-8">
-		<p className="text-sm font-semibold uppercase tracking-wider text-red-600 mb-2">{kicker}</p>
-		<h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-			<span className="relative inline-block">
-				<span className="relative z-10">{title}</span>
-				<img
-					src={decoration}
-					alt=""
-					className="absolute left-1/2 -translate-x-1/2 -bottom-2 w-full h-2"
-				/>
-			</span>
-		</h2>
-		{sub && <p className="text-gray-600 mt-5 max-w-3xl">{sub}</p>}
+/* ------------------------------------------------------------------ */
+/* What happened? — the benefits that apply to each situation          */
+/* ------------------------------------------------------------------ */
+
+const SITUATIONS: { id: string; label: string; icon: LucideIcon; benefits: string[] }[] = [
+	{ id: 'accident', label: 'I had an accident', icon: Bandage, benefits: ['4.1', '4.3', '4.5', '4.10'] },
+	{ id: 'illness', label: 'I was diagnosed with an illness', icon: Activity, benefits: ['4.2', '4.3', '4.4'] },
+	{ id: 'hospital', label: 'I was admitted to hospital', icon: HeartPulse, benefits: ['4.3', '4.4', '4.10'] },
+	{ id: 'guardian', label: 'Something happened to my parent or guardian', icon: GraduationCap, benefits: ['4.6'] },
+	{ id: 'damage', label: 'My things or college property were damaged', icon: Bike, benefits: ['4.7', '4.8', '4.9'] },
+];
+
+/** days of waiting, for the to-scale chart (0 = from day one) */
+const WAIT_DAYS: Record<string, number> = { '90 days': 90, '15 days': 15, 'No waiting period': 0 };
+
+const NAV = [
+	['overview', 'Overview'],
+	['coverage', 'What is covered'],
+	['eligibility', 'Who is eligible'],
+	['waiting-periods', 'Waiting periods'],
+	['exclusions', 'What is not covered'],
+	['claims', 'How to claim'],
+	['terms', 'Terms'],
+	['faqs', 'Questions'],
+	['contact', 'Contact'],
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* Building blocks                                                    */
+/* ------------------------------------------------------------------ */
+
+const H2 = ({ children, sub }: { children: React.ReactNode; sub?: string }) => (
+	<div className="mb-7 max-w-[62ch]">
+		<h2 className="text-[1.75rem] md:text-[2.1rem] font-bold leading-tight tracking-[-0.015em] text-[#14233f]">{children}</h2>
+		{sub && <p className="mt-3 text-[1.05rem] leading-relaxed text-slate-600">{sub}</p>}
 	</div>
 );
 
-const Section = ({ id, children, className = '' }: { id?: string; children: React.ReactNode; className?: string }) => (
-	<motion.section
-		id={id}
-		variants={fadeUp}
-		initial="hidden"
-		whileInView="visible"
-		viewport={{ once: true, amount: 0.05 }}
-		className={`scroll-mt-28 py-12 md:py-16 ${className}`}
-	>
-		<div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">{children}</div>
-	</motion.section>
+const Part = ({ id, children }: { id: string; children: React.ReactNode }) => (
+	<section id={id} className="scroll-mt-24 border-t border-slate-200 py-14 first-of-type:border-t-0 first-of-type:pt-2 md:py-16">
+		{children}
+	</section>
 );
 
-const KeyValueTable = ({ head, rows }: { head: [string, string]; rows: [string, string][] }) => (
-	<div className="overflow-x-auto border border-gray-200 rounded-xl bg-white">
-		<table className="w-full">
-			<thead className="bg-blue-600 text-white">
-				<tr>
-					<th className="px-5 py-3 text-left font-semibold">{head[0]}</th>
-					<th className="px-5 py-3 text-left font-semibold">{head[1]}</th>
-				</tr>
-			</thead>
-			<tbody>
-				{rows.map(([k, v], i) => (
-					<tr key={k} className={i % 2 ? 'bg-white' : 'bg-gray-50'}>
-						<td className="px-5 py-3.5 text-gray-900 font-medium align-top">{k}</td>
-						<td className="px-5 py-3.5 text-gray-700">{v}</td>
-					</tr>
-				))}
-			</tbody>
-		</table>
-	</div>
-);
+/** highlights the part of the page being read in the contents list */
+const useActiveSection = (ids: readonly string[]) => {
+	const [active, setActive] = useState(ids[0]);
+	useEffect(() => {
+		const io = new IntersectionObserver(
+			(entries) => {
+				const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+				if (seen[0]) setActive(seen[0].target.id);
+			},
+			{ rootMargin: '-20% 0px -70% 0px' },
+		);
+		ids.forEach((id) => {
+			const el = document.getElementById(id);
+			if (el) io.observe(el);
+		});
+		return () => io.disconnect();
+	}, [ids]);
+	return active;
+};
 
-const BenefitCard = ({ benefit, open, onToggle }: { benefit: Benefit; open: boolean; onToggle: () => void }) => (
-	<div className="border border-gray-200 rounded-xl bg-white overflow-hidden">
+const BenefitRow = ({ benefit, open, onToggle, dim }: { benefit: Benefit; open: boolean; onToggle: () => void; dim: boolean }) => (
+	<div id={`benefit-${benefit.no}`} className={`scroll-mt-28 border-b border-slate-200 transition-opacity ${dim ? 'opacity-35' : ''}`}>
 		<button
 			type="button"
 			onClick={onToggle}
 			aria-expanded={open}
-			className="w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-gray-50 transition"
+			className="grid w-full grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2aa7e8] md:grid-cols-[1fr_minmax(10rem,auto)_1.25rem]"
 		>
-			<span className="text-sm font-bold text-blue-600 w-10 shrink-0">{benefit.no}</span>
-			<span className="flex-1">
-				<span className="block font-semibold text-gray-900">{benefit.title}</span>
-				{benefit.subtitle && <span className="block text-sm text-gray-500 mt-0.5">{benefit.subtitle}</span>}
+			<span>
+				<span className="block font-semibold text-[#14233f]">{benefit.title}</span>
+				{benefit.subtitle && <span className="mt-0.5 block text-sm text-slate-500">{benefit.subtitle}</span>}
 			</span>
-			<span className="hidden sm:inline-block text-sm font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full whitespace-nowrap">
-				{benefit.limit}
-			</span>
-			<ChevronDown className={`w-5 h-5 text-gray-500 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+			<span className="text-right text-[0.95rem] font-semibold tabular-nums text-[#1f4e9c]">{benefit.limit}</span>
+			<ChevronDown className={`hidden h-5 w-5 self-center text-slate-400 transition-transform md:block ${open ? 'rotate-180' : ''}`} />
 		</button>
-		{open && (
-			<div className="px-5 pb-6 pt-1 sm:pl-19">
-				<span className="sm:hidden inline-block text-sm font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full mb-3">
-					{benefit.limit}
-				</span>
-				{benefit.body}
-			</div>
-		)}
+		{open && <div className="max-w-[68ch] pb-7 leading-relaxed">{benefit.body}</div>}
 	</div>
 );
 
-const FaqItem = ({ q, a }: { q: string; a: string }) => {
-	const [open, setOpen] = useState(false);
-	return (
-		<div className="border-b border-gray-200">
-			<button
-				type="button"
-				onClick={() => setOpen((o) => !o)}
-				aria-expanded={open}
-				className="w-full flex items-center justify-between gap-4 py-4 text-left"
-			>
-				<span className="font-semibold text-gray-900">{q}</span>
-				<ChevronDown className={`w-5 h-5 text-gray-500 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
-			</button>
-			{open && <p className="pb-5 text-gray-700 leading-relaxed">{a}</p>}
+/** the policy at a glance, laid out like the insurance card a student would carry */
+const PolicyCard = () => (
+	<figure className="relative mx-auto w-full max-w-md lg:rotate-[-2deg]">
+		<div className="relative overflow-hidden rounded-[1.4rem] bg-[linear-gradient(135deg,#1f4e9c_0%,#14233f_70%)] p-6 text-white shadow-[0_24px_48px_-20px_rgba(20,35,63,.55)] sm:p-7">
+			{/* fine security pattern, like printed cards */}
+			<div className="pointer-events-none absolute inset-0 opacity-[0.12] [background:repeating-radial-gradient(circle_at_110%_-10%,transparent_0_9px,#fff_9px_10px)]" />
+			<div className="relative flex items-start justify-between gap-4">
+				<div>
+					<p className="text-sm text-sky-200">SPIL Vidyarthi Surakshya Policy</p>
+					<p className="mt-0.5 text-2xl font-bold tracking-[-0.01em]">LBEF EduShield</p>
+				</div>
+				<ShieldCheck className="mr-10 h-8 w-8 shrink-0 text-sky-200 sm:mr-6" />
+			</div>
+			<dl className="relative mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+				<div><dt className="text-sky-200/80">Insured</dt><dd className="font-medium">LBEF students, up to 40</dd></div>
+				<div><dt className="text-sky-200/80">Premium</dt><dd className="font-medium">Paid by LBEF College</dd></div>
+				<div><dt className="text-sky-200/80">Cover</dt><dd className="font-medium">24 hours, across Nepal</dd></div>
+				<div><dt className="text-sky-200/80">Policy period</dt><dd className="font-medium">One year</dd></div>
+			</dl>
+			<dl className="relative mt-6 divide-y divide-white/10 border-t border-white/15 text-sm">
+				{[
+					['Accidental death or total disablement', 'Rs. 300,000'],
+					['Hospital stay', 'Up to Rs. 100,000'],
+					['Critical illness', 'Rs. 100,000'],
+					['Education continuation', 'Up to Rs. 100,000'],
+				].map(([k, v]) => (
+					<div key={k} className="flex items-baseline justify-between gap-4 py-2.5">
+						<dt className="text-slate-300">{k}</dt>
+						<dd className="whitespace-nowrap font-semibold tabular-nums">{v}</dd>
+					</div>
+				))}
+			</dl>
 		</div>
-	);
-};
+		{/* the Evolve butterfly resting on the card's corner, as on the EduShield logo */}
+		<MorphoButterfly size={112} className="bfh-perch pointer-events-none absolute -right-6 -top-16 w-24 sm:-right-12 drop-shadow-[0_8px_10px_rgba(18,105,211,.35)] sm:w-28" />
+		<figcaption className="mt-4 text-center text-xs text-slate-500">
+			Limits are summarised. All benefits follow the policy terms.
+		</figcaption>
+	</figure>
+);
 
-const NAV = [
-	['overview', 'Overview'],
-	['coverage', 'Coverage'],
-	['eligibility', 'Eligibility'],
-	['waiting-periods', 'Waiting Periods'],
-	['exclusions', 'Exclusions'],
-	['claims', 'How to Claim'],
-	['terms', 'Terms'],
-	['faqs', 'FAQs'],
-	['contact', 'Contact'],
-];
+const FaqItem = ({ q, a }: { q: string; a: string }) => (
+	<details className="group border-b border-slate-200">
+		<summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-[#14233f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2aa7e8] [&::-webkit-details-marker]:hidden">
+			{q}
+			<ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+		</summary>
+		<p className="max-w-[68ch] pb-5 leading-relaxed text-slate-700">{a}</p>
+	</details>
+);
 
 /* ------------------------------------------------------------------ */
 /* Page                                                               */
 /* ------------------------------------------------------------------ */
 
 const LbefShield = () => {
-	const [openBenefit, setOpenBenefit] = useState<string | null>('4.1');
+	const [openBenefit, setOpenBenefit] = useState<string | null>(null);
+	const [situation, setSituation] = useState<string | null>(null);
+	const [docTab, setDocTab] = useState(0);
+	const [allExclusions, setAllExclusions] = useState(false);
+	const [allTerms, setAllTerms] = useState(false);
+	const active = useActiveSection(NAV.map(([id]) => id));
+
+	const match = SITUATIONS.find((s) => s.id === situation);
+	const pickSituation = (id: string) => {
+		const next = situation === id ? null : id;
+		setSituation(next);
+		const s = SITUATIONS.find((x) => x.id === next);
+		setOpenBenefit(s ? s.benefits[0] : null);
+	};
 
 	return (
 		<>
@@ -773,386 +813,470 @@ const LbefShield = () => {
 				url={`${APP_URL}/lbef-edushield`}
 			/>
 
-			<div className="bg-gray-50">
-				{/* Hero banner */}
-				<div className="w-full bg-white px-4 sm:px-6 lg:px-8 py-6">
+			<div className="bg-[#f4f8fc] text-slate-800">
+				{/* the official banner */}
+				<div className="bg-white px-4 pt-6 pb-12 sm:px-6 lg:px-8">
 					<img
 						src={banner}
 						alt="LBEF EduShield – Secure today. Evolve tomorrow. More than insurance. A support system for students."
-						className="w-full max-w-6xl mx-auto h-auto block rounded-xl"
+						className="mx-auto block h-auto w-full max-w-6xl rounded-2xl"
 					/>
 				</div>
 
-				{/* In-page navigation */}
-				<nav className="bg-white border-y border-gray-200">
-					<div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl flex gap-2 overflow-x-auto py-3">
-						{NAV.map(([id, label]) => (
-							<a
-								key={id}
-								href={`#${id}`}
-								className="shrink-0 text-sm font-medium text-gray-700 px-3 py-1.5 rounded-full hover:bg-blue-50 hover:text-blue-700 transition"
-							>
-								{label}
-							</a>
-						))}
-					</div>
-				</nav>
-
-				{/* 1. Overview */}
-				<Section id="overview">
-					<div className="grid md:grid-cols-5 gap-10 items-center">
-						<div className="md:col-span-3">
-							<SectionHeading kicker="About the initiative" title="What is LBEF EduShield?" />
-							<p className="text-gray-700 leading-relaxed text-lg">
-								LBEF EduShield is a student insurance initiative introduced by Lord Buddha Education Foundation
-								(LBEF) in collaboration with <strong>Siddhartha Premier Insurance Limited (SPIL)</strong>,
-								designed to provide financial protection to students and their families against specified
-								unforeseen risks.
-							</p>
-							<p className="text-gray-700 leading-relaxed mt-4">
-								Through this initiative, LBEF aims to support students and their families by helping reduce
-								the financial burden associated with eligible insured events, according to the applicable
-								insurance policy terms and conditions. LBEF EduShield reflects LBEF's commitment to student
-								wellbeing, safety and a supportive learning environment, helping students focus on their
-								education with greater peace of mind.
+				{/* what it is, in one breath, and where to start */}
+				<div className="bg-white pb-14">
+					<div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
+						<div>
+							<h1 className="text-[2.2rem] font-bold leading-[1.1] tracking-[-0.02em] text-[#14233f] md:text-[2.9rem]">
+								<ButterflyTitle>LBEF students are insured, and the college pays the premium.</ButterflyTitle>
+							</h1>
+							<p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-slate-600">
+								LBEF EduShield is student insurance from LBEF and Siddhartha Premier Insurance Limited (SPIL).
+								It helps with the cost of accidents, serious illness, hospital stays, and keeping your
+								education going if something happens to the parent or guardian who pays your fees.
 							</p>
 						</div>
-						<div className="md:col-span-2 grid grid-cols-2 gap-4">
-							{[
-								['Rs. 3 Lakh', 'Accidental death & PTD cover'],
-								['Rs. 1 Lakh', 'Hospitalization & critical illness'],
-								['24/7', 'Coverage across Nepal'],
-								['12', 'Benefits in one plan'],
-							].map(([big, small]) => (
-								<div key={small} className="bg-white border border-gray-200 rounded-xl p-5 text-center">
-									<p className="text-2xl md:text-3xl font-bold text-blue-600">{big}</p>
-									<p className="text-sm text-gray-600 mt-1">{small}</p>
-								</div>
-							))}
-						</div>
+						<PolicyCard />
 					</div>
+				</div>
 
-					<div
-						id="disclaimer"
-						className="scroll-mt-28 mt-10 bg-white border border-gray-200 border-l-4 border-l-red-600 rounded-r-xl p-6"
-					>
-						<h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-							<AlertCircle className="w-5 h-5 text-red-600" /> Disclaimer
-						</h3>
-						<p className="text-gray-700 leading-relaxed">
-							LBEF College pays the insurance premium to Siddhartha Premier Insurance Limited (SPIL) on
-							behalf of its students under the SPIL Vidyarthi Surakshya Policy. LBEF College has no
-							involvement or responsibility in the claim assessment or settlement process, which is handled
-							directly by SPIL in accordance with the policy terms and conditions.
+				{/* claim help, always one step away */}
+				<div className="border-y border-slate-200 bg-[#eaf2fb]">
+					<div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+						<p className="text-[#14233f]">
+							<span className="font-semibold">Need to make a claim?</span>{' '}
+							<span className="text-slate-600">Tell LBEF Sanjeevani within 30 days of the incident. They help with the form and documents.</span>
 						</p>
-						<p className="text-gray-700 mt-3">For further information, please refer to:</p>
-						<div className="flex flex-wrap gap-3 mt-3">
-							{DISCLAIMER_DOCS.map(([label, href]) => (
-								<a
-									key={href}
-									href={href}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-full transition"
-								>
-									<FileText className="w-4 h-4" /> {label}
+						<div className="flex shrink-0 gap-2">
+							<a href="tel:014544356" className="inline-flex items-center gap-2 rounded-lg bg-[#1f4e9c] px-4 py-2 text-sm font-semibold text-white hover:bg-[#183f80]">
+								<Phone className="h-4 w-4" /> Call 01-4544356
+							</a>
+							<a href="#claims" className="inline-flex items-center rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#1f4e9c] ring-1 ring-[#c9dcf2] hover:bg-sky-50">
+								See the claim steps
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[13rem_1fr] lg:px-8">
+					{/* contents */}
+					<nav aria-label="On this page" className="hidden lg:block">
+						<ol className="sticky top-28 space-y-0.5 border-l border-slate-200">
+							{NAV.map(([id, label]) => (
+								<li key={id}>
+									<a
+										href={`#${id}`}
+										className={`-ml-px block border-l-2 py-1.5 pl-4 text-sm transition-colors ${active === id
+											? 'border-[#1f4e9c] font-semibold text-[#1f4e9c]'
+											: 'border-transparent text-slate-500 hover:text-slate-800'}`}
+									>
+										{label}
+									</a>
+								</li>
+							))}
+						</ol>
+					</nav>
+
+					<div className="min-w-0">
+						{/* phones: contents as a scroller */}
+						<div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 lg:hidden">
+							{NAV.map(([id, label]) => (
+								<a key={id} href={`#${id}`} className="shrink-0 rounded-full bg-white px-3 py-1.5 text-sm font-medium text-slate-700 ring-1 ring-slate-200">
+									{label}
 								</a>
 							))}
 						</div>
-					</div>
-				</Section>
 
-				{/* 2. Why it matters */}
-				<Section className="bg-white">
-					<SectionHeading
-						kicker="Why LBEF EduShield matters"
-						title="More than insurance. A support system for students."
-						sub="Unexpected accidents, medical emergencies, and serious illnesses can create financial uncertainty and disrupt a student's education. LBEF EduShield reflects our commitment to student wellbeing by offering financial support during unforeseen circumstances, helping students stay focused on their educational journey."
-					/>
-					<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-						{PILLARS.map(({ icon: Icon, title, text }) => (
-							<div key={title} className="rounded-xl border border-gray-200 p-6 bg-gray-50">
-								<div className="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
-									<Icon className="w-6 h-6" />
+						<Part id="overview">
+							<H2>What is LBEF EduShield?</H2>
+							<div className="max-w-[68ch] space-y-4 text-[1.05rem] leading-relaxed text-slate-700">
+								<p>
+									LBEF EduShield is a student insurance initiative introduced by Lord Buddha Education Foundation
+									(LBEF) in collaboration with <strong>Siddhartha Premier Insurance Limited (SPIL)</strong>,
+									designed to provide financial protection to students and their families against specified
+									unforeseen risks.
+								</p>
+								<p>
+									Through this initiative, LBEF aims to support students and their families by helping reduce the
+									financial burden associated with eligible insured events, according to the applicable insurance
+									policy terms and conditions. LBEF EduShield reflects LBEF's commitment to student wellbeing,
+									safety and a supportive learning environment, helping students focus on their education with
+									greater peace of mind.
+								</p>
+							</div>
+
+							<ul className="mt-9 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+								{PILLARS.map(({ icon: Icon, title, text }) => (
+									<li key={title} className="flex gap-4">
+										<Icon className="mt-0.5 h-6 w-6 shrink-0 text-[#2aa7e8]" />
+										<div>
+											<h3 className="font-semibold text-[#14233f]">{title}</h3>
+											<p className="mt-1 text-[0.95rem] leading-relaxed text-slate-600">{text}</p>
+										</div>
+									</li>
+								))}
+							</ul>
+
+							<div id="disclaimer" className="mt-10 scroll-mt-28 rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+								<h3 className="flex items-center gap-2 font-semibold text-[#14233f]">
+									<AlertCircle className="h-5 w-5 text-[#c8102e]" /> Disclaimer
+								</h3>
+								<p className="mt-2 max-w-[70ch] leading-relaxed text-slate-700">
+									LBEF College pays the insurance premium to Siddhartha Premier Insurance Limited (SPIL) on behalf
+									of its students under the SPIL Vidyarthi Surakshya Policy. LBEF College has no involvement or
+									responsibility in the claim assessment or settlement process, which is handled directly by SPIL
+									in accordance with the policy terms and conditions.
+								</p>
+								<div className="mt-4 flex flex-wrap gap-3">
+									{DISCLAIMER_DOCS.map(([, href], i) => (
+										<a
+											key={href}
+											href={href}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="inline-flex items-center gap-2 rounded-lg bg-[#eaf2fb] px-4 py-2 text-sm font-semibold text-[#1f4e9c] hover:bg-[#dbe9f8]"
+										>
+											<FileText className="h-4 w-4" /> Disclaimer document {i + 1} (PDF)
+										</a>
+									))}
 								</div>
-								<h3 className="font-semibold text-gray-900 mb-2">{title}</h3>
-								<p className="text-gray-600 text-sm leading-relaxed">{text}</p>
 							</div>
-						))}
-					</div>
-				</Section>
+						</Part>
 
-				{/* 3. Coverage overview */}
-				<Section id="coverage">
-					<SectionHeading
-						kicker="What your LBEF EduShield covers"
-						title="A range of benefits designed to support students"
-						sub="LBEF EduShield offers multiple insurance coverage designed to provide financial support against different unexpected situations."
-					/>
-					<KeyValueTable head={['Coverage', 'Coverage limit']} rows={COVERAGE_OVERVIEW} />
-					<Note>
-						All benefit limits are subject to the policy's applicable conditions, sublimits, deductibles,
-						eligibility requirements and exclusions.
-					</Note>
+						<Part id="coverage">
+							<H2 sub="Pick what happened to see the benefits that may apply, or open any benefit below for its full details and limits.">
+								What is covered
+							</H2>
 
-					{/* 4. Detailed coverage */}
-					<h3 className="text-xl md:text-2xl font-bold text-gray-900 mt-14 mb-6">Detailed coverage</h3>
-					<div className="space-y-3">
-						{BENEFITS.map((b) => (
-							<BenefitCard
-								key={b.no}
-								benefit={b}
-								open={openBenefit === b.no}
-								onToggle={() => setOpenBenefit(openBenefit === b.no ? null : b.no)}
-							/>
-						))}
-					</div>
-				</Section>
-
-				{/* 5. Eligibility */}
-				<Section id="eligibility" className="bg-white">
-					<SectionHeading
-						kicker="Eligibility criteria"
-						title="Who is eligible for LBEF EduShield?"
-						sub="LBEF EduShield is designed for students enrolled under the applicable group insurance arrangement."
-					/>
-					<KeyValueTable head={['Criteria', 'Eligibility requirements']} rows={ELIGIBILITY} />
-					<h3 className="text-lg font-semibold text-gray-900 mt-8">Additional eligibility conditions</h3>
-					<List items={ADDITIONAL_ELIGIBILITY} />
-					<Note>
-						The final eligibility of an individual student is subject to enrollment and inclusion in the policy
-						schedule issued by the insurer.
-					</Note>
-
-					<h3 className="text-xl font-bold text-gray-900 mt-12 mb-2">Coverage availability</h3>
-					<p className="text-gray-700">
-						The policy provides 24-hour coverage throughout the policy period within Nepal, including:
-					</p>
-					<List
-						items={[
-							'At school, college, university or hostel premises.',
-							'While travelling to or from the educational institution.',
-							'During institution-authorized activities, educational tours and events.',
-							'At home or other locations within Nepal.',
-						]}
-					/>
-					<p className="text-gray-600 mt-4 text-sm">
-						Certain personal accident and critical illness benefits have worldwide territorial coverage, as
-						specified in the policy.
-					</p>
-				</Section>
-
-				{/* 6. Waiting periods */}
-				<Section id="waiting-periods">
-					<SectionHeading
-						kicker="Waiting periods"
-						title="Waiting Periods"
-						sub="The waiting period starts from the date your insurance coverage begins. You can access each benefit only after completing its specified waiting period."
-					/>
-					<KeyValueTable head={['Benefit', 'Waiting Period']} rows={WAITING_PERIODS} />
-					<Note>
-						<span className="font-semibold">Note:</span> Benefits with no waiting period are available from the
-						start of your insurance coverage, subject to the applicable terms and conditions.
-					</Note>
-				</Section>
-
-				{/* 7. Exclusions */}
-				<Section id="exclusions" className="bg-white">
-					<SectionHeading
-						kicker="Exclusions & limitations"
-						title="What is not covered?"
-						sub="Insurance coverage is subject to exclusions, waiting periods, deductibles, sublimits and other policy conditions."
-					/>
-					<div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
-						<h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-							<AlertCircle className="w-5 h-5 text-red-600" /> Major exclusions include
-						</h3>
-						<ul className="grid md:grid-cols-2 gap-x-8 gap-y-2.5">
-							{EXCLUSIONS.map((e) => (
-								<li key={e} className="flex gap-2 text-gray-700 text-sm leading-relaxed">
-									<span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-2" />
-									<span>{e}</span>
-								</li>
-							))}
-						</ul>
-						<p className="text-sm text-gray-500 mt-5">
-							For the complete list of exclusions and limitations, please refer to the official insurance
-							policy document.
-						</p>
-					</div>
-				</Section>
-
-				{/* 8. How to claim */}
-				<Section id="claims">
-					<SectionHeading
-						kicker="How to claim insurance reimbursement"
-						title="A simple step-by-step claim process"
-						sub="If a student experiences an event covered by LBEF EduShield, the student or parent can initiate the reimbursement process with the assistance of LBEF's student support team."
-					/>
-					<ol className="grid md:grid-cols-5 gap-5">
-						{CLAIM_STEPS.map((s, i) => (
-							<li key={s.title} className="relative bg-white border border-gray-200 rounded-xl p-5">
-								<span className="w-9 h-9 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-3">
-									{i + 1}
-								</span>
-								<h3 className="font-semibold text-gray-900 mb-2">{s.title}</h3>
-								<p className="text-sm text-gray-600 leading-relaxed">{s.text}</p>
-							</li>
-						))}
-					</ol>
-					<Note>
-						<span className="font-semibold">Important:</span> Claims should be notified to Siddhartha Premier
-						Insurance Limited within 30 days, as specified in the policy. The claim must be supported by the
-						required documentation and will be assessed according to the insurer's policy terms.
-					</Note>
-
-					{/* 9. Required documents */}
-					<h3 className="text-xl md:text-2xl font-bold text-gray-900 mt-14 mb-2 flex items-center gap-2">
-						<FileText className="w-6 h-6 text-blue-600" /> Documents you may need for an insurance claim
-					</h3>
-					<p className="text-gray-600 mb-6">
-						Depending on the type of claim, students or parents may be required to submit the following
-						documents.
-					</p>
-					<div className="grid md:grid-cols-2 gap-5">
-						{REQUIRED_DOCS.map((d) => (
-							<div key={d.title} className="border border-gray-200 rounded-xl p-6 bg-white">
-								<h4 className="font-semibold text-gray-900">{d.title}</h4>
-								<List items={d.items} />
+							{/* the finder */}
+							<div className="rounded-2xl bg-[#14233f] p-5 text-white md:p-6">
+								<p className="font-semibold">What happened?</p>
+								<div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="What happened?">
+									{SITUATIONS.map(({ id, label, icon: Icon }) => {
+										const on = situation === id;
+										return (
+											<button
+												key={id}
+												type="button"
+												aria-pressed={on}
+												onClick={() => pickSituation(id)}
+												className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2aa7e8] ${on
+													? 'bg-[#2aa7e8] text-[#0b1a33]'
+													: 'bg-white/10 text-white hover:bg-white/20'}`}
+											>
+												<Icon className="h-4 w-4" /> {label}
+											</button>
+										);
+									})}
+								</div>
+								<p className="mt-4 min-h-[1.5rem] text-sm text-slate-300" aria-live="polite">
+									{match
+										? `${match.benefits.length === 1 ? 'This benefit' : `These ${match.benefits.length} benefits`} may apply, subject to the policy terms: ${match.benefits
+												.map((no) => BENEFITS.find((b) => b.no === no)?.title)
+												.join(', ')}.`
+										: 'Every benefit is listed below.'}
+								</p>
 							</div>
-						))}
-					</div>
-					<p className="text-sm text-gray-500 mt-4">
-						The final document requirements may differ according to the nature of the claim. Siddhartha Premier
-						Insurance Limited may request additional supporting documents during claim assessment.
-					</p>
 
-					{/* 10. Processing time */}
-					<h3 className="text-xl md:text-2xl font-bold text-gray-900 mt-14 mb-4 flex items-center gap-2">
-						<Clock className="w-6 h-6 text-blue-600" /> How long does it take to process a claim?
-					</h3>
-					<div className="grid md:grid-cols-2 gap-8">
-						<div className="space-y-3 text-gray-700 leading-relaxed">
-							<p>
-								Every insurance claim undergoes a verification and assessment process to ensure that it meets
-								the requirements of the insurance policy.
+							<div className="mt-6 border-t border-slate-300">
+								{BENEFITS.map((b) => (
+									<BenefitRow
+										key={b.no}
+										benefit={b}
+										dim={!!match && !match.benefits.includes(b.no)}
+										open={openBenefit === b.no}
+										onToggle={() => setOpenBenefit(openBenefit === b.no ? null : b.no)}
+									/>
+								))}
+							</div>
+
+							<details className="group mt-8 rounded-2xl bg-white ring-1 ring-slate-200">
+								<summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-semibold text-[#14233f] [&::-webkit-details-marker]:hidden">
+									All coverage limits at a glance
+									<ChevronDown className="h-5 w-5 text-slate-400 transition-transform group-open:rotate-180" />
+								</summary>
+								<dl className="divide-y divide-slate-100 px-6 pb-4">
+									{COVERAGE_OVERVIEW.map(([k, v]) => (
+										<div key={k} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-2.5">
+											<dt className="text-slate-700">{k}</dt>
+											<dd className="font-semibold tabular-nums text-[#14233f]">{v}</dd>
+										</div>
+									))}
+								</dl>
+							</details>
+							<Note>
+								All benefit limits are subject to the policy's applicable conditions, sublimits, deductibles,
+								eligibility requirements and exclusions.
+							</Note>
+						</Part>
+
+						<Part id="eligibility">
+							<H2 sub="LBEF EduShield is designed for students enrolled under the applicable group insurance arrangement.">
+								Who is eligible
+							</H2>
+							<dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+								{ELIGIBILITY.map(([k, v]) => (
+									<div key={k}>
+										<dt className="font-semibold text-[#14233f]">{k}</dt>
+										<dd className="mt-1 leading-relaxed text-slate-600">{v}</dd>
+									</div>
+								))}
+							</dl>
+							<h3 className="mt-10 font-semibold text-[#14233f]">Additional eligibility conditions</h3>
+							<List items={ADDITIONAL_ELIGIBILITY} />
+							<Note>
+								The final eligibility of an individual student is subject to enrollment and inclusion in the policy
+								schedule issued by the insurer.
+							</Note>
+
+							<h3 className="mt-10 font-semibold text-[#14233f]">Where you are covered</h3>
+							<p className="mt-1 text-slate-700">
+								The policy provides 24-hour coverage throughout the policy period within Nepal, including:
 							</p>
-							<p>
-								Once the required documents are submitted, Siddhartha Premier Insurance Limited reviews the
-								claim and determines the admissible amount according to the applicable policy terms.
-							</p>
-							<p>
-								The processing time depends on the nature of the claim, completeness of the submitted documents
-								and the insurer's assessment process. The insurance proposal document does not specify a fixed
-								claim processing timeline in days.
-							</p>
-						</div>
-						<div className="bg-blue-50 rounded-xl p-6">
-							<p className="font-semibold text-gray-900">To help avoid delays:</p>
 							<List
 								items={[
-									'Submit all required documents together.',
-									'Ensure that bills and reports are clear and readable.',
-									'Provide accurate student and policy information.',
-									'Respond promptly if the insurer requests additional documents.',
+									'At school, college, university or hostel premises.',
+									'While travelling to or from the educational institution.',
+									'During institution-authorized activities, educational tours and events.',
+									'At home or other locations within Nepal.',
 								]}
 							/>
-							<p className="text-sm text-gray-600 mt-4">
-								LBEF's designated student insurance support team can assist students in communicating with the
-								insurance company regarding claim updates.
+							<p className="mt-4 text-sm text-slate-500">
+								Certain personal accident and critical illness benefits have worldwide territorial coverage, as
+								specified in the policy.
 							</p>
-						</div>
-					</div>
-				</Section>
+						</Part>
 
-				{/* 11. Terms */}
-				<Section id="terms" className="bg-white">
-					<SectionHeading
-						kicker="Terms & conditions"
-						title="Important terms governing LBEF EduShield"
-						sub="All benefits under LBEF EduShield are subject to the official insurance policy terms, conditions, definitions, exclusions and limitations. The following conditions apply:"
-					/>
-					<ol className="grid md:grid-cols-2 gap-x-10 gap-y-5">
-						{TERMS.map(([t, d], i) => (
-							<li key={t} className="flex gap-3">
-								<span className="text-blue-600 font-bold w-6 shrink-0">{i + 1}.</span>
-								<p className="text-gray-700 text-sm leading-relaxed">
-									<span className="font-semibold text-gray-900">{t}:</span> {d}
-								</p>
-							</li>
-						))}
-					</ol>
-				</Section>
+						<Part id="waiting-periods">
+							<H2 sub="The waiting period starts from the date your insurance coverage begins. You can access each benefit only after completing its specified waiting period.">
+								Waiting periods
+							</H2>
+							{/* drawn to scale: day 0 to day 90 */}
+							<div className="rounded-2xl bg-white p-5 ring-1 ring-slate-200 md:p-6">
+								<ul className="space-y-4">
+									{WAITING_PERIODS.map(([benefit, wait]) => {
+										const d = WAIT_DAYS[wait] ?? 0;
+										return (
+											<li key={benefit} className="grid gap-1.5 md:grid-cols-[16rem_1fr] md:items-center md:gap-6">
+												<span className="text-[0.95rem] text-slate-700">{benefit}</span>
+												<span className="flex items-center gap-3">
+													<span className="relative h-2.5 flex-1 rounded-full bg-[#e3f3fc]">
+														{d > 0 && (
+															<span className="absolute inset-y-0 left-0 rounded-full bg-[repeating-linear-gradient(135deg,#9fb3cf_0_4px,#c7d4e6_4px_8px)]" style={{ width: `${(d / 90) * 100}%` }} />
+														)}
+														<span className="absolute inset-y-0 rounded-r-full bg-[#2aa7e8]" style={{ left: `${(d / 90) * 100}%`, right: 0 }} />
+													</span>
+													<span className={`w-28 shrink-0 text-right text-sm font-semibold tabular-nums ${d ? 'text-[#14233f]' : 'text-[#1a7fb5]'}`}>
+														{d ? `${d} days` : 'From day one'}
+													</span>
+												</span>
+											</li>
+										);
+									})}
+								</ul>
+								<div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500 md:ml-[17.5rem]">
+									<span className="inline-flex items-center gap-2"><span className="h-2.5 w-5 rounded-full bg-[repeating-linear-gradient(135deg,#9fb3cf_0_4px,#c7d4e6_4px_8px)]" /> Waiting</span>
+									<span className="inline-flex items-center gap-2"><span className="h-2.5 w-5 rounded-full bg-[#2aa7e8]" /> Covered</span>
+									<span>Scale: 0 to 90 days from the start of cover</span>
+								</div>
+							</div>
+							<Note>
+								<span className="font-semibold">Note:</span> Benefits with no waiting period are available from the
+								start of your insurance coverage, subject to the applicable terms and conditions.
+							</Note>
+						</Part>
 
-				{/* 12. FAQs */}
-				<Section id="faqs">
-					<SectionHeading kicker="Frequently asked questions" title="LBEF EduShield FAQs" />
-					<div className="max-w-4xl">
-						{FAQS.map(([q, a]) => (
-							<FaqItem key={q} q={q} a={a} />
-						))}
-					</div>
-				</Section>
-
-				{/* 13. Contact */}
-				<Section id="contact" className="bg-white">
-					<SectionHeading
-						kicker="Contact for insurance support"
-						title="We're here to help"
-						sub="Have questions about LBEF EduShield, coverage, claim documents or the reimbursement process? Our designated support team is here to guide students and parents through the insurance process."
-					/>
-					<div className="grid md:grid-cols-2 gap-6">
-						<div className="bg-blue-600 text-white rounded-xl p-7">
-							<p className="text-sm uppercase tracking-wider text-blue-100 mb-1">LBEF EduShield Support</p>
-							<h3 className="text-xl font-bold mb-5">LBEF Sanjeevani</h3>
-							<ul className="space-y-3">
-								<li className="flex items-center gap-3">
-									<Mail className="w-5 h-5 shrink-0" />
-									<a href="mailto:sanjeevani@lbef.edu.np" className="hover:underline">
-										sanjeevani@lbef.edu.np
-									</a>
-								</li>
-								<li className="flex items-center gap-3">
-									<Phone className="w-5 h-5 shrink-0" />
-									<a href="tel:014544356" className="hover:underline">
-										01-4544356
-									</a>
-								</li>
-								<li className="flex items-center gap-3">
-									<Building2 className="w-5 h-5 shrink-0" />
-									<span>LBEF, Maitidevi, Kathmandu, Nepal</span>
-								</li>
+						<Part id="exclusions">
+							<H2 sub="Insurance coverage is subject to exclusions, waiting periods, deductibles, sublimits and other policy conditions.">
+								What is not covered
+							</H2>
+							<p className="font-semibold text-[#14233f]">Major exclusions include:</p>
+							<ul className="mt-4 grid gap-x-10 gap-y-3 md:grid-cols-2">
+								{(allExclusions ? EXCLUSIONS : EXCLUSIONS.slice(0, 8)).map((e) => (
+									<li key={e} className="flex gap-3 text-[0.95rem] leading-relaxed text-slate-700">
+										<X className="mt-1 h-4 w-4 shrink-0 text-[#c8102e]" aria-hidden />
+										<span>{e}</span>
+									</li>
+								))}
 							</ul>
-						</div>
-						<div className="bg-gray-50 border border-gray-200 rounded-xl p-7">
-							<p className="text-sm uppercase tracking-wider text-gray-500 mb-1">Insurance Partner</p>
-							<h3 className="text-xl font-bold text-gray-900">Siddhartha Premier Insurance Limited</h3>
-							<p className="text-gray-700 mt-1 mb-5">
-								<span className="font-semibold text-gray-900">Kailash Karki</span>, Branch Incharge
+							{!allExclusions && (
+								<button type="button" onClick={() => setAllExclusions(true)} className="mt-5 text-sm font-semibold text-[#1f4e9c] hover:underline">
+									Show all {EXCLUSIONS.length} exclusions
+								</button>
+							)}
+							<p className="mt-6 text-sm text-slate-500">
+								For the complete list of exclusions and limitations, please refer to the official insurance policy
+								document.
 							</p>
-							<ul className="space-y-3 text-gray-700">
-								<li className="flex items-center gap-3">
-									<Phone className="w-5 h-5 shrink-0 text-blue-600" />
-									<span>
-										<a href="tel:015329617" className="hover:underline">
-											01-5329617
-										</a>{' '}
-										/{' '}
-										<a href="tel:9851014898" className="hover:underline">
-											9851014898
-										</a>
-									</span>
-								</li>
-								<li className="flex items-center gap-3">
-									<Mail className="w-5 h-5 shrink-0 text-blue-600" />
-									<a href="mailto:kailash.karki@spil.com.np" className="hover:underline break-all">
-										kailash.karki@spil.com.np
-									</a>
-								</li>
-							</ul>
-						</div>
+						</Part>
+
+						<Part id="claims">
+							<H2 sub="If a student experiences an event covered by LBEF EduShield, the student or parent can initiate the reimbursement process with the assistance of LBEF's student support team.">
+								How to claim
+							</H2>
+							<ol className="relative ml-4 border-l-2 border-[#cfe3f5]">
+								{CLAIM_STEPS.map((s, i) => (
+									<li key={s.title} className="relative pb-8 pl-9 last:pb-0">
+										<span className="absolute -left-[17px] top-0 grid h-8 w-8 place-items-center rounded-full bg-[#1f4e9c] text-sm font-bold text-white ring-4 ring-[#f4f8fc]">
+											{i + 1}
+										</span>
+										<h3 className="pt-1 font-semibold text-[#14233f]">{s.title}</h3>
+										<p className="mt-1 max-w-[62ch] leading-relaxed text-slate-600">{s.text}</p>
+										{i < 3 && <p className="mt-1 text-xs font-medium text-slate-400">With LBEF Sanjeevani</p>}
+										{i >= 3 && <p className="mt-1 text-xs font-medium text-slate-400">By SPIL</p>}
+									</li>
+								))}
+							</ol>
+							<Note>
+								<span className="font-semibold">Important:</span> Claims should be notified to Siddhartha Premier
+								Insurance Limited within 30 days, as specified in the policy. The claim must be supported by the
+								required documentation and will be assessed according to the insurer's policy terms.
+							</Note>
+
+							<h3 className="mt-12 text-xl font-bold text-[#14233f]">Documents you may need</h3>
+							<p className="mt-1 text-slate-600">
+								Depending on the type of claim, students or parents may be required to submit the following documents.
+							</p>
+							<div className="mt-5 rounded-2xl bg-white ring-1 ring-slate-200">
+								<div role="tablist" aria-label="Type of claim" className="flex gap-1 overflow-x-auto border-b border-slate-200 px-3 pt-3">
+									{REQUIRED_DOCS.map((d, i) => (
+										<button
+											key={d.title}
+											type="button"
+											role="tab"
+											aria-selected={docTab === i}
+											onClick={() => setDocTab(i)}
+											className={`shrink-0 rounded-t-lg border-b-2 px-4 py-2.5 text-sm font-medium transition ${docTab === i
+												? 'border-[#1f4e9c] text-[#1f4e9c]'
+												: 'border-transparent text-slate-500 hover:text-slate-800'}`}
+										>
+											{d.title.replace(/^For /, '').replace(/^./, (c) => c.toUpperCase())}
+										</button>
+									))}
+								</div>
+								<div role="tabpanel" className="p-6">
+									<List items={REQUIRED_DOCS[docTab].items} />
+								</div>
+							</div>
+							<p className="mt-4 text-sm text-slate-500">
+								The final document requirements may differ according to the nature of the claim. Siddhartha Premier
+								Insurance Limited may request additional supporting documents during claim assessment.
+							</p>
+
+							<div className="mt-12 grid gap-8 md:grid-cols-2">
+								<div>
+									<h3 className="flex items-center gap-2 text-xl font-bold text-[#14233f]">
+										<Clock className="h-5 w-5 text-[#2aa7e8]" /> How long a claim takes
+									</h3>
+									<div className="mt-3 space-y-3 leading-relaxed text-slate-700">
+										<p>
+											Every insurance claim undergoes a verification and assessment process to ensure that it meets
+											the requirements of the insurance policy.
+										</p>
+										<p>
+											Once the required documents are submitted, Siddhartha Premier Insurance Limited reviews the
+											claim and determines the admissible amount according to the applicable policy terms.
+										</p>
+										<p>
+											The processing time depends on the nature of the claim, completeness of the submitted documents
+											and the insurer's assessment process. The insurance proposal document does not specify a fixed
+											claim processing timeline in days.
+										</p>
+									</div>
+								</div>
+								<div className="self-start rounded-2xl bg-[#eaf2fb] p-6">
+									<p className="font-semibold text-[#14233f]">To help avoid delays</p>
+									<List
+										items={[
+											'Submit all required documents together.',
+											'Ensure that bills and reports are clear and readable.',
+											'Provide accurate student and policy information.',
+											'Respond promptly if the insurer requests additional documents.',
+										]}
+									/>
+									<p className="mt-4 text-sm text-slate-600">
+										LBEF's designated student insurance support team can assist students in communicating with the
+										insurance company regarding claim updates.
+									</p>
+								</div>
+							</div>
+						</Part>
+
+						<Part id="terms">
+							<H2 sub="All benefits under LBEF EduShield are subject to the official insurance policy terms, conditions, definitions, exclusions and limitations. The following conditions apply:">
+								Terms and conditions
+							</H2>
+							<dl className="grid gap-x-10 gap-y-5 md:grid-cols-2">
+								{(allTerms ? TERMS : TERMS.slice(0, 6)).map(([t, d]) => (
+									<div key={t}>
+										<dt className="font-semibold text-[#14233f]">{t.replace(/^./, (c) => c.toUpperCase())}</dt>
+										<dd className="mt-1 text-[0.95rem] leading-relaxed text-slate-600">{d}</dd>
+									</div>
+								))}
+							</dl>
+							{!allTerms && (
+								<button type="button" onClick={() => setAllTerms(true)} className="mt-6 text-sm font-semibold text-[#1f4e9c] hover:underline">
+									Show all {TERMS.length} terms
+								</button>
+							)}
+						</Part>
+
+						<Part id="faqs">
+							<H2>Questions students ask</H2>
+							<div className="max-w-[72ch] border-t border-slate-200">
+								{FAQS.map(([q, a]) => (
+									<FaqItem key={q} q={q} a={a} />
+								))}
+							</div>
+						</Part>
+
+						<Part id="contact">
+							<H2 sub="Have questions about LBEF EduShield, coverage, claim documents or the reimbursement process? Our designated support team is here to guide students and parents through the insurance process.">
+								Contact
+							</H2>
+							<div className="grid gap-5 md:grid-cols-2">
+								<div className="rounded-2xl bg-[#1f4e9c] p-7 text-white">
+									<p className="text-sm text-sky-100">Start here for any claim or question</p>
+									<h3 className="mt-1 text-xl font-bold">LBEF Sanjeevani</h3>
+									<ul className="mt-5 space-y-3">
+										<li className="flex items-center gap-3">
+											<Mail className="h-5 w-5 shrink-0" />
+											<a href="mailto:sanjeevani@lbef.edu.np" className="hover:underline">sanjeevani@lbef.edu.np</a>
+										</li>
+										<li className="flex items-center gap-3">
+											<Phone className="h-5 w-5 shrink-0" />
+											<a href="tel:014544356" className="hover:underline">01-4544356</a>
+										</li>
+										<li className="flex items-center gap-3">
+											<Building2 className="h-5 w-5 shrink-0" />
+											<span>LBEF, Maitidevi, Kathmandu, Nepal</span>
+										</li>
+									</ul>
+								</div>
+								<div className="rounded-2xl bg-white p-7 ring-1 ring-slate-200">
+									<p className="text-sm text-slate-500">Insurance partner, for claim status</p>
+									<h3 className="mt-1 text-xl font-bold text-[#14233f]">Siddhartha Premier Insurance Limited</h3>
+									<p className="mt-1 text-slate-700">
+										<span className="font-semibold text-[#14233f]">Kailash Karki</span>, Branch Incharge
+									</p>
+									<ul className="mt-5 space-y-3 text-slate-700">
+										<li className="flex items-center gap-3">
+											<Phone className="h-5 w-5 shrink-0 text-[#1f4e9c]" />
+											<span>
+												<a href="tel:015329617" className="hover:underline">01-5329617</a> /{' '}
+												<a href="tel:9851014898" className="hover:underline">9851014898</a>
+											</span>
+										</li>
+										<li className="flex items-center gap-3">
+											<Mail className="h-5 w-5 shrink-0 text-[#1f4e9c]" />
+											<a href="mailto:kailash.karki@spil.com.np" className="break-all hover:underline">kailash.karki@spil.com.np</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</Part>
 					</div>
-				</Section>
+				</div>
 			</div>
 		</>
 	);

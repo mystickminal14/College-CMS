@@ -19,4 +19,11 @@ export interface EventModel {
   endDate?: string;
   endTime?: string;
   status?: string;
+  /** where the event comes from: the college calendar (Edusys) or Evolve (LBEF Evolve Passport) */
+  source?: "edusys" | "evolve";
+  /** Evolve category name (sets the colour, see config/eventColors.ts) */
+  category?: string;
+  /** Evolve category icon name */
+  categoryIcon?: string;
+  eventCode?: string;
 }
