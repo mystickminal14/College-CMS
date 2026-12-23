@@ -95,6 +95,21 @@ if ($seo && $seo['found']) {
         . ';</script>';
 
     $html = str_ireplace('</head>', $inject . '</head>', $html);
+
+    // Same title and description on the first screen, visible until React loads.
+    $boot = [
+        'title'       => trim(explode('|', (string) $seo['title'])[0]),
+        'description' => (string) $seo['description'],
+    ];
+    foreach ($boot as $name => $text) {
+        if ($text === '') continue;
+        $html = preg_replace_callback(
+            "/<!--boot:$name-->.*?<!--\\/boot:$name-->/s",
+            function () use ($e, $text) { return $e($text); },
+            $html,
+            1
+        );
+    }
 }
 
 header('Content-Type: text/html; charset=utf-8');

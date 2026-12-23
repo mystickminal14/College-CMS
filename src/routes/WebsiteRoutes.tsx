@@ -1,10 +1,6 @@
 import { lazy } from "react";
 import { Navigate } from "react-router-dom";
 import { WebsiteLayout } from "../website/WebLayout";
-import CourseDetailsByID from "../pages/courses/CourseDetailsById";
-import PreviewBlog from "../pages/blogs/PreviewBlog";
-import BlogsPAge from "../website/pages/blogs/BlogsPage";
-import VerificationPage from "../website/pages/verifications/Verifications";
 
 
 
@@ -12,6 +8,10 @@ import VerificationPage from "../website/pages/verifications/Verifications";
    Lazy Loaded Pages
 ======================= */
 
+const CourseDetailsByID = lazy(() => import("../pages/courses/CourseDetailsById"));
+const PreviewBlog = lazy(() => import("../pages/blogs/PreviewBlog"));
+const BlogsPAge = lazy(() => import("../website/pages/blogs/BlogsPage"));
+const VerificationPage = lazy(() => import("../website/pages/verifications/Verifications"));
 const HomePage = lazy(() => import("../website/pages/home/Home"));
 const AcademicHolidays = lazy(() => import("../website/pages/academic-holidays/AcademicHolidays"));
 const OurTeamWeb = lazy(() => import("../website/pages/our-team/OurTeam"));

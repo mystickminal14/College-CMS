@@ -1,8 +1,9 @@
 import butterfly from "../../../../assets/butterfiles.webp";
 
-export default function PageLoader({ text = "Loading..." }) {
+/** Covers the screen by default; `inline` fills only the content area, so the menu around it stays visible. */
+export default function PageLoader({ text = "Loading...", inline = false }) {
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-white/90 backdrop-blur-sm z-50">
+    <div className={inline ? "flex min-h-[80vh] items-center justify-center" : "fixed inset-0 flex items-center justify-center bg-white/90 backdrop-blur-sm z-50"}>
       <div className="flex flex-col items-center justify-center">
         <div className="relative w-40 h-40 flex items-center justify-center mb-6">
           {/* Spinning ring */}

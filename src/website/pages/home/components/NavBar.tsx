@@ -185,6 +185,7 @@ export function NavBar() {
         { name: "Fee Planner", link: "/fee-payment-planners" },
         { name: "Payment Modes", link: "/payment-modes" },
         { name: "Support Ticket", link: "https://support.lbef.info/" },
+        { name: "Verify Certificate", link: "/verification#certificate" },
         { name: "Verification", link: "/verification" },
         {
           name: "Alumni",

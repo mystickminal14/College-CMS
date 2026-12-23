@@ -1,10 +1,12 @@
 
 export const PCPS_BASE_URL = import.meta.env.VITE_PCPS_BASE_URL ?? 'https://edusysapi.lbef.info';
 
-// Evolve Passport (evolveapi.lbef.info). The website only reads its public event calendar
-// (GET /public/events/calendar, no sign-in) to show Evolve events on /events beside Edusys.
+// Evolve Passport (evolveapi.lbef.info). The website only uses its public, no-sign-in routes:
+// GET /public/events/calendar (Evolve events on /events beside Edusys) and
+// GET /public/certificates/:code (certificate check on /verification).
 export const EVOLVE_API_URL: string = import.meta.env.VITE_EVOLVE_API_URL ?? 'https://evolveapi.lbef.info/api/v1';
 export const EVOLVE_CALENDAR_CACHE_KEY = 'evolve_calendar';
+export const EVOLVE_CERTIFICATE_CACHE_KEY = 'evolve_certificate';
 
 // The visitor register lives on the PHP edusys API, not the Node server the
 // rest of the CMS talks to. Its routes all hang off /api, and the photos it

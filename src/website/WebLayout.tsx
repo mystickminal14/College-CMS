@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import { NavBar } from "./pages/home/components/NavBar";
 import { ScrollToTop } from "../Scrolltop";
 import Footer from "./pages/home/components/Footer";
 import NiaaChatbot from "./Chatbot";
 import PopupDisplay from "./comp/PopupDisplay";
+import PageLoader from "./pages/home/components/Loader";
 
 export function WebsiteLayout() {
   return (
@@ -11,7 +13,9 @@ export function WebsiteLayout() {
       <ScrollToTop />
       <NavBar />
       <main className="relative">
-        <Outlet />
+        <Suspense fallback={<PageLoader text="Loading page..." inline />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <Footer />

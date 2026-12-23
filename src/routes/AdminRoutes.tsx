@@ -1,50 +1,18 @@
-import { Navigate, useLocation } from "react-router-dom";
-import type { ReactNode } from "react";
+import { Navigate, useLocation, type RouteObject } from "react-router-dom";
+import { lazy, type ComponentType, type ReactNode } from "react";
 
-import AppLayout from "../components/layout/AppLayout";
-import LoginPage from "../login/page/LoginPage";
-import UserPage from "../pages/users/UserTable";
-import AlumniPage from "../pages/alumni/AlumniPage";
-import NewsPage from "../pages/news/NewsPage";
-import RecognitionsPage from "../pages/recognitions/RecognitionPage";
-import TeamsPage from "../pages/our-teams/OurTeam";
-import DownloadsPage from "../pages/handbook/DownloadsPage";
-import HolidaysPage from "../pages/holiday/HolidayPage";
-import CoursePage from "../pages/courses/CousePage";
-import CourseDetails from "../pages/courses/CourseDetails";
-import AddCourseDetailsPage from "../pages/add-course/AddCourseDetailsPage";
-import EditCourseDetailsPage from "../pages/add-course/EditCourseDetailsPage";
-import NoticesPage from "../pages/notices/NoticesPage";
-import NotFoundPage from "../components/NoRouteFound";
-import IntakePage from "../pages/intake-calender/IntakePage";
-import PlannersPage from "../pages/academic-planner/AcademicPlanner";
-import ContactPage from "../pages/contact/ContactTable";
-import AchievementPage from "../pages/achivement/Achivement";
-import ConnectsPage from "../pages/lbef-connect/LbefConnect";
-import GallerysPage from "../pages/gallery/GalleryPage";
-import DocumentPage from "../pages/docs-required/DocsPage";
-import JournalsPage from "../pages/journal/JournalPage";
-import JournalDetails from "../pages/journal/JournalDetails";
-import EditorialPage from "../pages/editorial-board/EditorialBoard";
-import PageSeoPage from "../pages/page-seo/PageSeoPage";
-
+import PageLoader from "../website/pages/home/components/Loader";
 import useMe from "../login/hooks/useMe";
 import { getHomeRoute } from "../login/utils/homeRoute";
 import type { PermissionNameType } from "../login/model/permission";
-import PlannerCoursePage from "../pages/planner-course/PlannerCourse";
-import FeePlannersPage from "../pages/fee-planner/FeePlanner";
-import ScholarshipPage from "../pages/scholarship/ScholarPage";
-import HeroSectionPage from "../pages/hero-section/HeroSectIonPage";
-import PopupPage from "../pages/popup/PopupPage";
-import FaqPage from "../pages/Faq/FaqPAge";
-import BlogsPage from "../pages/blogs/BlogsPage";
-import AddBlogPage from "../pages/blogs/components/AddBlogPage";
-import BlogFormPage from "../pages/blogs/components/EditPage";
-import VacancyPage from "../pages/job-vacancy/vacancy/VacancyPage";
-import ApplicantPage from "../pages/job-vacancy/applicant/ApplicantPage";
-import CourseRegistrationPage from "../pages/course-registration/CourseRegistrationPage";
-import VisitorBookPage from "../pages/visitor-book/VisitorBookPage";
-import ClubsPage from "../pages/clubs/ClubsPage";
+
+// Admin pages load only when opened, so website visitors do not download the CMS.
+// The router fetches them before rendering. Do not switch these to React.lazy: it can delay the
+// first commit, and the Tiptap editors destroy themselves if not mounted straight away.
+const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({ Component: (await load()).default });
+
+const LoginPage = lazy(() => import("../login/page/LoginPage"));
+const NotFoundPage = lazy(() => import("../components/NoRouteFound"));
 
 // ------------------ ROUTE PERMISSIONS ------------------
 const routePermissions: Record<string, PermissionNameType | null> = {
@@ -138,59 +106,59 @@ const LoginRoute = () => {
 };
 
 // ------------------ ADMIN ROUTES ------------------
-export const adminRoutes = [
+export const adminRoutes: RouteObject[] = [
   { path: "/admin/auth", element: <LoginRoute /> },
   {
     path: "/app",
-    element: (
-      <ProtectedRoute>
-        <AppLayout />
-      </ProtectedRoute>
-    ),
+    hydrateFallbackElement: <PageLoader />,
+    lazy: async () => {
+      const { default: AppLayout } = await import("../components/layout/AppLayout");
+      return { element: <ProtectedRoute><AppLayout /></ProtectedRoute> };
+    },
     children: [
-      { path: "course", element: <CoursePage /> },
-      { path: "course-details/:id", element: <CourseDetails /> },
-      { path: "course-details/add/:id", element: <AddCourseDetailsPage /> },
-      { path: "course-details/:key/add/:id", element: <AddCourseDetailsPage /> },
-      { path: "course-details/edit/:id", element: <EditCourseDetailsPage /> },
-      { path: "administation/notice", element: <NoticesPage /> },
-      { path: "visitor", element: <VisitorBookPage /> },
-      { path: "administation/contact", element: <ContactPage /> },
-      { path: "students/planner", element: <PlannersPage /> },
-      { path: "students/planner-course", element: <PlannerCoursePage /> },
-      { path: "hero-section", element: <HeroSectionPage /> },
-      { path: "popup", element: <PopupPage /> },
+      { path: "course", lazy: page(() => import("../pages/courses/CousePage")) },
+      { path: "course-details/:id", lazy: page(() => import("../pages/courses/CourseDetails")) },
+      { path: "course-details/add/:id", lazy: page(() => import("../pages/add-course/AddCourseDetailsPage")) },
+      { path: "course-details/:key/add/:id", lazy: page(() => import("../pages/add-course/AddCourseDetailsPage")) },
+      { path: "course-details/edit/:id", lazy: page(() => import("../pages/add-course/EditCourseDetailsPage")) },
+      { path: "administation/notice", lazy: page(() => import("../pages/notices/NoticesPage")) },
+      { path: "visitor", lazy: page(() => import("../pages/visitor-book/VisitorBookPage")) },
+      { path: "administation/contact", lazy: page(() => import("../pages/contact/ContactTable")) },
+      { path: "students/planner", lazy: page(() => import("../pages/academic-planner/AcademicPlanner")) },
+      { path: "students/planner-course", lazy: page(() => import("../pages/planner-course/PlannerCourse")) },
+      { path: "hero-section", lazy: page(() => import("../pages/hero-section/HeroSectIonPage")) },
+      { path: "popup", lazy: page(() => import("../pages/popup/PopupPage")) },
 
-      { path: "students/fee-planner", element: <FeePlannersPage /> },
-      { path: "students/downloads", element: <DownloadsPage /> },
-      { path: "user", element: <UserPage /> },
-      { path: "alumni/screen", element: <AlumniPage /> },
+      { path: "students/fee-planner", lazy: page(() => import("../pages/fee-planner/FeePlanner")) },
+      { path: "students/downloads", lazy: page(() => import("../pages/handbook/DownloadsPage")) },
+      { path: "user", lazy: page(() => import("../pages/users/UserTable")) },
+      { path: "alumni/screen", lazy: page(() => import("../pages/alumni/AlumniPage")) },
 
-      { path: "administation/achievement", element: <AchievementPage /> },
-      { path: "admission/scholarship", element: <ScholarshipPage /> },
-      { path: "faq", element: <FaqPage /> },
+      { path: "administation/achievement", lazy: page(() => import("../pages/achivement/Achivement")) },
+      { path: "admission/scholarship", lazy: page(() => import("../pages/scholarship/ScholarPage")) },
+      { path: "faq", lazy: page(() => import("../pages/Faq/FaqPAge")) },
 
-      { path: "media/news", element: <NewsPage /> },
-      { path: "media/connect", element: <ConnectsPage /> },
-      { path: "media/gallery", element: <GallerysPage /> },
-      { path: "administation/recognition", element: <RecognitionsPage /> },
-      { path: "teams", element: <TeamsPage /> },
-      { path: "administation/holiday", element: <HolidaysPage /> },
-      { path: "admission/intake", element: <IntakePage /> },
-      { path: "admission/docs", element: <DocumentPage /> },
-      { path: "media/journals", element: <JournalsPage /> },
-      { path: "media/journals/:id", element: <JournalDetails /> },
-      { path: "media/editorial-board", element: <EditorialPage /> },
-      { path: "media/blogs", element: <BlogsPage /> },
-      { path: "media/blogs/add", element: <AddBlogPage /> },
-      { path: "media/blogs/edit/:id", element: <BlogFormPage /> },
-      { path: "media/seo", element: <PageSeoPage /> },
+      { path: "media/news", lazy: page(() => import("../pages/news/NewsPage")) },
+      { path: "media/connect", lazy: page(() => import("../pages/lbef-connect/LbefConnect")) },
+      { path: "media/gallery", lazy: page(() => import("../pages/gallery/GalleryPage")) },
+      { path: "administation/recognition", lazy: page(() => import("../pages/recognitions/RecognitionPage")) },
+      { path: "teams", lazy: page(() => import("../pages/our-teams/OurTeam")) },
+      { path: "administation/holiday", lazy: page(() => import("../pages/holiday/HolidayPage")) },
+      { path: "admission/intake", lazy: page(() => import("../pages/intake-calender/IntakePage")) },
+      { path: "admission/docs", lazy: page(() => import("../pages/docs-required/DocsPage")) },
+      { path: "media/journals", lazy: page(() => import("../pages/journal/JournalPage")) },
+      { path: "media/journals/:id", lazy: page(() => import("../pages/journal/JournalDetails")) },
+      { path: "media/editorial-board", lazy: page(() => import("../pages/editorial-board/EditorialBoard")) },
+      { path: "media/blogs", lazy: page(() => import("../pages/blogs/BlogsPage")) },
+      { path: "media/blogs/add", lazy: page(() => import("../pages/blogs/components/AddBlogPage")) },
+      { path: "media/blogs/edit/:id", lazy: page(() => import("../pages/blogs/components/EditPage")) },
+      { path: "media/seo", lazy: page(() => import("../pages/page-seo/PageSeoPage")) },
 
-      { path: "job-vacancy/vacancy", element: <VacancyPage /> },
-      { path: "job-vacancy/applicant/:vacancyId", element: <ApplicantPage /> },
+      { path: "job-vacancy/vacancy", lazy: page(() => import("../pages/job-vacancy/vacancy/VacancyPage")) },
+      { path: "job-vacancy/applicant/:vacancyId", lazy: page(() => import("../pages/job-vacancy/applicant/ApplicantPage")) },
 
-      { path: "course-registration", element: <CourseRegistrationPage /> },
-      { path: "clubs", element: <ClubsPage /> },
+      { path: "course-registration", lazy: page(() => import("../pages/course-registration/CourseRegistrationPage")) },
+      { path: "clubs", lazy: page(() => import("../pages/clubs/ClubsPage")) },
 
       // Catch-all unknown routes inside /app
       { path: "*", element: <NotFoundPage /> },
