@@ -180,6 +180,7 @@ export function NavBar() {
         { name: "Notice Board", link: "/notice" },
         { name: "Student Access", link: "/online-libraries" },
         { name: "LBEF EduShield", link: "/lbef-edushield" },
+        { name: "LBEF Sanjeevani", link: "/lbef-sanjeevani" },
         { name: "Intel® Unnati AI Lab", link: "/intel-unnati-ai-lab" },
         { name: "Contact List", link: "/contact-info" },
         { name: "Fee Planner", link: "/fee-payment-planners" },
