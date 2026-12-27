@@ -1,6 +1,6 @@
 // TeamDetail.tsx
 import { motion } from "framer-motion";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, useParams, Link } from "react-router-dom";
 import {
   FaLinkedinIn,
   FaFacebookF,
@@ -14,10 +14,25 @@ import { fadeUp } from "../../comp/animation";
 import type { TeamMember } from "./model/team-model";
 import { APP_URL, IMAGE_URL } from "../../../constants";
 import Seo from "../../../context/seo";
+import useGetTeamsByDept from "./hook/useGetDepartment";
+import { FlyingButterfly } from "../../../components/FlyingButterfly";
 
 const TeamDetail = () => {
   const location = useLocation();
-  const member = location.state?.member as TeamMember | undefined;
+  const { id } = useParams();
+  const { data, isLoading } = useGetTeamsByDept();
+  // The team list passes the member along; a direct link or refresh has only the id.
+  const member =
+    (location.state?.member as TeamMember | undefined) ??
+    Object.values(data?.data ?? {}).flat().find((m) => String(m.id) === id && m.status === "ENABLED");
+
+  if (!member && isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-gray-500 animate-pulse">Loading profile...</p>
+      </div>
+    );
+  }
 
   if (!member) {
     return (
@@ -26,7 +41,7 @@ const TeamDetail = () => {
           <h1 className="text-3xl font-bold text-gray-800 mb-4">
             Team Member Not Found
           </h1>
-          <Link to="/team" className="text-blue-600 hover:text-blue-800">
+          <Link to="/ourteam" className="text-blue-600 hover:text-blue-800">
             Go back to team
           </Link>
         </div>
@@ -83,6 +98,7 @@ const TeamDetail = () => {
                       alt="Decoration"
                       className="absolute left-0 bottom-0 w-full h-3"
                     />
+                    <FlyingButterfly />
                   </span>
                 </>
               );

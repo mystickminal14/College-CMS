@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:site": "npm run build && node scripts/snapshot-pages.mjs",
+    "snapshot": "node scripts/snapshot-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "start": "node server.mjs"
@@ -44,6 +46,7 @@
     "compression": "^1.8.1",
     "date-fns": "^4.1.0",
     "dompurify": "^3.4.13",
+    "exceljs": "^4.4.0",
     "express": "^5.2.1",
     "framer-motion": "^12.23.26",
     "lodash": "^4.17.21",
@@ -76,6 +79,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "playwright-core": "^1.66.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4"

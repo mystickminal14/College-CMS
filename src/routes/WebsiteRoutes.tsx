@@ -1,9 +1,6 @@
 import { lazy } from "react";
+import { Navigate } from "react-router-dom";
 import { WebsiteLayout } from "../website/WebLayout";
-import CourseDetailsByID from "../pages/courses/CourseDetailsById";
-import PreviewBlog from "../pages/blogs/PreviewBlog";
-import BlogsPAge from "../website/pages/blogs/BlogsPage";
-import VerificationPage from "../website/pages/verifications/Verifications";
 
 
 
@@ -11,6 +8,10 @@ import VerificationPage from "../website/pages/verifications/Verifications";
    Lazy Loaded Pages
 ======================= */
 
+const CourseDetailsByID = lazy(() => import("../pages/courses/CourseDetailsById"));
+const PreviewBlog = lazy(() => import("../pages/blogs/PreviewBlog"));
+const BlogsPAge = lazy(() => import("../website/pages/blogs/BlogsPage"));
+const VerificationPage = lazy(() => import("../website/pages/verifications/Verifications"));
 const HomePage = lazy(() => import("../website/pages/home/Home"));
 const AcademicHolidays = lazy(() => import("../website/pages/academic-holidays/AcademicHolidays"));
 const OurTeamWeb = lazy(() => import("../website/pages/our-team/OurTeam"));
@@ -38,6 +39,9 @@ const AboutUniversity = lazy(() => import("../website/pages/about-university/Abo
 const Infrastructure = lazy(() => import("../website/pages/infrastructure/Infrastructure"));
 const NewsPageWeb = lazy(() => import("../website/pages/news/News"));
 const ICTScholarship = lazy(() => import("../website/pages/admission/IctScholarship"));
+const LbefShield = lazy(() => import("../website/pages/lbef-shield/LbefShield"));
+const Sanjeevani = lazy(() => import("../website/pages/sanjeevani/Sanjeevani"));
+const IntelAiLab = lazy(() => import("../website/pages/intel-ai-lab/IntelAiLab"));
 const PaymentModes = lazy(() => import("../website/pages/payment-modes/PaymentModes"));
 const AlumniSpeaks = lazy(() => import("../website/pages/alumni-speaks/AlumniSpeaks"));
 const StudentAccess = lazy(() => import("../website/pages/StudentAccess/StudentAccess"));
@@ -226,6 +230,10 @@ export const websiteRoutes = [
         element: <MeritScholarship />,
       },
       { path: "ictregistration", element: <ICTRegistration /> },
+      { path: "lbef-edushield", element: <LbefShield /> },
+      { path: "lbef-shield", element: <Navigate to="/lbef-edushield" replace /> },
+      { path: "lbef-sanjeevani", element: <Sanjeevani /> },
+      { path: "intel-unnati-ai-lab", element: <IntelAiLab /> },
       { path: "vacancy", element: <VacancyWeb /> },
       { path: "vacancy/:id", element: <VacancyDetailWeb /> },
 

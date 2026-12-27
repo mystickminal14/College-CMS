@@ -71,7 +71,7 @@ const OurMessage = () => {
   return (
     <>
       <Seo
-        title="Message From Leadership | LBEF"
+        title="Message From Leadership | LBEF College"
         description="Read inspiring messages from leadership."
         url={`${APP_URL}/messages`}
       />

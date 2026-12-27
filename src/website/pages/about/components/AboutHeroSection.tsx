@@ -1,5 +1,6 @@
 import HeroImages from '../../../../assets/decoration/abouthero.webp'
 import butterfiles from '../../../../assets/butterfiles.webp'
+import { ButterflyTitle } from "../../../../components/FlyingButterfly";
 
 const ABoutHeroSection = () => {
   return (
@@ -31,7 +32,7 @@ const ABoutHeroSection = () => {
             </span>
             Effective  & Futuristic
           </span>
-          Education
+          <ButterflyTitle>Education</ButterflyTitle>
         </h1>
 
 

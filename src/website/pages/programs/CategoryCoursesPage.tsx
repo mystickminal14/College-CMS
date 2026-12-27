@@ -290,6 +290,7 @@ export default function CategoryCoursesPage() {
             {PAGE_TABS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
+                data-snapshot="tab"
                 onClick={() => setActiveTab(id)}
                 className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === id
                   ? "bg-blue-600 text-white shadow-sm"

@@ -8,6 +8,17 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { EnquiryProvider } from "./context/EnquiryContext.tsx";
 import { ErrorBoundary } from "react-error-boundary";
 import ErrorFallback from "./components/ErrorFallback.tsx";
+
+// After a new deploy, a tab still open on the old version asks for page files that are gone.
+// Reload once to pick up the new version; the time check stops a reload loop if that does not help.
+window.addEventListener("vite:preloadError", (event) => {
+  const last = Number(sessionStorage.getItem("chunk-reload") ?? 0);
+  if (Date.now() - last < 30_000) return;
+  sessionStorage.setItem("chunk-reload", String(Date.now()));
+  event.preventDefault();
+  window.location.reload();
+});
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

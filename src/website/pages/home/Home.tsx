@@ -20,6 +20,7 @@ import LbefSubFooter from "./components/LbefSubFooter";
 import IndustryPartnerSection from "./components/IndustryPartner";
 import BlogSECTION from "./components/BlogSection";
 import InfrastructureSection from "./components/InfrastructureSection";
+import AiLabSection from "./components/AiLabSection";
 export default function HomePage() {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -69,11 +70,14 @@ export default function HomePage() {
               className="relative z-20 bg-white"
             >
               <WhyChooseLBEF />
-              <motion.div
-                className="sticky top-0 z-10 bg-white"
-              >
+              {/* Not sticky: on short screens the next section would cover the
+                  button at the bottom of this one. */}
+              <div className="relative z-10 bg-white">
                 <InfrastructureSection />
-              </motion.div>
+              </div>
+              <div className="relative z-10">
+                <AiLabSection />
+              </div>
               <motion.div
                 className="sticky top-0 z-10 bg-white"
               >
@@ -130,6 +134,7 @@ export default function HomePage() {
           <VideoSection />
           <WhyChooseLBEF />
           <InfrastructureSection />
+          <AiLabSection />
           <IndustryPartnerSection />
           <JoinStudents />
           <Testimonial />

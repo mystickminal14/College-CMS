@@ -13,7 +13,7 @@ export default function AboutUniversity() {
  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
+    const check = () => setIsMobile(window.innerWidth < 1024);
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
@@ -27,7 +27,7 @@ export default function AboutUniversity() {
   return (
     <>
       <Seo
-        title="Asia Pacific University (APU) | LBEF Partner University"
+        title="Asia Pacific University (APU) | LBEF College Partner University"
         description="Explore Asia Pacific University of Technology & Innovation (APU), Malaysia – LBEF’s partner university known for innovation, technology, and global recognition."
         url={`${APP_URL}/about-university`}
 

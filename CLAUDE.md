@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm run dev       # Start dev server on port 5173 (exposed to local network)
 npm run build     # TypeScript check + Vite production build
+npm run build:site # Build + save page text for crawlers (use for deploys; needs Chrome)
 npm run lint      # ESLint
 npm run preview   # Preview production build locally
 ```

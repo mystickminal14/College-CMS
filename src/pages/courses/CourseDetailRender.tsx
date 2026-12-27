@@ -233,6 +233,7 @@ const CourseDetailRenderer = ({ blocks }: Props) => {
                 {/* HEADER BUTTON */}
                 <button
                   type="button"
+                  data-snapshot="open"
                   onClick={() => block.id && toggle(String(block.id))}
                   className="w-full text-left p-3 sm:p-4 rounded-lg sm:rounded-xl
                              bg-linear-to-r from-blue-50 to-indigo-50

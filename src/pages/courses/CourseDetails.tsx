@@ -175,6 +175,7 @@ const CourseDetailsInner = ({ course }: { course: Courses }) => {
                       return (
                         <motion.div
                           key={index}
+                          data-snapshot="tab"
                           variants={fadeItem}
                           initial="hidden"
                           whileInView="visible"

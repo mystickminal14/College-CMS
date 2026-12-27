@@ -5,6 +5,7 @@ import type { NewsModel } from "../../../pages/news/model/NewsModel";
 import useGetNews from "../../../pages/news/hooks/useGetAllNews";
 import Seo from "../../../context/seo";
 import HeroTitleWithGif from "../../../components/AnimatedTitleWithGif";
+import { parseDate } from "../../../utils/ParseDate";
 
 const PAGE_LIMIT = 15;
 
@@ -37,7 +38,7 @@ const NewsPageWeb = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Seo
-        title="LBEF News & Updates | Announcements and Events"
+        title="LBEF College News & Updates | Announcements and Events"
         description="Stay updated with the latest news, announcements, academic events, and institutional updates from LBEF College Nepal."
         url={`${APP_URL}/news`}
 
@@ -105,7 +106,7 @@ const NewsPageWeb = () => {
 
                       <div className="flex justify-between items-center text-xs text-gray-500">
                         <span>{item.source ?? "LBEF News"}</span>
-                        <span>{item.publishedOn}</span>
+                        <span>{item.publishedOn && parseDate(item.publishedOn)}</span>
                       </div>
                     </a>
                   </div>

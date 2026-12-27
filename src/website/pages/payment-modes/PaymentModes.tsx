@@ -5,6 +5,7 @@ import { AlertTriangle } from "lucide-react";
 import Seo from "../../../context/seo";
 import { APP_URL } from "../../../constants";
 import HeroTitleWithGif from "../../../components/AnimatedTitleWithGif";
+import nabilBankQr from "../../../assets/payment/nabil-bank-qr.svg";
 function FeeRefundCardMinimal() {
   return (
     <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6 mt-10">
@@ -37,6 +38,7 @@ const PaymentModes = () => {
   };
 
   const ITBankAccounts = [
+    { bank: "Nabil Bank, Maitidevi", account: "3601017500704", holder: "L.B.E.F. Vidyapeeth Pvt. Ltd.", qr: nabilBankQr },
     { bank: "Prabhu Bank Ltd., Babarmahal", account: "0010154212400017", holder: "LBEF Vidyapeeth Pvt. Ltd." },
     { bank: "NMB Bank, Babarmahal", account: "0010016840500011", holder: "LBEF Vidyapeeth" }
   ];
@@ -184,7 +186,7 @@ const ProgramCard = ({
   isMobile = false
 }: {
   type: string;
-  accounts: Array<{ bank: string; account: string; holder?: string }>;
+  accounts: Array<{ bank: string; account: string; holder?: string; qr?: string }>;
   onCopy: (text: string, index: number) => void;
   copiedIndex: number | null;
   mobileWallets?: Array<{ name: string; color: string; search: string }>;
@@ -283,8 +285,8 @@ const ProgramCard = ({
           <p className="text-gray-600 mb-4">Following are the accounts:</p>
           <div className="space-y-4">
             {accounts.map((account, index) => (
-              <div key={index} className={`bg-linear-to-r ${bgLinear} ${accountPadding} rounded-2xl border ${borderColor} ${hoverBorder} transition-colors`}>
-                <div className="mb-2">
+              <div key={index} className={`bg-linear-to-r ${bgLinear} ${accountPadding} rounded-2xl border ${borderColor} ${hoverBorder} transition-colors ${account.qr ? "flex flex-col md:flex-row md:items-center gap-4" : ""}`}>
+                <div className="mb-2 flex-1 min-w-0">
                   <p className="font-semibold text-gray-800 flex items-center gap-2">
                     <svg className={`w-4 h-4 text-${color}-500`} fill="currentColor" viewBox="0 0 20 20">
                       <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z" />
@@ -347,6 +349,17 @@ const ProgramCard = ({
                     </div>
                   )}
                 </div>
+                {account.qr && (
+                  <div className="flex flex-col items-center shrink-0">
+                    <img
+                      src={account.qr}
+                      alt={`${account.bank} payment QR code`}
+                      className="w-40 h-40 bg-white p-2 rounded-xl border"
+                      loading="lazy"
+                    />
+                    <p className="mt-2 text-xs text-gray-600">Scan with your banking app to pay</p>
+                  </div>
+                )}
               </div>
             ))}
           </div>
