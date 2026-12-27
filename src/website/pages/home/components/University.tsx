@@ -92,7 +92,7 @@ export function University() {
               rel="noopener noreferrer"
               className="underline text-[#474AFF] hover:opacity-75 transition-opacity duration-200"
             >
-              over 400 prestigious awards at local and international levels.
+              over 500 prestigious awards at local and international levels.
             </a>
           </p>
         </motion.div>

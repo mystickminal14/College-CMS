@@ -1,21 +1,22 @@
 import { motion } from 'framer-motion';
 import { fadeUp, staggerContainer } from '../../../comp/animation';
-import graduations from '../../../../assets/apu-about.webp';
+import campus from '../../../../assets/apu-centre-point.webp';
 import ring from '../../../../assets/ring.webp';
 import decoration from '../../../../assets/decoration.webp';
 
 const stats = [
-  { value: '10,000+', label: 'Students Enrolled' },
+  { value: '18,000+', label: 'On-Campus Students' },
   { value: '130+', label: 'Nationalities' },
-  { value: '400+', label: 'Global Awards' },
-  { value: 'QS 5★', label: 'Star Rated University' },
+  { value: '500+', label: 'Global Awards' },
+  { value: 'QS 5★+', label: 'Rated University' },
+  { value: 'Top 2%', label: 'Universities Globally' },
 ];
 
 export default function AboutUsSection() {
   return (
     <section
       id="about"
-      className="h-screen bg-white flex items-center overflow-hidden"
+      className="min-h-screen md:h-screen py-10 md:py-0 bg-white flex items-center overflow-hidden"
     >
       <motion.div
         className="max-w-7xl mx-auto px-6 w-full"
@@ -85,8 +86,8 @@ export default function AboutUsSection() {
               whileHover={{ scale: 1.02 }}
             >
               <img
-                src={graduations}
-                alt="APU graduates during convocation"
+                src={campus}
+                alt="Students at the Centre Point atrium on the APU campus, surrounded by international flags"
                 className="w-full h-[55vh] object-cover"
               />
             </motion.div>
@@ -111,8 +112,8 @@ export default function AboutUsSection() {
             >
               APU is among Malaysia's most prestigious private universities,
               awarded <span className="font-semibold text-blue-600">Premier Digital Tech Institution</span> status
-              by MDEC. With students from over 130 countries, APU offers a
-              truly global campus experience backed by a QS 5-Star rating and
+              by MDEC. With over 18,000 on-campus students from 130+ nationalities, APU offers a
+              truly global campus experience backed by a QS 5-Star Plus rating and
               an exclusive dual degree partnership with De Montfort University
               (DMU), UK.
             </motion.p>
@@ -125,13 +126,13 @@ export default function AboutUsSection() {
             >
               Conveniently located just 16km from Kuala Lumpur's iconic Petronas
               Twin Towers, APU combines world-class facilities, industry-aligned
-              programmes, and over 400 international awards to deliver an
+              programmes, and over 500 global awards to deliver an
               education that is truly future-proof.
             </motion.p>
 
             {/* Stats row */}
             <motion.div
-              className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"
+              className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2"
               initial={{ y: 20, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.25 }}
@@ -139,7 +140,7 @@ export default function AboutUsSection() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-blue-50 rounded-xl px-3 py-3 text-center"
+                  className="bg-blue-50 rounded-xl px-2 py-3 text-center last:col-span-2 sm:last:col-span-1"
                 >
                   <p className="text-blue-600 font-bold text-lg leading-tight">{stat.value}</p>
                   <p className="text-gray-500 text-xs mt-1 leading-tight">{stat.label}</p>
