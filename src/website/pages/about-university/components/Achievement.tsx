@@ -11,8 +11,8 @@ import five from '../../../../assets/IndustryLogo/five.webp';
 const achievements = [
   {
     stat: 'Top 2%',
-    label: 'QS World University Rankings 2026',
-    sub: 'Ranked #597 globally — only Malaysian private university with this double distinction',
+    label: 'QS World University Rankings 2027',
+    sub: 'Ranked #528 in the world — APU’s highest-ever QS position',
   },
   {
     stat: '5★ Plus',
@@ -35,9 +35,9 @@ const achievements = [
     sub: 'Including 268 awards across programmes and events in 2025 alone',
   },
   {
-    stat: '#16',
+    stat: '#20',
     label: 'World for International Students',
-    sub: 'Ranked #10 globally for International Student Diversity — QS 2026',
+    sub: 'QS World University Rankings 2027',
   },
 ];
 

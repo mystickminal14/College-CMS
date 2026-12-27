@@ -65,7 +65,7 @@ export const RECOGNITION_CACHE_KEY = 'recognition';
 export const DOWNLOAD_CACHE_KEY = 'downloads';
 export const HOLIDAY_CACHE_KEY = 'holiday';
 export const GALLERY_CACHE_KEY = 'gallery';
-export const COURSE_CAT_DET_CACHE_KEY = 'gallery';
+export const COURSE_CAT_DET_CACHE_KEY = 'course-categories-with-courses';
 
 export const GALLERY_TYPE_CACHE_KEY = 'gallery_type';
 
@@ -80,7 +80,6 @@ export const JOURNAL_ISSUE_CACHE_KEY = 'j_isue';
 export const JOURNAL_DETIALS_CACHE_KEY = 'journal_details';
 export const EDITORIAL_CACHE_KEY = 'editorial';
 
-export const COURSE_NAME_CACHE_KEY = 'courses';
 export const TEAM_CACHE_KEY = 'team';
 export const CLUB_CACHE_KEY = 'club';
 export const CLUB_NAME_CACHE_KEY = 'club_name';

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { fadeUp, staggerContainer } from '../../../comp/animation';
-import campusInside from '../../../../assets/campus_inside.webp';
+import campus from '../../../../assets/apu-centre-point.webp';
 import ring from '../../../../assets/ring.webp';
 import decoration from '../../../../assets/decoration.webp';
 
@@ -16,7 +16,7 @@ export default function AboutUsSection() {
   return (
     <section
       id="about"
-      className="min-h-screen py-12 lg:h-screen lg:py-0 bg-white flex items-center overflow-hidden"
+      className="min-h-screen md:h-screen py-10 md:py-0 bg-white flex items-center overflow-hidden"
     >
       <motion.div
         className="max-w-7xl mx-auto px-6 w-full"
@@ -86,8 +86,8 @@ export default function AboutUsSection() {
               whileHover={{ scale: 1.02 }}
             >
               <img
-                src={campusInside}
-                alt="Students at Centre Point, the flag-lined atrium of the APU campus"
+                src={campus}
+                alt="Students at the Centre Point atrium on the APU campus, surrounded by international flags"
                 className="w-full h-[55vh] object-cover"
               />
             </motion.div>
@@ -112,7 +112,7 @@ export default function AboutUsSection() {
             >
               APU is among Malaysia's most prestigious private universities,
               awarded <span className="font-semibold text-blue-600">Premier Digital Tech Institution</span> status
-              by MDEC. With students from over 130 countries, APU offers a
+              by MDEC. With over 18,000 on-campus students from 130+ nationalities, APU offers a
               truly global campus experience backed by a QS 5-Star Plus rating and
               an exclusive dual degree partnership with De Montfort University
               (DMU), UK.
@@ -126,13 +126,13 @@ export default function AboutUsSection() {
             >
               Conveniently located just 16km from Kuala Lumpur's iconic Petronas
               Twin Towers, APU combines world-class facilities, industry-aligned
-              programmes, and over 500 international awards to deliver an
+              programmes, and over 500 global awards to deliver an
               education that is truly future-proof.
             </motion.p>
 
             {/* Stats row */}
             <motion.div
-              className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2"
+              className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2"
               initial={{ y: 20, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.25 }}
