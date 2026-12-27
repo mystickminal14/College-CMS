@@ -9,6 +9,8 @@ import type { Courses } from '../../../pages/courses/model/CourseModel';
 
 import {  staggerContainer } from '../../comp/animation';
 import Seo from '../../../context/seo';
+import JsonLd from '../../seo/JsonLd';
+import { coursesListSchema } from '../../seo/schemas';
 import { APP_URL } from '../../../constants';
 import useGetCourseCategoryNameAll from '../../../pages/course-category/hooks/useGetCatName';
 import { useState } from 'react';
@@ -86,8 +88,9 @@ const CourseProgram = () => {
         title="IT & Management Courses in Nepal | LBEF College"
         description="Explore world-class IT and management courses at LBEF College Nepal. Undergraduate programs designed for global careers with experienced faculty."
 
-        url={`${APP_URL}/programs`}
+        url={`${APP_URL}/courses`}
       />
+      <JsonLd data={coursesListSchema} />
 
       <div className="min-h-screen bg-gray-50">
         <HeroTitleWithGif

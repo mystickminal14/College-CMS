@@ -63,7 +63,7 @@ const ScholarshipSection = () => {
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">S.N.</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Name of Scholarships</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Scheme</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Toal Course Fee</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Total Course Fee</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Amount</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Fee to be paid</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No of Scholarship</th>
@@ -127,7 +127,7 @@ const ScholarshipSection = () => {
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">S.N.</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Name of Scholarships</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Scheme</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Toal Course Fee</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Total Course Fee</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Amount</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Fee to be paid</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No of Scholarship</th>
@@ -182,7 +182,7 @@ const ScholarshipSection = () => {
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">S.N.</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Name of Scholarships</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Scheme</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Toal Course Fee</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Total Course Fee</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Amount</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Fee to be paid</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No of Scholarship</th>
@@ -194,11 +194,11 @@ const ScholarshipSection = () => {
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">1</td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">Shakti</td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">50%</td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">6,65,000</td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,32,500</td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,32,500</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">6,60,000</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,30,000</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,30,000</td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">5</td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,62,500</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,50,000</td>
 
                     </tr>
 
@@ -211,7 +211,7 @@ const ScholarshipSection = () => {
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,62,500</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,50,000</td>
                     </tr>
                   </tbody>
                 </table>
@@ -228,7 +228,7 @@ const ScholarshipSection = () => {
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">S.N.</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Name of Scholarships</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Scheme</th>
-                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Toal Course Fee</th>
+                      <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Total Course Fee</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Amount</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Fee to be paid</th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No of Scholarship</th>
@@ -240,12 +240,12 @@ const ScholarshipSection = () => {
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">1</td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">Shakti</td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">50%</td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">6,65,000</td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,32,500</td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,32,500</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">6,60,000</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,30,000</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,30,000</td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">5</td>
 
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,62,500</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,50,000</td>
                     </tr>
 
                     <tr>
@@ -257,7 +257,7 @@ const ScholarshipSection = () => {
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
                       <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
-                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,62,500</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,50,000</td>
                     </tr>
                   </tbody>
                 </table>

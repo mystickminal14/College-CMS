@@ -13,10 +13,14 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import NewCourse from "./components/NewCourse";
 import GalleryGrid from "./components/GalleryGrid";
 import Seo from "../../../context/seo";
+import JsonLd from "../../seo/JsonLd";
+import { homeSchema } from "../../seo/schemas";
 import ApeuSubFooter from "./components/ApeuSubFooter";
 import LbefSubFooter from "./components/LbefSubFooter";
 import IndustryPartnerSection from "./components/IndustryPartner";
 import BlogSECTION from "./components/BlogSection";
+import InfrastructureSection from "./components/InfrastructureSection";
+import AiLabSection from "./components/AiLabSection";
 export default function HomePage() {
   const [isMobile, setIsMobile] = useState(false);
 
@@ -37,6 +41,7 @@ export default function HomePage() {
         title="LBEF College Nepal | The First IT College of Nepal"
         description="LBEF is the first IT college of Nepal offering quality education in IT and management fields. Join LBEF to shape your future with industry-focused programs and experienced faculty."
       />
+      <JsonLd data={homeSchema} />
       {!isMobile ? (
         <div className="relative">
           <HeroSection />
@@ -65,6 +70,14 @@ export default function HomePage() {
               className="relative z-20 bg-white"
             >
               <WhyChooseLBEF />
+              {/* Not sticky: on short screens the next section would cover the
+                  button at the bottom of this one. */}
+              <div className="relative z-10 bg-white">
+                <InfrastructureSection />
+              </div>
+              <div className="relative z-10">
+                <AiLabSection />
+              </div>
               <motion.div
                 className="sticky top-0 z-10 bg-white"
               >
@@ -120,6 +133,8 @@ export default function HomePage() {
           <University />
           <VideoSection />
           <WhyChooseLBEF />
+          <InfrastructureSection />
+          <AiLabSection />
           <IndustryPartnerSection />
           <JoinStudents />
           <Testimonial />

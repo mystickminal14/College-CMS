@@ -6,7 +6,7 @@ import CourseNewHeader from "./components/CourseNewHeader";
 import { BlockType, type CourseDetailBlock } from "./model/CourseDetailModel";
 import { courseShiftName } from "./utils/courseTiming";
 import CourseTimingCards from "./components/CourseTimingCards";
-import { IMAGE_URL } from "../../constants";
+import { APP_URL, IMAGE_URL } from "../../constants";
 import {
   Clock,
   CalendarDays,
@@ -157,6 +157,7 @@ const CourseDetailsInner = ({ course }: { course: Courses }) => {
       <Seo
         title={`${course.prefix} ${course.title} in Nepal | LBEF College`}
         description={`Study ${course.prefix} ${course.title} at LBEF College Nepal.`}
+        url={`${APP_URL}/${course.slug}`}
       />
 
       <div className="min-h-screen bg-linear-to-b from-gray-50 to-white">
@@ -261,7 +262,7 @@ const CourseDetailsInner = ({ course }: { course: Courses }) => {
 
                 <motion.div className="p-4 space-y-4" variants={fadeItem}>
                   <h2 className="text-sm font-semibold text-gray-900">
-                    {course.prefix} in {course.title}
+                    {course.prefix} {course.title}
                   </h2>
 
                   <div className="space-y-3 text-left">

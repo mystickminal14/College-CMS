@@ -3,6 +3,7 @@ import { FaEnvelope, FaShieldAlt, FaUserTie } from "react-icons/fa";
 import Seo from "../../../context/seo";
 import { APP_URL } from "../../../constants";
 import HeroTitleWithGif from "../../../components/AnimatedTitleWithGif";
+import VerifyCertificate from "./VerifyCertificate";
 
 const verificationContacts = [
   {
@@ -25,26 +26,27 @@ const VerificationPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Seo
-        title="Verification Contacts | LBEF College Nepal"
-        description="Contact LBEF College for student and employee verification. Find official email addresses for verification requests."
+        title="Verify a Certificate & Verification Contacts | LBEF College Nepal"
+        description="Check that an LBEF event certificate is genuine, or find the official email addresses for student and employee verification."
         url={`${APP_URL}/verification`}
       />
 
       <HeroTitleWithGif
         title="Verification"
         highlightedText="Verification"
-        subtitle="Use the correct email address below for student enrollment verification or employee HR inquiries."
+        subtitle="Check an event certificate online, or email us for student enrollment and employee verification."
         badgeText="Verification"
       />
 
       <div className="container mx-auto flex flex-col px-4 md:px-20 pb-20">
 
+        <VerifyCertificate />
+
         {/* Section Header */}
         <div className="flex items-center justify-start mb-8">
           <div>
             <h2 className="text-3xl font-bold relative text-gray-900">
-              Verification{" "}
-            
+              Student and employee verification
             </h2>
             <p className="text-gray-600 mt-2">
               Send your verification requests to the appropriate email

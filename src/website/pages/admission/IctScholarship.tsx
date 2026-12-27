@@ -4,13 +4,25 @@ import subfooterone from '../../../assets/six_path.webp';
 import logo from '../../../assets/lbefhd.webp';
 import police from '../../../assets/police.webp';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { fadeUp } from '../../comp/animation';
-import useGetScholarship from '../../../pages/scholarship/hooks/useGet';
 import Seo from '../../../context/seo';
 import { APP_URL } from '../../../constants';
+import { FlyingButterfly } from "../../../components/FlyingButterfly";
+
+const SCHEDULE_YEAR = '2083';
+
+const SCHEDULE = [
+	{ label: 'Registration Opens', date: 'Saturday, December 5, 2026' },
+	{ label: 'Last date of form submission', date: 'Thursday, December 31, 2026' },
+	{ label: 'Scholarship exam', date: 'Tuesday, January 5, 2027' },
+	{ label: 'Exam Result to NPWA', date: 'Friday, January 8, 2027' },
+	{ label: 'Interview of Candidates by NPWA', date: 'Monday, January 11, 2027 – Friday, January 15, 2027' },
+	{ label: 'Final result by NPWA to LBEF College for Admission', date: 'Wednesday, January 20, 2027' },
+	{ label: 'Last Date of Admission', date: 'Sunday, January 31, 2027' },
+];
+
 const ICTScholarship = () => {
-	const { data, isLoading, } = useGetScholarship();
-	const schedule = data?.data;
 
 	return (
 		<>
@@ -37,25 +49,24 @@ const ICTScholarship = () => {
 									alt="Decoration"
 									className="absolute left-1/2 -translate-x-1/2 bottom-0 w-full h-3"
 								/>
+								<FlyingButterfly />
 							</span>
 							<br />
-							<span className="text-gray-900 mt-2">Awards {schedule?.scheduleYear ?? '2083'} </span>
+							<span className="text-gray-900 mt-2">Awards {SCHEDULE_YEAR} </span>
 						</h1>
 
 						<p className="text-sm md:text-xl text-gray-600 max-w-3xl mx-auto mb-5 leading-relaxed">
 							Empowering Nepal Police Families Through Education.
 						</p>
-						{/* <a
-							onClick={() => navigate('/ictregistration')}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="inline-flex items-center gap-1 bg-green-600 text-white text-xl font-medium px-4 py-2 rounded hover:bg-green-700 transition cursor-pointer"
+						<Link
+							to="/ictregistration"
+							className="inline-flex items-center gap-1 bg-green-600 text-white text-xl font-medium px-6 py-2 rounded hover:bg-green-700 transition"
 						>
-							Register Now
+							Apply Now
 							<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
 							</svg>
-						</a> */}
+						</Link>
 					</div>
 				</div>
 
@@ -120,7 +131,7 @@ const ICTScholarship = () => {
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">S.N.</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Name of Scholarships</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Scheme</th>
-												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Toal Course Fee</th>
+												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Total Course Fee</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Amount</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Fee to be paid</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No of Scholarship</th>
@@ -184,7 +195,7 @@ const ICTScholarship = () => {
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">S.N.</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Name of Scholarships</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Scheme</th>
-												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Toal Course Fee</th>
+												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Total Course Fee</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Amount</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Fee to be paid</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No of Scholarship</th>
@@ -239,7 +250,7 @@ const ICTScholarship = () => {
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">S.N.</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Name of Scholarships</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Scheme</th>
-												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Toal Course Fee</th>
+												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Total Course Fee</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Amount</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Fee to be paid</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No of Scholarship</th>
@@ -251,11 +262,11 @@ const ICTScholarship = () => {
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">1</td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">Shakti</td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">50%</td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">6,65,000</td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,32,500</td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,32,500</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">6,60,000</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,30,000</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,30,000</td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">5</td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,62,500</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,50,000</td>
 
 											</tr>
 
@@ -268,7 +279,7 @@ const ICTScholarship = () => {
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,62,500</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,50,000</td>
 											</tr>
 										</tbody>
 									</table>
@@ -285,7 +296,7 @@ const ICTScholarship = () => {
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">S.N.</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Name of Scholarships</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Scheme</th>
-												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Toal Course Fee</th>
+												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Total Course Fee</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Scholarship Amount</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Fee to be paid</th>
 												<th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">No of Scholarship</th>
@@ -297,12 +308,12 @@ const ICTScholarship = () => {
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">1</td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">Shakti</td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">50%</td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">6,65,000</td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,32,500</td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,32,500</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">6,60,000</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,30,000</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">3,30,000</td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">5</td>
 
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,62,500</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,50,000</td>
 											</tr>
 
 											<tr>
@@ -314,7 +325,7 @@ const ICTScholarship = () => {
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
 												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700"></td>
-												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,62,500</td>
+												<td className="px-4 py-3 whitespace-nowrap text-sm text-gray-700">16,50,000</td>
 											</tr>
 										</tbody>
 									</table>
@@ -565,11 +576,7 @@ const ICTScholarship = () => {
 
 						<span className="ml-2 relative inline-block">
 							<span className="text-blue-600 relative z-10">
-								{isLoading
-									? "Schedule"
-									: schedule?.scheduleYear
-										? `${schedule.scheduleYear} Schedule`
-										: "Schedule"}
+								{SCHEDULE_YEAR} Schedule
 								<img
 									src={decoration}
 									alt="Decoration"
@@ -585,88 +592,20 @@ const ICTScholarship = () => {
 						whileInView="visible"
 						className="overflow-hidden border border-gray-200 rounded-xl bg-white"
 					>
-						{isLoading ? (
-							<div className="p-6 text-center text-gray-600">
-								Loading scholarship schedule...
-							</div>
-						) : !schedule ? (
-							<div className="p-6 text-center text-gray-600">
-								Schedule not published yet
-							</div>
-						) : (
-							<table className="w-full border-collapse">
-								<tbody>
-									<tr className="bg-gray-200">
-										<td className="px-5 py-4 text-gray-800 font-medium">
-											Registration Opens
+						<table className="w-full border-collapse">
+							<tbody>
+								{SCHEDULE.map((row, i) => (
+									<tr key={i} className={i % 2 === 0 ? "bg-gray-100" : "bg-white"}>
+										<td className="px-5 py-4 text-gray-800 font-medium text-left">
+											{row.label}
 										</td>
-										<td className="px-5 py-4 text-gray-800">
-											{schedule.regisrationOpenDate}
+										<td className="px-5 py-4 text-gray-800 text-right sm:whitespace-nowrap">
+											{row.date}
 										</td>
 									</tr>
-
-									<tr className="bg-gray-50">
-										<td className="px-5 py-4 text-gray-800 font-medium">
-											Last date of form submission
-										</td>
-										<td className="px-5 py-4 text-gray-800">
-											{schedule.lastDate}
-										</td>
-									</tr>
-
-									<tr>
-										<td className="px-5 py-4 text-gray-800 font-medium">
-											Scholarship exam
-										</td>
-										<td className="px-5 py-4 text-gray-800">
-											{schedule.examDate}
-										</td>
-									</tr>
-									<tr>
-										<td className="px-5 py-4 text-gray-800 font-medium">
-											Exam Result to NPWA
-										</td>
-										<td className="px-5 py-4 text-gray-800">
-											{schedule.examDate}
-										</td>
-									</tr>
-									<tr>
-										<td className="px-5 py-4 text-gray-800 font-medium">
-											Interview of Candidates by NPWA
-										</td>
-										<td className="px-5 py-4 text-gray-800">
-											{schedule.examDate}
-										</td>
-									</tr>
-
-									<tr className="bg-gray-50">
-										<td className="px-5 py-4 text-gray-800 font-medium">
-											Interview of Candidates by NPWA
-										</td>
-										<td className="px-5 py-4 text-gray-800">
-											{schedule.canDate}
-										</td>
-									</tr>
-									<tr className="bg-gray-50">
-										<td className="px-5 py-4 text-gray-800 font-medium">
-											Final result by NPWA to LBEF College for Admission
-										</td>
-										<td className="px-5 py-4 text-gray-800">
-											{schedule.canDate}
-										</td>
-									</tr>
-
-									<tr>
-										<td className="px-5 py-4 text-gray-800 font-medium">
-											Last Date of Admission
-										</td>
-										<td className="px-5 py-4 text-gray-800">
-											{schedule.admissionDate}
-										</td>
-									</tr>
-								</tbody>
-							</table>
-						)}
+								))}
+							</tbody>
+						</table>
 					</motion.div>
 				</motion.div>
 

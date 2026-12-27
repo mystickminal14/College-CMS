@@ -1,9 +1,6 @@
 import { lazy } from "react";
+import { Navigate } from "react-router-dom";
 import { WebsiteLayout } from "../website/WebLayout";
-import CourseDetailsByID from "../pages/courses/CourseDetailsById";
-import PreviewBlog from "../pages/blogs/PreviewBlog";
-import BlogsPAge from "../website/pages/blogs/BlogsPage";
-import VerificationPage from "../website/pages/verifications/Verifications";
 
 
 
@@ -11,6 +8,10 @@ import VerificationPage from "../website/pages/verifications/Verifications";
    Lazy Loaded Pages
 ======================= */
 
+const CourseDetailsByID = lazy(() => import("../pages/courses/CourseDetailsById"));
+const PreviewBlog = lazy(() => import("../pages/blogs/PreviewBlog"));
+const BlogsPAge = lazy(() => import("../website/pages/blogs/BlogsPage"));
+const VerificationPage = lazy(() => import("../website/pages/verifications/Verifications"));
 const HomePage = lazy(() => import("../website/pages/home/Home"));
 const AcademicHolidays = lazy(() => import("../website/pages/academic-holidays/AcademicHolidays"));
 const OurTeamWeb = lazy(() => import("../website/pages/our-team/OurTeam"));
@@ -35,15 +36,21 @@ const GyandeepScholasrhip = lazy(() => import("../website/pages/admission/Gyande
 const MeritScholarship = lazy(() => import("../website/pages/admission/Merit"));
 const JournalPageWeb = lazy(() => import("../website/pages/journal/JournalPageWeb"));
 const AboutUniversity = lazy(() => import("../website/pages/about-university/AboutUniversity"));
+const Infrastructure = lazy(() => import("../website/pages/infrastructure/Infrastructure"));
 const NewsPageWeb = lazy(() => import("../website/pages/news/News"));
 const ICTScholarship = lazy(() => import("../website/pages/admission/IctScholarship"));
+const LbefShield = lazy(() => import("../website/pages/lbef-shield/LbefShield"));
+const Sanjeevani = lazy(() => import("../website/pages/sanjeevani/Sanjeevani"));
+const IntelAiLab = lazy(() => import("../website/pages/intel-ai-lab/IntelAiLab"));
 const PaymentModes = lazy(() => import("../website/pages/payment-modes/PaymentModes"));
 const AlumniSpeaks = lazy(() => import("../website/pages/alumni-speaks/AlumniSpeaks"));
 const StudentAccess = lazy(() => import("../website/pages/StudentAccess/StudentAccess"));
 const TeamDetail = lazy(() => import("../website/pages/our-team/OurTeamDetails"));
 const GalleryView = lazy(() => import("../website/pages/gallery/GalleryView"));
 const AlumniFormPage = lazy(() => import("../website/pages/alumni-form/pages/Index"));
-const AcademicClub = lazy(() => import("../website/pages/academic-club/AcademicClub"));
+const ClubsWeb = lazy(() => import("../website/pages/clubs/ClubsWeb"));
+const ClubDetailWeb = lazy(() => import("../website/pages/clubs/ClubDetailWeb"));
+const ClubMembersWeb = lazy(() => import("../website/pages/clubs/ClubMembersWeb"));
 const OurMessage = lazy(() => import("../website/pages/our-message/OurMessage"));
 const NotFoundPage = lazy(() => import("../components/NoRouteFound"));
 const Scholarship = lazy(() => import("../website/pages/scholarship/Scholarship"));
@@ -53,6 +60,8 @@ const VacancyDetailWeb = lazy(() => import("../website/pages/vacancy/VacancyDeta
 const CategoryCoursesPage = lazy(() => import("../website/pages/programs/CategoryCoursesPage"));
 const ThankYouPage = lazy(() => import("../website/pages/programs/ThankYouPage"));
 const ReferralPage = lazy(() => import("../website/pages/referral/ReferralPage"));
+const VisitorPassPage = lazy(() => import("../website/pages/visitor-pass/VisitorPassPage"));
+const VisitorKioskPage = lazy(() => import("../pages/visitor-book/kiosk/VisitorKioskPage"));
 /* =======================
    Placeholder Page
 ======================= */
@@ -99,6 +108,7 @@ export const websiteRoutes = [
       // },
       { path: "about", element: <AboutPage /> },
       { path: "about-university", element: <AboutUniversity /> },
+      { path: "infrastructure", element: <Infrastructure /> },
       { path: "recognitions", element: <RecognitionPageWeb /> },
       { path: "permission-letter", element: <PermissionPageWeb /> },
       { path: "achivements", element: <AchievementWeb /> },
@@ -126,7 +136,9 @@ export const websiteRoutes = [
       { path: "codeofconduct", element: <CodeOfConduct />, },
       { path: "fee-payment-planners", element: <FeePlannersWeb /> },
       { path: "academic-planners", element: <AcademicWebPlanner /> },
-      { path: "academic-club", element: <AcademicClub /> },
+      { path: "academic-club", element: <ClubsWeb /> },
+      { path: "academic-club/:slug", element: <ClubDetailWeb /> },
+      { path: "academic-club/:slug/members", element: <ClubMembersWeb /> },
       { path: "downloads", element: <StudentHandbook /> },
       { path: "payment-modes", element: <PaymentModes /> },
       { path: "alumni-speaks", element: <AlumniSpeaks /> },
@@ -135,8 +147,7 @@ export const websiteRoutes = [
       { path: "contact-info", element: <ContactListPage /> },
       { path: "notice", element: <NoticeWeb /> },
       { path: "admission-procedure", element: <AdmissionProcedure />, },
-      { path: "verification", element: <VerificationPage/>, },
-
+      { path: "verification", element: <VerificationPage />, },
 
       // {
       //   path: "students-life",
@@ -181,10 +192,10 @@ export const websiteRoutes = [
         children: [
           { path: "", element: <Gallery /> },
           { path: "photo-gallery", element: <Gallery /> },
-              {
-        path: "blogs",
-        element: <BlogsPAge/>,
-      },
+          {
+            path: "blogs",
+            element: <BlogsPAge />,
+          },
           {
             path: "photo-gallery/:name/:id",
             element: <GalleryView />,
@@ -219,32 +230,42 @@ export const websiteRoutes = [
         element: <MeritScholarship />,
       },
       { path: "ictregistration", element: <ICTRegistration /> },
+      { path: "lbef-edushield", element: <LbefShield /> },
+      { path: "lbef-shield", element: <Navigate to="/lbef-edushield" replace /> },
+      { path: "lbef-sanjeevani", element: <Sanjeevani /> },
+      { path: "intel-unnati-ai-lab", element: <IntelAiLab /> },
       { path: "vacancy", element: <VacancyWeb /> },
       { path: "vacancy/:id", element: <VacancyDetailWeb /> },
-  
+
       {
         path: "ugc",
         element: <PlaceholderPage pageName="UGC" />,
       },
-      {
-        path: "contact",
-        element: <PlaceholderPage pageName="Contact Us" />,
-      },
+      // {
+      //   path: "contact",
+      //   element: <PlaceholderPage pageName="Contact Us" />,
+      // },
       {
         path: "ourteam/:id",
         element: <TeamDetail />,
       },
+      // {
+      //   path: "enroll",
+      //   element: <PlaceholderPage pageName="Enroll Now" />,
+      // },
       {
-        path: "enroll",
-        element: <PlaceholderPage pageName="Enroll Now" />,
-      },
-       {
         path: "blogs/:slug",
-        element: <PreviewBlog/>,
+        element: <PreviewBlog />,
       },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
+  // Reception kiosk — deliberately outside WebsiteLayout so there is no navbar,
+  // footer or chatbot to wander off into on a shared tablet.
+  { path: "/visitor", element: <VisitorKioskPage /> },
+  // Scanned visitor pass preview — also outside WebsiteLayout, same reason:
+  // this is a standalone screen shown on a phone after scanning the QR code.
+  { path: "/visitor-pass/:qrToken", element: <VisitorPassPage /> },
   { path: "*", element: <NotFoundPage /> },
 
 ];

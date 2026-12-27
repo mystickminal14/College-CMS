@@ -126,3 +126,37 @@
 .float-gentle {
   animation: float-gentle 2s ease-in-out infinite;
 }
+/* ── Flying butterfly on page headings (components/FlyingButterfly.tsx) ─────────────
+   The blue morpho flies in from the left edge of the screen in a gentle wave, crosses the
+   heading and lands at the end of the title; there it slowly opens and closes its wings. */
+.bfh-flight { animation: bfh-fly 3s cubic-bezier(.33,.0,.25,1) both; will-change: transform; }
+@keyframes bfh-fly {
+  0%   { transform: translate(-95vw, 60px) rotate(18deg) scale(.8); opacity: 0; }
+  6%   { opacity: 1; }
+  28%  { transform: translate(-66vw, -36px) rotate(-12deg) scale(.9); }
+  52%  { transform: translate(-38vw, 42px) rotate(16deg) scale(1); }
+  76%  { transform: translate(-12vw, -28px) rotate(-8deg) scale(1.05); }
+  90%  { transform: translate(-2vw, 6px) rotate(6deg) scale(1.02); }
+  100% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
+}
+/* settled: tilted like a resting butterfly, swaying a little */
+.bfh-perch { transform: rotate(-4deg); animation: bfh-sway 5s ease-in-out 3s infinite; }
+@keyframes bfh-sway { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(-9deg) translateY(-2px); } }
+
+/* the image flaps by folding across the body: quick beats while flying (18 × .16s ≈ the 3s flight),
+   then a slow open-and-close at rest */
+.bfh-flap {
+  transform-origin: 54% 62%;
+  animation: bfh-flap .16s ease-in-out 0s 18 alternate, bfh-rest 3.6s ease-in-out 3s infinite;
+}
+@keyframes bfh-flap { from { transform: scaleX(1) skewY(0); } to { transform: scaleX(.35) skewY(-6deg); } }
+@keyframes bfh-rest { 0%, 55%, 100% { transform: scaleX(1); } 70% { transform: scaleX(.45) skewY(-4deg); } 85% { transform: scaleX(.9); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bfh-flight, .bfh-perch, .bfh-flap { animation: none !important; }
+}
+
+/* status lights on the AI lab rack drawing (website/pages/intel-ai-lab) */
+.rack-led { animation: rack-led 1.8s steps(2, jump-none) infinite; }
+@keyframes rack-led { 0% { opacity: 1; } 50% { opacity: .35; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rack-led { animation: none; } }

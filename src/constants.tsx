@@ -1,6 +1,26 @@
 
 export const PCPS_BASE_URL = import.meta.env.VITE_PCPS_BASE_URL ?? 'https://edusysapi.lbef.info';
 
+// Evolve Passport (evolveapi.lbef.info). The website only uses its public, no-sign-in routes:
+// GET /public/events/calendar (Evolve events on /events beside Edusys) and
+// GET /public/certificates/:code (certificate check on /verification).
+export const EVOLVE_API_URL: string = import.meta.env.VITE_EVOLVE_API_URL ?? 'https://evolveapi.lbef.info/api/v1';
+export const EVOLVE_CALENDAR_CACHE_KEY = 'evolve_calendar';
+export const EVOLVE_CERTIFICATE_CACHE_KEY = 'evolve_certificate';
+
+// The visitor register lives on the PHP edusys API, not the Node server the
+// rest of the CMS talks to. Its routes all hang off /api, and the photos it
+// stores are plain relative paths (uploads/visitor/<file>.jpg) served by the
+// same host — hence the two constants rather than one.
+export const VISITOR_BASE_URL = `https://edusysapi.lbef.info`;
+export const VISITOR_IMAGE_URL = 'https://edusysapi.lbef.info';
+
+// Ships in public/ and so lands beside index.html in the cPanel docroot, the
+// same way blog-seo.php does. Not a route on either API: sms.sociair.com sends
+// no CORS headers and the Sociair token is billable, so neither the call nor
+// the credential can live in the browser. See public/api/send-pass-sms.php.
+export const PASS_SMS_URL = '/api/send-pass-sms.php';
+
 export const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'https://lbef-server.lbef.org/api';
 export const IMAGE_URL = import.meta.env.VITE_IMAGE_URL ?? 'https://lbef-server.lbef.org';
 export const APP_URL = import.meta.env.VITE_APP_URL ?? 'https://www.lbef.org';
@@ -17,6 +37,8 @@ export const CLASS_TIMING_CACHE_KEY = 'class_timing';
 export const CLASS_TIMING_NAME_CACHE_KEY = 'class_timing_name';
 export const HERO_SECTION_CACHE_KEY = 'hero-image';
 export const BLOG_CACHE_KEY = "blogs";
+export const PAGE_SEO_CACHE_KEY = "page_seo";
+export const PAGE_SEO_LOOKUP_CACHE_KEY = "page_seo_lookup";
 export const USER_CACHE_KEY = 'users';
 export const ALUMNI_CACHE_KEY = 'alumni';
 export const ALUMNI_FORM_CACHE_KEY = 'alumniform';
@@ -60,6 +82,10 @@ export const EDITORIAL_CACHE_KEY = 'editorial';
 
 export const COURSE_NAME_CACHE_KEY = 'courses';
 export const TEAM_CACHE_KEY = 'team';
+export const CLUB_CACHE_KEY = 'club';
+export const CLUB_NAME_CACHE_KEY = 'club_name';
+export const CLUB_MEMBER_CACHE_KEY = 'club_member';
+export const PUBLIC_CLUB_CACHE_KEY = 'public_club';
 export const DEPT_TEAM_CACHE_KEY = 'team';
 export const NOTICE_CACHE_KEY = 'notice';
 export const NOTICE_TYPE_CACHE_KEY = 'notice_type';
@@ -69,6 +95,9 @@ export const VACANCY_CACHE_KEY = 'vacancy';
 export const APPLICANT_CACHE_KEY = 'applicant';
 export const COURSE_REGISTRATION_CACHE_KEY = 'course-registration';
 export const POPUP_CACHE_KEY = 'popup';
+export const VISITOR_CACHE_KEY = 'visitor';
+export const VISITOR_TODAY_CACHE_KEY = 'visitor_today';
+export const VISITOR_PASS_CACHE_KEY = 'visitor_pass';
 
 
 

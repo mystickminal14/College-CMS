@@ -11,6 +11,7 @@ import type { Connects } from "../../../pages/lbef-connect/model/Connects";
 import useGetConnects from "../../../pages/lbef-connect/hooks/useGetAll";
 import { fadeUp } from "../../comp/animation";
 import Seo from "../../../context/seo";
+import { FlyingButterfly } from "../../../components/FlyingButterfly";
 
 const PAGE_LIMIT = 10;
 
@@ -106,6 +107,7 @@ const LBEFConnectWeb = () => {
                 alt="Decoration"
                 className="absolute left-1/2 -translate-x-1/2 -bottom-1 w-full h-2 md:h-3"
               />
+              <FlyingButterfly />
             </span>
           </h1>
 

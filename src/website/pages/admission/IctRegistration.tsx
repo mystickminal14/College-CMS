@@ -5,6 +5,7 @@ import { fadeUp } from '../../comp/animation';
 import Seo from '../../../context/seo';
 import { APP_URL } from '../../../constants';
 import LbefSubFooter from '../home/components/LbefSubFooter';
+import { ButterflyTitle } from "../../../components/FlyingButterfly";
 
 const ICTRegistration = () => {
   const particularDate = new Date('2026-02-18');
@@ -17,7 +18,7 @@ const ICTRegistration = () => {
       <Seo
         title="National ICT Scholarship | LBEF College Nepal"
         description="Apply for the National ICT Scholarship at LBEF College Nepal. Rewarding meritorious students in Information Technology with tuition fee benefits."
-        url={`${APP_URL}/ict-scholarship`}
+        url={`${APP_URL}/ictregistration`}
       />
 
       <div className="min-h-screen bg-gray-50">
@@ -29,9 +30,9 @@ const ICTRegistration = () => {
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8">
-              <span className="text-gray-900">
+              <ButterflyTitle className="text-gray-900">
                 ICT Scholarship-{new Date().getFullYear()} Registration
-              </span>
+              </ButterflyTitle>
             </h1>
 
             <p className="text-sm md:text-xl text-gray-600 max-w-3xl mx-auto mb-5 leading-relaxed">

@@ -125,14 +125,14 @@ const AdmissionProcedure = () => {
       <Seo
         title="Admission Procedure at LBEF College | How to Apply in Nepal"
         description="Learn the step-by-step admission procedure at LBEF College Nepal. Find intake schedules, application process, required documents, scholarships, and FAQs."
-        url={`${APP_URL}/admission-procedure/`}
+        url={`${APP_URL}/admission-procedure`}
 
       />
 
       <div className="min-h-screen bg-gray-50">
         <HeroTitleWithGif
           title="Admission Procedure for New Applicant"
-          highlightedText="Procedure"
+          highlightedText={["Procedure", "Applicant"]}
           subtitle="A clear guide to the admission process, eligibility and timelines."
           badgeText="Prospective"
         />

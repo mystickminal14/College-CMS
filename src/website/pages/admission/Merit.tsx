@@ -4,6 +4,7 @@ import { Info, CheckCircle, AlertCircle, Clock, Award } from "lucide-react";
 import Seo from '../../../context/seo';
 import { APP_URL } from '../../../constants';
 import LbefSubFooter from '../home/components/LbefSubFooter';
+import { FlyingButterfly } from "../../../components/FlyingButterfly";
 
 const MeritScholarship = () => {
   const eligibilityCriteria = [
@@ -76,6 +77,7 @@ const MeritScholarship = () => {
                 alt="Decoration"
                 className="absolute left-1/2 -translate-x-1/2 bottom-0 w-full h-3"
               />
+              <FlyingButterfly />
             </span>
           </h1>
 

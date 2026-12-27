@@ -52,13 +52,13 @@ const BlogsPage = () => {
       <Seo
         title="Blogs & Insights | LBEF College Nepal"
         description="Explore the latest blogs, stories, and insights from LBEF College."
-        url={`${APP_URL}/blogs`}
+        url={`${APP_URL}/media/blogs`}
       />
 
       {/* HERO */}
       <HeroTitleWithGif
         title="Explore Our Stories, Ideas & Insights"
-        highlightedText="Stories, Ideas & Insights"
+        highlightedText={["Stories", "Insights"]}
         subtitle="Discover knowledge, inspiration, and updates from our team shaping the future of education."
         badgeText="LBEF Blog"
       />

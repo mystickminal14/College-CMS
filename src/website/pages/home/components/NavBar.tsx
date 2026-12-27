@@ -137,6 +137,7 @@ export function NavBar() {
       dropdown: [
         { name: "About LBEF", link: "/about" },
         { name: "About University", link: "/about-university" },
+        { name: "Infrastructure", link: "/infrastructure" },
         { name: "Recognitions", link: "/recognitions" },
         { name: "Permission Letter", link: "/permission-letter" },
         { name: "Achivements", link: "/achivements" },
@@ -174,17 +175,19 @@ export function NavBar() {
         { name: "Student Clubs", link: "/academic-club", },
         { name: "Academic Holidays", link: "/academic-holidays" },
         { name: "Academic Calendar", link: "/academic-planners" },
-        { name: "Event Calendar", link: "/events" },
+        { name: "Event Calendar", link: "/events/" },
         { name: "Downloads", link: "/downloads" },
         { name: "Notice Board", link: "/notice" },
         { name: "Student Access", link: "/online-libraries" },
+        { name: "LBEF EduShield", link: "/lbef-edushield" },
+        { name: "LBEF Sanjeevani", link: "/lbef-sanjeevani" },
+        { name: "Intel® Unnati AI Lab", link: "/intel-unnati-ai-lab" },
         { name: "Contact List", link: "/contact-info" },
         { name: "Fee Planner", link: "/fee-payment-planners" },
         { name: "Payment Modes", link: "/payment-modes" },
         { name: "Support Ticket", link: "https://support.lbef.info/" },
+        { name: "Verify Certificate", link: "/verification#certificate" },
         { name: "Verification", link: "/verification" },
-
-
         {
           name: "Alumni",
           dropdown: [
@@ -575,7 +578,12 @@ export function NavBar() {
                                       {sub.dropdown?.map((nested) => (
                                         <button
                                           key={nested.name}
-                                          onClick={nested.onClick}
+                                          onClick={() => {
+                                            if (nested.disabled) return;
+                                            if (nested.onClick) nested.onClick();
+                                            else if (nested.link) navigate(nested.link);
+                                            setMobileOpen(false);
+                                          }}
                                           disabled={nested.disabled}
                                           className={`flex items-start gap-2 py-2 pl-8 w-full text-left ${nested.disabled ? "opacity-50 cursor-not-allowed" : ""
                                             }`}

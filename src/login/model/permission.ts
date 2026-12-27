@@ -5,7 +5,9 @@ export type PermissionNameType =
   | "INTAKE" | "DOCUMENTS" | "ACADEMIC_PLANNER" | "FEE_PLANNER" | "DOWNLOADS"|"BLOGS"
   | "VACANCY"
   | "COURSE_REGISTRATION"
-  | "POPUP";
+  | "POPUP"
+  | "VISITOR"
+  | "CLUBS";
 
 export interface PermissionName {
   id: number;

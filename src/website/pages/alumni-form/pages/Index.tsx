@@ -3,6 +3,7 @@ import { EPrefix, EStudyMode, EStatus, type AlumniFormData } from '../models/alu
 import useCreateAlumni from '../hooks/useCreate';
 import Seo from '../../../../context/seo';
 import { APP_URL } from '../../../../constants';
+import { ButterflyTitle } from "../../../../components/FlyingButterfly";
 
 type FormErrors = Partial<Record<keyof AlumniFormData | 'submit', string>>;
 
@@ -149,7 +150,7 @@ const AlumniFormPage: React.FC = () => {
       <Seo
         title="Alumni Registration | LBEF College Nepal"
         description="Register as an alumnus of LBEF College Nepal. Share your academic journey, professional achievements, and stay connected with the LBEF alumni network."
-        url={`${APP_URL}/students-life/alumni-form`}
+        url={`${APP_URL}/alumni-information-form`}
       />
 
       <div className="min-h-screen bg-linear-to-br from-blue-50 to-gray-100 py-8 px-4">
@@ -157,7 +158,7 @@ const AlumniFormPage: React.FC = () => {
           {/* Header */}
           <div className="text-center mb-10">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3">
-              Alumni Registration Form
+              <ButterflyTitle>Alumni Registration Form</ButterflyTitle>
             </h1>
             <p className="text-gray-600">
               Please fill in your details to register as an alumnus. All fields marked with * are required.
