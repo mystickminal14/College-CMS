@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
+  ArrowRight,
   Briefcase,
   Car,
   Coffee,
@@ -8,16 +10,25 @@ import {
   LifeBuoy,
   MessageCircleHeart,
   Trophy,
+  type LucideIcon,
 } from "lucide-react";
 import { recreationActivities } from "../data";
 import SectionHeading from "./SectionHeading";
 
-const supportFacilities = [
+interface SupportFacility {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  link?: { to: string; label: string };
+}
+
+const supportFacilities: SupportFacility[] = [
   {
     icon: HeartPulse,
-    title: "Infirmary",
+    title: "Infirmary: LBEF Sanjeevani",
     description:
-      "First aid and a quiet bed for anyone who falls unwell during the day.",
+      "First aid and a quiet bed for anyone who falls unwell during the day, plus Wellness Wednesday for mental well-being.",
+    link: { to: "/lbef-sanjeevani", label: "Visit LBEF Sanjeevani" },
   },
   {
     icon: MessageCircleHeart,
@@ -72,7 +83,7 @@ const StudentLife = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, delay: (index % 3) * 0.07 }}
-              className="p-6 transition-all duration-300 bg-white shadow-sm group rounded-2xl ring-1 ring-gray-100 hover:-translate-y-1 hover:shadow-lg hover:ring-blue-100"
+              className="relative p-6 transition-all duration-300 bg-white shadow-sm group rounded-2xl ring-1 ring-gray-100 hover:-translate-y-1 hover:shadow-lg hover:ring-blue-100"
             >
               <span className="inline-flex items-center justify-center w-11 h-11 mb-4 text-blue-600 transition-colors rounded-xl bg-blue-50 group-hover:bg-blue-600 group-hover:text-white">
                 <Icon className="w-5 h-5" />
@@ -81,6 +92,15 @@ const StudentLife = () => {
               <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
                 {facility.description}
               </p>
+              {facility.link && (
+                <Link
+                  to={facility.link.to}
+                  className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-blue-600 after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-blue-600"
+                >
+                  {facility.link.label}
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              )}
             </motion.div>
           );
         })}

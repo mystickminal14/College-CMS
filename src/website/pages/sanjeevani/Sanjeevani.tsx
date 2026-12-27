@@ -1,6 +1,21 @@
+import { useEffect } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { Ambulance, Bandage, BedDouble, ChevronDown, Mail, MapPin, Phone, Stethoscope, Thermometer } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import {
+	Ambulance,
+	Bandage,
+	BedDouble,
+	ChevronDown,
+	HeartHandshake,
+	Mail,
+	MapPin,
+	MessagesSquare,
+	Phone,
+	Presentation,
+	Sprout,
+	Stethoscope,
+	Thermometer,
+} from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import frontlineLogo from '../../../assets/sanjeevani/frontline-hospital.webp';
 import infirmaryPhoto from '../../../assets/infrastructure/infirmary-01.webp';
 import bedsPhoto from '../../../assets/infrastructure/infirmary-02.webp';
@@ -46,6 +61,24 @@ const STEPS: [string, string][] = [
 	['Follow guidance', 'If you need more care, follow the advice and go to a suitable facility.'],
 ];
 
+const WELLNESS: { icon: LucideIcon; title: string; text: string }[] = [
+	{
+		icon: MessagesSquare,
+		title: 'One-to-one consultations',
+		text: 'A supportive, non-judgemental space to discuss personal concerns, emotional challenges and mental well-being.',
+	},
+	{
+		icon: Presentation,
+		title: 'Mental health seminars',
+		text: 'Doctor-led interactive sessions on stress management, anxiety, emotional resilience and self-care.',
+	},
+	{
+		icon: Sprout,
+		title: 'Wellness awareness',
+		text: 'Helping students develop healthy habits, maintain a balanced lifestyle and recognise when to seek professional support.',
+	},
+];
+
 const FAQS: [string, string][] = [
 	[
 		'What is LBEF Sanjeevani?',
@@ -79,7 +112,15 @@ const FOCUS = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset
 /* Page                                                               */
 /* ------------------------------------------------------------------ */
 
-const Sanjeevani = () => (
+const Sanjeevani = () => {
+	const { hash } = useLocation();
+
+	// The page loads after the browser has tried to jump to a #section link, so jump again here.
+	useEffect(() => {
+		if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+	}, [hash]);
+
+	return (
 	<>
 		<Seo
 			title="LBEF Sanjeevani – Healthcare on Campus | LBEF College Nepal"
@@ -237,9 +278,86 @@ const Sanjeevani = () => (
 					/>
 					<figcaption className="mt-3 flex items-start gap-2">
 						<MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#c1272d]" aria-hidden="true" />
-						Look for the Laliguras Building. The infirmary is on the ground floor.
+						<span>
+							Look for the Laliguras Building. The infirmary is on the ground floor.{' '}
+							<Link to="/infrastructure" className={`font-semibold text-[#0a3f91] underline underline-offset-4 ${FOCUS}`}>
+								Explore our campus infrastructure
+							</Link>
+						</span>
 					</figcaption>
 				</figure>
+			</section>
+
+			<section id="wellness-wednesday" className="scroll-mt-24 bg-[#f4f7fc] py-16 lg:py-24">
+				<div className={`${WRAP} grid gap-10 lg:grid-cols-2 lg:gap-16`}>
+					<div>
+						<h2 className={H2}>Wellness Wednesday</h2>
+						<p className="mt-3 text-xl font-semibold text-[#c1272d]">Because your mental health matters.</p>
+						<div className="mt-6 max-w-[60ch] space-y-4 text-lg leading-relaxed">
+							<p>
+								At LBEF, we believe that a healthy mind is just as important as a healthy body. Through LBEF
+								Sanjeevani, we go beyond everyday nursing and first aid services to support the emotional and mental
+								well-being of our students.
+							</p>
+							<p>
+								Our Wellness Wednesday initiative provides students with an opportunity to connect with a registered
+								medical practitioner, discuss their concerns and develop healthier ways to navigate academic and
+								personal challenges.
+							</p>
+							<p>
+								Through this initiative, we aim to break the stigma surrounding mental health and create a campus
+								culture where every student feels heard, valued and supported.
+							</p>
+						</div>
+					</div>
+					<div>
+						<h3 className="text-2xl font-bold text-[#0a3f91]">What we offer</h3>
+						<ul className="mt-2 divide-y divide-[#d3e0f2]">
+							{WELLNESS.map(({ icon: Icon, title, text }) => (
+								<li key={title} className="flex gap-5 py-6 last:pb-0">
+									<Icon className="mt-0.5 h-9 w-9 shrink-0 text-[#c1272d]" strokeWidth={1.75} aria-hidden="true" />
+									<div>
+										<h4 className="text-xl font-semibold text-slate-900">{title}</h4>
+										<p className="mt-1 text-lg leading-relaxed">{text}</p>
+									</div>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+				<div className={`${WRAP} mt-12 lg:mt-16`}>
+					<div className="border-t border-[#d3e0f2] pt-10">
+						<p className="text-[1.6rem] font-bold leading-[1.3] tracking-[-0.025em] text-[#0a3f91] text-balance md:text-[2rem]">
+							It's okay to ask for help. It's okay to take a pause. At LBEF, you are never alone.
+						</p>
+						<p className="mt-3 text-lg">Take care of yourself as you EVOLVE with LBEF.</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="menstrual-health" className={`${WRAP} scroll-mt-24 py-16 lg:py-24`}>
+				<div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+					<div>
+						<h2 className={H2}>Menstrual health and hygiene</h2>
+						<p className="mt-6 flex items-start gap-4 text-xl font-semibold leading-relaxed text-slate-900">
+							<HeartHandshake className="mt-0.5 h-9 w-9 shrink-0 text-[#c1272d]" strokeWidth={1.75} aria-hidden="true" />
+							Your comfort matters. Your health matters. You matter.
+						</p>
+					</div>
+					<div className="max-w-[60ch] space-y-4 text-lg leading-relaxed lg:pt-2">
+						<p>
+							At LBEF, we are committed to ensuring the comfort, dignity and well-being of our female students.{' '}
+							<strong className="text-slate-900">
+								Sanitary pads are readily available at LBEF Sanjeevani whenever needed
+							</strong>
+							, ensuring that menstrual health needs do not interrupt their academic activities or campus experience.
+						</p>
+						<p>
+							We encourage students to seek assistance from our nursing staff without hesitation, in a supportive and
+							respectful environment.
+						</p>
+					</div>
+				</div>
 			</section>
 
 			<section className="border-y border-[#d3e0f2]">
@@ -301,6 +419,7 @@ const Sanjeevani = () => (
 			</section>
 		</div>
 	</>
-);
+	);
+};
 
 export default Sanjeevani;
