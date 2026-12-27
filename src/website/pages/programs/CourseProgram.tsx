@@ -3,16 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { Monitor } from 'lucide-react';
 import image from "../../../assets/butterfiles.webp";
 
-import useGetAll from './hook/useGetCourses';
+import useGetCatWithDetails from '../../../pages/courses/hooks/useGetCourseWithCat';
 
-import type { Courses } from '../../../pages/courses/model/CourseModel';
+import type { Course } from '../../../pages/courses/model/CourseWithDetails';
 
 import {  staggerContainer } from '../../comp/animation';
 import Seo from '../../../context/seo';
 import JsonLd from '../../seo/JsonLd';
 import { coursesListSchema } from '../../seo/schemas';
 import { APP_URL } from '../../../constants';
-import useGetCourseCategoryNameAll from '../../../pages/course-category/hooks/useGetCatName';
 import { useState } from 'react';
 import HeroTitleWithGif from "../../../components/AnimatedTitleWithGif";
 
@@ -68,18 +67,17 @@ const EmptyCourses = () => (
 );
 
 const CourseProgram = () => {
-  const { data, isLoading } = useGetAll();
-  const courses: Courses[] = data?.data ?? [];
+  const { data, isLoading } = useGetCatWithDetails();
+  const categories = data?.data ?? [];
+  const courses = categories.flatMap((category) => category.courses);
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState<number | 'all'>('all');
-  const { data: typesDataAll } = useGetCourseCategoryNameAll();
-  const categories = typesDataAll?.data ?? [];
-  const handleView = (course: Courses) => {
+  const handleView = (course: Course) => {
     navigate(`/${course.slug}`);
   };
   const filteredCourses = activeCategory === 'all'
     ? courses
-    : courses.filter(course => course.categoryId === activeCategory);
+    : categories.find((category) => category.id === activeCategory)?.courses ?? [];
 
 
   return (
@@ -165,7 +163,7 @@ const CourseProgram = () => {
                       transition={{ delay: 0.1 * (index + 1) }}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      onClick={() => setActiveCategory(category.id ?? 0)}
+                      onClick={() => setActiveCategory(category.id)}
                       className={`
                 relative px-5 md:px-6 py-2.5 md:py-3 rounded-full text-sm font-medium 
                 transition-all duration-300 whitespace-nowrap
