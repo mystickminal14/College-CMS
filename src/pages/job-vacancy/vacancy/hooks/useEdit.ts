@@ -4,6 +4,7 @@ import { AppContext } from "../../../../context/ContextApp";
 import type { ApiErrorResponse, ApiResponse } from "../../../../services/apiTypes";
 import { VACANCY_CACHE_KEY } from "../../../../constants";
 import type { CreateVacancyPayload, JobVacancy } from "../model/VacancyModel";
+import { FILE_UPLOAD_TIMEOUT, toVacancyFormData } from "../utils/vacancyFormData";
 import APIClient from "../../../../services/apiClient";
 
 interface EditVacancyPayload extends CreateVacancyPayload {
@@ -19,7 +20,7 @@ const useEditVacancy = () => {
   return useMutation<ApiResponse<JobVacancy>, ApiErrorResponse, EditVacancyPayload>({
     mutationFn: ({ id, ...data }) => {
       const api = new APIClient<JobVacancy>(`/vacancy/${id}`);
-      return api.put(data);
+      return api.putFile(toVacancyFormData(data), undefined, { timeout: FILE_UPLOAD_TIMEOUT });
     },
     onSuccess: (res) => {
       showToast(res.message || "Vacancy updated successfully!", "success");

@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { X, Loader2, Briefcase, Upload, Image, ArrowRight, ArrowLeft, Check } from "lucide-react";
+import { X, Loader2, Briefcase, Upload, Image, ArrowRight, ArrowLeft, Check, FileText } from "lucide-react";
 import type { CreateVacancyPayload, JobVacancy } from "../model/VacancyModel";
 import type useCreateVacancy from "../hooks/useCreate";
 import type useEditVacancy from "../hooks/useEdit";
 import useChangeVacancyImage from "../hooks/useChangeImage";
+import { IMAGE_URL } from "../../../../constants";
 
 type CreateMutation = ReturnType<typeof useCreateVacancy>;
 type EditMutation = ReturnType<typeof useEditVacancy>;
@@ -29,6 +30,9 @@ const EMPTY_FORM: CreateVacancyPayload = {
   experienceRequired: "",
 };
 
+const DESCRIPTION_FILE_TYPES = /\.(pdf|docx?)$/i;
+const MAX_DESCRIPTION_FILE_SIZE = 10 * 1024 * 1024;
+
 const inputClass =
   "w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500";
 const labelClass = "block text-xs font-semibold text-gray-600 dark:text-gray-300 mb-1";
@@ -45,6 +49,9 @@ const VacancyFormModal: React.FC<Props> = ({
   const [savedVacancyId, setSavedVacancyId] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [descriptionFile, setDescriptionFile] = useState<File | null>(null);
+  const [removeDescriptionFile, setRemoveDescriptionFile] = useState(false);
+  const [descriptionFileError, setDescriptionFileError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const changeImageMutation = useChangeVacancyImage();
@@ -75,6 +82,9 @@ const VacancyFormModal: React.FC<Props> = ({
     } else {
       setForm(EMPTY_FORM);
     }
+    setDescriptionFile(null);
+    setRemoveDescriptionFile(false);
+    setDescriptionFileError("");
   }, [vacancyToEdit, isOpen]);
 
   if (!isOpen) return null;
@@ -96,11 +106,29 @@ const VacancyFormModal: React.FC<Props> = ({
     setImagePreview(URL.createObjectURL(file));
   };
 
+  const handleDescriptionFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // lets the same file be picked again
+    if (!file) return;
+    if (!DESCRIPTION_FILE_TYPES.test(file.name)) {
+      setDescriptionFileError("Please choose a PDF or Word file.");
+      return;
+    }
+    if (file.size > MAX_DESCRIPTION_FILE_SIZE) {
+      setDescriptionFileError("The file must be 10MB or smaller.");
+      return;
+    }
+    setDescriptionFileError("");
+    setDescriptionFile(file);
+  };
+
   const handleStep1Submit = (e: React.FormEvent) => {
     e.preventDefault();
     const payload: CreateVacancyPayload = {
       ...form,
       applicationEndDate: form.applicationEndDate || null,
+      descriptionFile,
+      removeDescriptionFile: removeDescriptionFile && !descriptionFile,
     };
 
     if (vacancyToEdit) {
@@ -136,6 +164,7 @@ const VacancyFormModal: React.FC<Props> = ({
   };
 
   const isEditing = !!vacancyToEdit;
+  const currentDescriptionFile = removeDescriptionFile ? null : vacancyToEdit?.descriptionFileUrl;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -252,8 +281,47 @@ const VacancyFormModal: React.FC<Props> = ({
               </div>
 
               <div>
-                <label className={labelClass}>Description</label>
+                <label className={labelClass}>Description (optional)</label>
                 <textarea name="description" value={form.description ?? ""} onChange={handleChange} rows={4} placeholder="Job description, responsibilities, requirements..." className={inputClass} />
+              </div>
+
+              <div>
+                <span className={labelClass}>Job Description File (optional)</span>
+                <label className="flex items-center gap-3 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg px-4 py-3 cursor-pointer hover:border-blue-400 focus-within:border-blue-500 transition-colors">
+                  <FileText className="w-5 h-5 text-blue-500 shrink-0" />
+                  <span className="min-w-0 text-sm text-gray-700 dark:text-gray-300 truncate">
+                    {descriptionFile
+                      ? descriptionFile.name
+                      : currentDescriptionFile
+                        ? "Choose a new file to replace the current one"
+                        : "Choose a PDF or Word file (max 10MB)"}
+                  </span>
+                  <input type="file" accept=".pdf,.doc,.docx" onChange={handleDescriptionFileChange} className="sr-only" />
+                </label>
+                {descriptionFileError && (
+                  <p role="alert" className="text-xs text-red-500 mt-1">{descriptionFileError}</p>
+                )}
+                {descriptionFile ? (
+                  <button type="button" onClick={() => setDescriptionFile(null)} className="text-xs text-red-500 hover:underline mt-1">
+                    Remove selected file
+                  </button>
+                ) : currentDescriptionFile ? (
+                  <div className="flex gap-4 mt-1 text-xs">
+                    <a href={IMAGE_URL + currentDescriptionFile} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                      View current file
+                    </a>
+                    <button type="button" onClick={() => setRemoveDescriptionFile(true)} className="text-red-500 hover:underline">
+                      Remove current file
+                    </button>
+                  </div>
+                ) : removeDescriptionFile && (
+                  <p className="text-xs text-gray-500 mt-1">
+                    The current file will be removed when you save.{" "}
+                    <button type="button" onClick={() => setRemoveDescriptionFile(false)} className="text-blue-600 hover:underline">
+                      Undo
+                    </button>
+                  </p>
+                )}
               </div>
             </div>
 

@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   Upload,
   Loader2,
+  FileText,
 } from "lucide-react";
 import Seo from "../../../context/seo";
 import HeroTitleWithGif from "../../../components/AnimatedTitleWithGif";
@@ -243,6 +244,18 @@ const VacancyDetailWeb = () => {
                   {vacancy.description}
                 </p>
               </div>
+            )}
+
+            {vacancy.descriptionFileUrl && (
+              <a
+                href={`${IMAGE_URL}${vacancy.descriptionFileUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 hover:underline font-semibold text-sm mt-5"
+              >
+                <FileText className="w-4 h-4" />
+                View job description
+              </a>
             )}
           </div>
 

@@ -4,6 +4,7 @@ import { AppContext } from "../../../../context/ContextApp";
 import type { ApiErrorResponse, ApiResponse } from "../../../../services/apiTypes";
 import { VACANCY_CACHE_KEY } from "../../../../constants";
 import type { CreateVacancyPayload, JobVacancy } from "../model/VacancyModel";
+import { FILE_UPLOAD_TIMEOUT, toVacancyFormData } from "../utils/vacancyFormData";
 import VacancyApi from "../services/VacancyService";
 
 const useCreateVacancy = () => {
@@ -13,7 +14,8 @@ const useCreateVacancy = () => {
   const { showToast } = appContext;
 
   return useMutation<ApiResponse<JobVacancy>, ApiErrorResponse, CreateVacancyPayload>({
-    mutationFn: (payload) => VacancyApi.post(payload),
+    mutationFn: (payload) =>
+      VacancyApi.postFile(toVacancyFormData(payload), undefined, { timeout: FILE_UPLOAD_TIMEOUT }),
     onSuccess: (res) => {
       showToast(res.message || "Vacancy created successfully!", "success");
       queryClient.invalidateQueries({ queryKey: [VACANCY_CACHE_KEY] });

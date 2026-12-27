@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Briefcase, X } from "lucide-react";
+import { Briefcase, FileText, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import Seo from "../../../context/seo";
 import HeroTitleWithGif from "../../../components/AnimatedTitleWithGif";
@@ -202,6 +202,18 @@ const VacancyWeb = () => {
                         </div>
                       )}
 
+                      {vacancy.descriptionFileUrl && (
+                        <a
+                          href={`${IMAGE_URL}${vacancy.descriptionFileUrl}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 hover:underline font-semibold text-xs mb-4"
+                        >
+                          <FileText className="w-4 h-4" />
+                          View job description
+                        </a>
+                      )}
+
                       {/* Details */}
                       <div className="flex-1 border-t border-gray-100 pt-3 space-y-2 text-sm mb-5">
                         <div className="flex justify-between items-start gap-2">
@@ -323,6 +335,18 @@ const VacancyWeb = () => {
                 <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line break-words">
                   {details.description}
                 </p>
+
+                {details.descriptionFileUrl && (
+                  <a
+                    href={`${IMAGE_URL}${details.descriptionFileUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 hover:underline font-semibold text-sm mt-4"
+                  >
+                    <FileText className="w-4 h-4" />
+                    View job description
+                  </a>
+                )}
 
                 {formatDeadline(details.applicationEndDate) && (
                   <p className="text-xs text-gray-400 mt-5">

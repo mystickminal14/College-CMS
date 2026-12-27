@@ -4,6 +4,7 @@ export interface JobVacancy {
   id: string;
   designation: string;
   description?: string | null;
+  descriptionFileUrl?: string | null;
   status: JobStatus;
   applicationStartDate: string;
   applicationEndDate?: string | null;
@@ -21,6 +22,8 @@ export interface JobVacancy {
 export interface CreateVacancyPayload {
   designation: string;
   description?: string;
+  descriptionFile?: File | null;
+  removeDescriptionFile?: boolean;
   status?: JobStatus;
   applicationStartDate: string;
   applicationEndDate?: string | null;

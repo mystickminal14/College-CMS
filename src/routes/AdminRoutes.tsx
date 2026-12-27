@@ -107,6 +107,7 @@ const LoginRoute = () => {
 
 // ------------------ ADMIN ROUTES ------------------
 export const adminRoutes: RouteObject[] = [
+  { path: "/admin", element: <Navigate to="/admin/auth" replace /> },
   { path: "/admin/auth", element: <LoginRoute /> },
   {
     path: "/app",
