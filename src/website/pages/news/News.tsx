@@ -38,7 +38,7 @@ const NewsPageWeb = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Seo
-        title="LBEF News & Updates | Announcements and Events"
+        title="LBEF College News & Updates | Announcements and Events"
         description="Stay updated with the latest news, announcements, academic events, and institutional updates from LBEF College Nepal."
         url={`${APP_URL}/news`}
 

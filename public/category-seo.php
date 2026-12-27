@@ -75,7 +75,7 @@ if ($category) {
     // Inject <title> + canonical + Open Graph + Twitter right before </head>.
     $inject = '<title>' . $e($title) . '</title>'
         . '<link rel="canonical" href="' . $e($url) . '" />'
-        . '<meta property="og:site_name" content="LBEF: The First IT College of Nepal" />'
+        . '<meta property="og:site_name" content="LBEF College" />'
         . '<meta property="og:type" content="website" />'
         . '<meta property="og:locale" content="en_US" />'
         . '<meta property="og:title" content="' . $e($title) . '" />'

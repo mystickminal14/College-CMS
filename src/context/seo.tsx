@@ -77,7 +77,7 @@ const Seo: React.FC<SeoProps> = ({
       <meta name="keywords" content="LBEF, IT College Nepal, Education, Institute" />
       <link rel="canonical" href={canonicalUrl} />
 
-      <meta property="og:site_name" content="LBEF: The First IT College of Nepal" />
+      <meta property="og:site_name" content="LBEF College" />
       <meta property="og:type" content="website" />
       <meta property="og:locale" content="en_US" />
       <meta property="og:title" content={finalTitle} />

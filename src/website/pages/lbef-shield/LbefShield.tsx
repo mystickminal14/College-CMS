@@ -719,6 +719,7 @@ const BenefitRow = ({ benefit, open, onToggle, dim }: { benefit: Benefit; open: 
 	<div id={`benefit-${benefit.no}`} className={`scroll-mt-28 border-b border-slate-200 transition-opacity ${dim ? 'opacity-35' : ''}`}>
 		<button
 			type="button"
+			data-snapshot="open"
 			onClick={onToggle}
 			aria-expanded={open}
 			className="grid w-full grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2aa7e8] md:grid-cols-[1fr_minmax(10rem,auto)_1.25rem]"
@@ -1100,7 +1101,7 @@ const LbefShield = () => {
 								))}
 							</ul>
 							{!allExclusions && (
-								<button type="button" onClick={() => setAllExclusions(true)} className="mt-5 text-sm font-semibold text-[#1f4e9c] hover:underline">
+								<button type="button" data-snapshot="open" onClick={() => setAllExclusions(true)} className="mt-5 text-sm font-semibold text-[#1f4e9c] hover:underline">
 									Show all {EXCLUSIONS.length} exclusions
 								</button>
 							)}
@@ -1144,6 +1145,7 @@ const LbefShield = () => {
 											key={d.title}
 											type="button"
 											role="tab"
+											data-snapshot="tab"
 											aria-selected={docTab === i}
 											onClick={() => setDocTab(i)}
 											className={`shrink-0 rounded-t-lg border-b-2 px-4 py-2.5 text-sm font-medium transition ${docTab === i
@@ -1215,7 +1217,7 @@ const LbefShield = () => {
 								))}
 							</dl>
 							{!allTerms && (
-								<button type="button" onClick={() => setAllTerms(true)} className="mt-6 text-sm font-semibold text-[#1f4e9c] hover:underline">
+								<button type="button" data-snapshot="open" onClick={() => setAllTerms(true)} className="mt-6 text-sm font-semibold text-[#1f4e9c] hover:underline">
 									Show all {TERMS.length} terms
 								</button>
 							)}

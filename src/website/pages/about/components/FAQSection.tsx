@@ -87,6 +87,7 @@ export default function FAQSection() {
                   return (
                     <div key={faq.id} className="rounded-lg overflow-hidden">
                       <button
+                        data-snapshot="open"
                         onClick={() => toggleFAQ(index)}
                         className={`w-full px-6 py-4 flex justify-between items-center text-left font-medium text-lg transition-all duration-200 ${
                           isOpen ? 'bg-[#474AFF] text-white' : ''

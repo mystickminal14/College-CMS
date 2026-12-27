@@ -360,7 +360,7 @@ const IntelAiLab = () => {
 							<Rack selected={unit} onSelect={setUnit} />
 							<div role="tablist" aria-label="Rack unit" className="mt-5 flex flex-wrap gap-2">
 								{UNITS.map((u) => (
-									<button key={u} type="button" role="tab" aria-selected={unit === u} onClick={() => setUnit(u)}
+									<button key={u} type="button" role="tab" data-snapshot="tab" aria-selected={unit === u} onClick={() => setUnit(u)}
 										className={`rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5ad1ff] ${unit === u ? 'bg-[#5ad1ff] text-[#0a1730]' : 'bg-white/10 text-white hover:bg-white/15'}`}>
 										{u}
 									</button>
