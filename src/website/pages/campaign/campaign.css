@@ -1,0 +1,60 @@
+/* Spring 2027 campaign pages. Colours come from --accent, --on-accent and --bright, set per programme. */
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../../../assets/campaign/space-grotesk.woff2") format("woff2");
+}
+.campaign-display, .campaign h1, .campaign h2 { font-family: "Space Grotesk", Inter, sans-serif; }
+
+.campaign-nav { background: rgba(8, 11, 24, 0.9); }
+/* Clear at the top of the page, solid after a short scroll. Older browsers keep it solid. */
+@supports (animation-timeline: scroll()) {
+  .campaign-nav { animation: campaign-nav linear both; animation-timeline: scroll(root); animation-range: 40px 180px; }
+}
+@keyframes campaign-nav { from { background: transparent; } to { background: rgba(8, 11, 24, 0.9); backdrop-filter: blur(16px); } }
+
+/* Year panels pile up while scrolling, only where a whole panel fits on screen. */
+@media (min-width: 1024px) and (min-height: 680px) {
+  .campaign-panel { position: sticky; top: calc(6rem + var(--i) * 1.25rem); }
+}
+
+/* The career line stops at the last route. */
+.campaign-last-route::before { content: ""; position: absolute; left: -4px; top: 6.6875rem; bottom: 0; width: 4px; background: var(--accent); }
+@media (min-width: 768px) { .campaign-last-route::before { top: 6.875rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.campaign) { scroll-behavior: smooth; }
+}
+
+.campaign-hero-ai { background: radial-gradient(70% 90% at 78% 30%, #5b7dff 0%, #315cff 45%, #1b38b8 100%); }
+.campaign-hero-cyber {
+  background:
+    linear-gradient(rgba(200, 255, 69, 0.07) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(200, 255, 69, 0.07) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(60% 80% at 80% 35%, #1c2a1a 0%, #080b18 75%);
+}
+.campaign-hero-data { background: radial-gradient(58% 80% at 78% 42%, #075a78 0%, #08294a 45%, #080b18 100%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .campaign-line { overflow: clip; overflow-clip-margin: 0.08em; }
+  .campaign-line > span { display: block; animation: campaign-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 90ms); }
+
+  .campaign-in { animation: campaign-message 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .campaign-out { animation: campaign-message 0.45s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+  .campaign details { interpolate-size: allow-keywords; }
+  .campaign details::details-content { height: 0; overflow: clip; transition: height 0.3s ease, content-visibility 0.3s allow-discrete; }
+  .campaign details[open]::details-content { height: auto; }
+
+  /* Scroll effects run in CSS, off the main thread. Browsers without view() simply show the finished state. */
+  @supports (animation-timeline: view()) {
+    .campaign-reveal { animation: campaign-reveal linear both; animation-timeline: view(); animation-range: entry 5% entry 60%; }
+    .campaign-line-draw { transform-origin: left; animation: campaign-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+    .campaign-drift { animation: campaign-drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes campaign-rise { from { transform: translateY(105%); } }
+@keyframes campaign-reveal { from { opacity: 0.15; transform: translateY(36px); } }
+@keyframes campaign-drift { from { transform: scale(1.12) translateY(3%); } to { transform: scale(1.12) translateY(-3%); } }
+@keyframes campaign-draw { from { transform: scaleX(0); } }
+@keyframes campaign-message { from { opacity: 0; transform: translateY(14px); } }

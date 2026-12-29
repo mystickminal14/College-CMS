@@ -37,12 +37,15 @@ async function getJson(url) {
   return (await res.json()).data;
 }
 
+// Ad landing pages that no menu links to. Without a snapshot page-seo.php answers 404 for them.
+const CAMPAIGN = ["/camp/bsc-cs-ai", "/camp/bsc-cs-cyber-security", "/camp/bsc-cs-data-analytics"];
+
 async function listPages() {
   const listed = new Set((await getJson(`${API}/page-seo/sitemap`)).map((entry) => toPath(entry.url)));
   const nav = await readFile("src/website/pages/home/components/NavBar.tsx", "utf8");
   const linked = [...nav.matchAll(/link: "(\/[^"]*)"/g)].map((match) => toPath(match[1]));
   // page-seo.php reads blog posts live, so new and edited ones need no rebuild.
-  const paths = [...new Set([...listed, ...linked])].filter((path) => !path.startsWith("/blogs/"));
+  const paths = [...new Set([...listed, ...linked, ...CAMPAIGN])].filter((path) => !path.startsWith("/blogs/"));
   return { listed, paths: only.length ? only : paths };
 }
 
@@ -251,6 +254,7 @@ async function snapshot(browser, path, assets, apiCache) {
         title: document.title,
         description: document.querySelector('meta[name="description"]')?.content ?? "",
         canonical: document.querySelector('link[rel="canonical"]')?.href ?? "",
+        image: document.querySelector('meta[property="og:image"]')?.content ?? "",
         schemas: [...document.querySelectorAll('script[type="application/ld+json"]')].map((el) => el.textContent),
         footer: footer ? window.__blocks(footer) : [],
       };
@@ -303,6 +307,7 @@ async function worker() {
       path,
       title: shot.title,
       description: shot.description,
+      image: shot.image,
       inApi: listed.has(path),
       schemas: shot.schemas,
       html: [...shot.blocks, ...shot.footer].join("\n"),

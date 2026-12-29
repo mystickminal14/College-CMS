@@ -58,6 +58,7 @@ const ICTRegistration = lazy(() => import("../website/pages/admission/IctRegistr
 const VacancyWeb = lazy(() => import("../website/pages/vacancy/VacancyWeb"));
 const VacancyDetailWeb = lazy(() => import("../website/pages/vacancy/VacancyDetailWeb"));
 const CategoryCoursesPage = lazy(() => import("../website/pages/programs/CategoryCoursesPage"));
+const CampaignPage = lazy(() => import("../website/pages/campaign/CampaignPage"));
 const ThankYouPage = lazy(() => import("../website/pages/programs/ThankYouPage"));
 const ReferralPage = lazy(() => import("../website/pages/referral/ReferralPage"));
 const VisitorPassPage = lazy(() => import("../website/pages/visitor-pass/VisitorPassPage"));
@@ -260,6 +261,11 @@ export const websiteRoutes = [
       { path: "*", element: <NotFoundPage /> },
     ],
   },
+  // Spring 2027 campaign pages for ads: outside WebsiteLayout so the enquiry is the
+  // main thing to click. Other /camp/:slug pages still use CategoryCoursesPage.
+  { path: "/camp/bsc-cs-ai", element: <CampaignPage key="ai" programme="ai" /> },
+  { path: "/camp/bsc-cs-cyber-security", element: <CampaignPage key="cyber" programme="cyber" /> },
+  { path: "/camp/bsc-cs-data-analytics", element: <CampaignPage key="data" programme="data" /> },
   // Reception kiosk — deliberately outside WebsiteLayout so there is no navbar,
   // footer or chatbot to wander off into on a shared tablet.
   { path: "/visitor", element: <VisitorKioskPage /> },

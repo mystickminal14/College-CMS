@@ -126,7 +126,7 @@ if (is_array($page) && (!$seo || (!$seo['found'] && !$page['inApi']))) {
         'found'       => true,
         'title'       => $page['title'],
         'description' => $page['description'],
-        'image'       => 'https://www.lbef.org/og-default.jpg',
+        'image'       => ($page['image'] ?? '') ?: 'https://www.lbef.org/og-default.jpg',
         'canonical'   => 'https://www.lbef.org' . $path,
         'ogType'      => 'website',
     ];
