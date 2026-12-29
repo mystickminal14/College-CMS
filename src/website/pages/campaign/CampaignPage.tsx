@@ -7,7 +7,6 @@ import Seo from "../../../context/seo";
 import { APP_URL } from "../../../constants";
 import JsonLd from "../../seo/JsonLd";
 import { getCourseSchema } from "../../seo/schemas";
-import apu from "../../../assets/campaign/apu.webp";
 import basketball from "../../../assets/campaign/basketball.webp";
 import basketballSmall from "../../../assets/campaign/basketball-480.webp";
 import cabinet from "../../../assets/campaign/network-cabinet.webp";
@@ -20,7 +19,7 @@ import family from "../../../assets/campaign/family.webp";
 import familySmall from "../../../assets/campaign/family-480.webp";
 import friends from "../../../assets/campaign/friends.webp";
 import friendsSmall from "../../../assets/campaign/friends-480.webp";
-import lbef from "../../../assets/campaign/lbef-colour.webp";
+import logo from "../../../assets/campaign/lbef-apu.webp";
 import labScreen from "../../../assets/campaign/ai-lab-screen.webp";
 import labScreenSmall from "../../../assets/campaign/ai-lab-screen-480.webp";
 import lunch from "../../../assets/campaign/lunch.webp";
@@ -249,10 +248,7 @@ const CampaignPage = ({ programme: key }: { programme: ProgrammeKey }) => {
               <div>
                 <h2 className={H2}>For parents</h2>
                 <p className="mt-5 max-w-[50ch] text-lg leading-relaxed text-[#3b4660]">LBEF has been teaching IT in Kathmandu since 1998. Here is what stands behind this degree.</p>
-                <div className="mt-9 flex items-center gap-8 sm:gap-12">
-                  <img src={lbef} alt="LBEF College, since 1998" width="360" height="165" loading="lazy" className="w-36 sm:w-44" />
-                  <img src={apu} alt="Asia Pacific University of Technology & Innovation" width="280" height="240" loading="lazy" className="w-24 sm:w-28" />
-                </div>
+                <img src={logo} alt="LBEF College, in academic collaboration with Asia Pacific University of Technology & Innovation" width="720" height="223" loading="lazy" className="mt-9 w-full max-w-sm" />
                 <button type="button" onClick={() => enquire("parents")} className={`${BUTTON} mt-10 bg-[#080B18] text-white hover:bg-[#1f2745]`}>Talk to an admission counsellor</button>
               </div>
               <figure>

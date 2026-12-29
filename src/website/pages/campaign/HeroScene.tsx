@@ -14,14 +14,15 @@ interface Stage {
   wave?: boolean;
   /** Signals start red and turn safe on the way: attacks being caught. */
   threats?: boolean;
-  /** Milliseconds before the next stage, if not HOLD. */
+  /** Milliseconds the finished shape stays, if not HOLD. */
   hold?: number;
   /** Says what the shape means. Drawn under the scene on wide screens. */
   caption?: string;
 }
 
 const MENU = 72; // height of the top bar in px
-const HOLD = 5200; // ms before moving to the next stage
+const HOLD = 4200; // ms a finished shape stays before the next one starts
+const STEP = 1000 / 60; // ms per movement step, so speed does not depend on the frame rate
 const THREAT = "#FF4D5E";
 const FONT = '700 170px "Space Grotesk", Inter, sans-serif';
 
@@ -125,7 +126,7 @@ const sheet = (count: number): Stage => {
 };
 
 /** Raw data: points with no order at all. */
-const noise = (count: number): Stage => ({ points: new Float32Array(count * 3).map(() => (Math.random() - 0.5) * 2.3), hold: 1700 });
+const noise = (count: number): Stage => ({ points: new Float32Array(count * 3).map(() => (Math.random() - 0.5) * 2.3), hold: 700 });
 
 const STAGES: Record<ProgrammeKey, ((count: number) => Stage)[]> = {
   ai: [
@@ -179,6 +180,9 @@ const HeroScene = ({ programme, colours, fromEnd = false }: Props) => {
     let shown = -1;
     let linkFade = 0;
     let stageTime = 0;
+    /** Time since the points arrived. The next stage waits for this, so no shape is cut short. */
+    let formedTime = 0;
+    let owed = 0;
 
     /** Puts a point on screen: [x, y, nearness]. */
     const project = (x: number, y: number, z: number, cy: number, sy: number, cp: number, sp: number) => {
@@ -278,23 +282,32 @@ const HeroScene = ({ programme, colours, fromEnd = false }: Props) => {
     };
 
     const tick = (stamp: number) => {
-      const dt = Math.min(stamp - (last || stamp), 60);
+      const dt = Math.min(stamp - (last || stamp), 250);
       time += dt;
       last = stamp;
       stageTime += dt;
-      if (shown < 0 || stageTime > (stages[shown].hold ?? HOLD)) {
+      if (shown < 0 || formedTime > (stages[shown].hold ?? HOLD)) {
         shown = shown < 0 ? (fromEnd ? stages.length - 1 : 0) : (shown + 1) % stages.length;
         stageTime = 0;
+        formedTime = 0;
         linkFade = 0;
       }
       const stage = stages[shown];
-      // Let the points arrive before the connections light up.
-      if (stageTime > 900) linkFade += (1 - linkFade) * 0.04;
-      view.yaw += (aim.x * 0.35 - view.yaw) * 0.05;
-      view.pitch += (aim.y * 0.2 - view.pitch) * 0.05;
-      for (let k = 0; k < count * 3; k++) {
-        speed[k] = (speed[k] + (target(stage, k) - now[k]) * 0.014) * 0.85;
-        now[k] += speed[k];
+      for (owed += dt; owed >= STEP; owed -= STEP) {
+        view.yaw += (aim.x * 0.35 - view.yaw) * 0.05;
+        view.pitch += (aim.y * 0.2 - view.pitch) * 0.05;
+        // Connections light up once the points have arrived.
+        if (formedTime > 0) linkFade += (1 - linkFade) * 0.04;
+        let away = 0;
+        for (let k = 0; k < count * 3; k++) {
+          const gap = target(stage, k) - now[k];
+          speed[k] = (speed[k] + gap * 0.014) * 0.85;
+          now[k] += speed[k];
+          away += Math.abs(gap);
+        }
+        away /= count * 3;
+        // A moving shape is never reached exactly, hence the time limit.
+        if (formedTime > 0 || away < 0.02 || stageTime > 2500) formedTime += STEP;
       }
       paint();
       frame = requestAnimationFrame(tick);
