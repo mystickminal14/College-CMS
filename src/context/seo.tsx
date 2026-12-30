@@ -47,6 +47,7 @@ interface SeoProps {
   description?: string;
   url?: string;
   image?: string;
+  keywords?: string;
 }
 
 const Seo: React.FC<SeoProps> = ({
@@ -54,6 +55,7 @@ const Seo: React.FC<SeoProps> = ({
   description = "Lord Buddha Education Foundation – The First IT College of Nepal",
   url,
   image = `${APP_URL}/og-default.jpg`,
+  keywords = "LBEF, IT College Nepal, Education, Institute",
 }) => {
   const saved = useSavedPageSeo();
   const finalTitle = saved?.title ?? title;
@@ -74,7 +76,7 @@ const Seo: React.FC<SeoProps> = ({
       <meta name="description" content={finalDescription} />
       <meta name="robots" content="index, follow" />
       <meta name="author" content="lbef.org" />
-      <meta name="keywords" content="LBEF, IT College Nepal, Education, Institute" />
+      <meta name="keywords" content={keywords} />
       <link rel="canonical" href={canonicalUrl} />
 
       <meta property="og:site_name" content="LBEF College" />

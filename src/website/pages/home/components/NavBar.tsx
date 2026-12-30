@@ -221,6 +221,7 @@ export function NavBar() {
         { name: "Photo Gallery", link: "/media/photo-gallery" },
         { name: "LBEF Connect", link: "/lbef-connect" },
         { name: "LBEF Journal", link: "/lrjstm/" },
+        { name: "NITI 2027 Conference", link: "/niti2027" },
         { name: "LBEF in the News", link: "/news" },
       ],
     },

@@ -40,6 +40,7 @@ const Infrastructure = lazy(() => import("../website/pages/infrastructure/Infras
 const NewsPageWeb = lazy(() => import("../website/pages/news/News"));
 const ICTScholarship = lazy(() => import("../website/pages/admission/IctScholarship"));
 const LbefShield = lazy(() => import("../website/pages/lbef-shield/LbefShield"));
+const Niti2027 = lazy(() => import("../website/pages/niti2027/Niti2027"));
 const Sanjeevani = lazy(() => import("../website/pages/sanjeevani/Sanjeevani"));
 const IntelAiLab = lazy(() => import("../website/pages/intel-ai-lab/IntelAiLab"));
 const PaymentModes = lazy(() => import("../website/pages/payment-modes/PaymentModes"));
@@ -234,6 +235,7 @@ export const websiteRoutes = [
       { path: "lbef-edushield", element: <LbefShield /> },
       { path: "lbef-shield", element: <Navigate to="/lbef-edushield" replace /> },
       { path: "lbef-sanjeevani", element: <Sanjeevani /> },
+      { path: "niti2027", element: <Niti2027 /> },
       { path: "intel-unnati-ai-lab", element: <IntelAiLab /> },
       { path: "vacancy", element: <VacancyWeb /> },
       { path: "vacancy/:id", element: <VacancyDetailWeb /> },

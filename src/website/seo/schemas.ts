@@ -283,3 +283,16 @@ export function getCourseSchema(slug: string | undefined) {
     },
   };
 }
+
+export const nitiSchema = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: "1st National Conference on Information Technology and Innovation 2027 (NITI 2027)",
+  description: "From Frameworks to Applications – Applied IT Research for Nepal's Digital Future",
+  startDate: "2027-03-14",
+  endDate: "2027-03-14",
+  url: `${SITE}/niti2027`,
+  image: `${SITE}/og/niti2027.jpg`,
+  location: { "@type": "Place", name: "LBEF College", address },
+  organizer: { "@type": "CollegeOrUniversity", "@id": ORG_ID, name: ORG_NAME, url: `${SITE}/` },
+};

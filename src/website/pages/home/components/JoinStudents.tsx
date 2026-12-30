@@ -119,13 +119,13 @@ export function JoinStudents() {
 
           <p className="text-white/90 text-lg max-w-3xl mx-auto lg:mx-0 mb-4 leading-relaxed">
             Become a part of our vibrant learning community and grow your skills
-            with expert-led courses. Access interactive lessons, connect with global learners, and build knowledge for academic and professional success.
+            at the first IT college of Nepal, in academic collaboration with Asia Pacific University (APU), Malaysia.
           </p>
 
           {/* Features */}
           <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start mb-6 max-w-4xl mx-auto lg:mx-0">
             {[
-              ["Flexible Learning Schedule", "Access to Expert Instructors"],
+              ["On-Campus Learning in Kathmandu", "Access to Expert Instructors"],
               ["Career-Focused Courses", "Competitive Environment"],
             ].map((column, i) => (
               <div key={i} className="space-y-4">

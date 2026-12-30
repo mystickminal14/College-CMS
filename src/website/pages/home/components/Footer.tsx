@@ -27,9 +27,8 @@ const Footer = () => {
             <img src={logo} alt="LBEF Logo" className="w-36 h-14" />
 
             <p className="text-[#4B5563] text-[11px] leading-relaxed">
-              <b>The First IT College of Nepal.</b> <br />
-              Empowering learners and educators worldwide through flexible,
-              expert-led online courses. Learn anytime, anywhere.
+              <b>Nepal’s First and Best IT College.</b> <br />
+              Rooted in Legacy. Driven by Innovation. Inspired by the Future.
             </p>
 
             <div className="space-y-1">
