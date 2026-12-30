@@ -10,7 +10,7 @@ import { APP_URL } from '../../../constants';
 import Seo from '../../../context/seo';
 import JsonLd from '../../seo/JsonLd';
 import { nitiSchema } from '../../seo/schemas';
-import { AUDIENCE, AWARDS, CONFERENCE_DAY, DATES, EMAIL, PHONE, SECTIONS, SHOWCASE, STAGES, TRACKS } from './data';
+import { AUDIENCE, AWARDS, CONFERENCE_DAY, CONTACT_PERSON, DATES, EMAIL, PHONE, SECTIONS, SHOWCASE, STAGES, TRACKS } from './data';
 import Ridge from './Ridge';
 
 /* ------------------------------------------------------------------ */
@@ -425,6 +425,15 @@ const Niti2027 = () => {
 								<a href="tel:+97714544356" className={`flex items-center gap-4 rounded-xl p-5 font-semibold text-[#0a3f91] ring-1 ring-slate-200 transition-colors hover:bg-[#f0f5fc] ${FOCUS}`}>
 									<Phone className="h-6 w-6 shrink-0 text-[#c1272d]" strokeWidth={1.75} aria-hidden="true" />
 									{PHONE}
+								</a>
+							</li>
+							<li>
+								<a href={`tel:+977${CONTACT_PERSON.phone}`} className={`flex items-center gap-4 rounded-xl p-5 font-semibold text-[#0a3f91] ring-1 ring-slate-200 transition-colors hover:bg-[#f0f5fc] ${FOCUS}`}>
+									<Phone className="h-6 w-6 shrink-0 text-[#c1272d]" strokeWidth={1.75} aria-hidden="true" />
+									<span>
+										<span className="block text-base font-medium text-slate-700">{CONTACT_PERSON.name}</span>
+										{CONTACT_PERSON.phone}
+									</span>
 								</a>
 							</li>
 						</ul>

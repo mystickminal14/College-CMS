@@ -5,6 +5,7 @@ import { FlaskConical, GraduationCap, Laptop, MonitorPlay, Presentation, Rocket,
 
 export const EMAIL = 'conference@lbef.edu.np';
 export const PHONE = '01-4544356';
+export const CONTACT_PERSON = { name: 'Dipesh Gurung', phone: '9840437384' };
 
 export const SECTIONS: [string, string][] = [
 	['about', 'About'],
