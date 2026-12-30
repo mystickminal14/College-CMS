@@ -1,12 +1,11 @@
 import { useEffect, useLayoutEffect, type ReactNode } from 'react';
 import { ArrowRight, Award, CalendarDays, Check, Mail, MapPin, Phone } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import apuLogo from '../../../assets/apu_logo.webp';
 import underline from '../../../assets/decoration.webp';
 import expoPhoto from '../../../assets/niti2027/fyp-expo-2026.webp';
 import expoPhotoSmall from '../../../assets/niti2027/fyp-expo-2026-480.webp';
 import nitiLogo from '../../../assets/niti2027/niti-logo.svg';
-import lbefLogo from '../../../assets/partners/lbef.webp';
+import organizerLogo from '../../../assets/niti2027/lbef-apu.webp';
 import { APP_URL } from '../../../constants';
 import Seo from '../../../context/seo';
 import JsonLd from '../../seo/JsonLd';
@@ -397,32 +396,19 @@ const Niti2027 = () => {
 				<section id="contact" className={`${WRAP} ${ANCHOR} grid gap-14 py-16 lg:grid-cols-[1.25fr_1fr] lg:gap-20 lg:py-24`}>
 					<div>
 						<Heading mark="institution">Organizing</Heading>
-						<div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
-							<div className="grid gap-5 py-7 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-8">
-								{/* the logo file has a wide white margin, so show its middle only */}
-								<img src={lbefLogo} alt="LBEF College" width={512} height={512} loading="lazy" className="h-20 w-36 object-cover" />
-								<div>
-									<p>Organized by</p>
-									<p className="mt-1 text-xl font-bold text-[#0B1220]">Research Department</p>
-									<p className="text-lg text-[#0B1220]">Lord Buddha Education Foundation (LBEF College)</p>
-									<p className="mt-1">Opposite Maitidevi Temple, Kathmandu, Nepal</p>
-								</div>
-							</div>
-							<div className="grid gap-5 py-7 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-8">
-								<img
-									src={apuLogo}
-									alt="Asia Pacific University of Technology & Innovation"
-									width={939}
-									height={957}
-									loading="lazy"
-									className="h-28 w-auto sm:justify-self-center"
-								/>
-								<div>
-									<p>In academic collaboration with</p>
-									<p className="mt-1 text-xl font-bold text-[#0B1220]">Asia Pacific University of Technology & Innovation (APU)</p>
-									<p className="mt-1">Malaysia</p>
-								</div>
-							</div>
+						<div className="mt-8 max-w-[40rem] rounded-2xl px-5 py-8 text-center ring-1 ring-slate-200 sm:px-8 sm:py-10">
+							<img
+								src={organizerLogo}
+								alt="LBEF College, the first IT college of Nepal, in academic collaboration with Asia Pacific University of Technology & Innovation (APU)"
+								width={1100}
+								height={382}
+								loading="lazy"
+								className="mx-auto h-auto w-full max-w-[30rem]"
+							/>
+							<p className="mt-8 text-lg text-[#0B1220]">Research Department</p>
+							<p className="mt-1 text-xl font-semibold leading-snug text-[#0B1220] text-balance">
+								Lord Buddha Education Foundation (The First IT College of Nepal)
+							</p>
 						</div>
 					</div>
 					<div>
