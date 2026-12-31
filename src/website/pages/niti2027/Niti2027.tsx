@@ -330,6 +330,15 @@ const Niti2027 = () => {
 						</a>
 					</div>
 
+					{/* Wording required by Microsoft CMT; keep it as plain text. */}
+					<p className="mt-6">
+						ACKNOWLEDGMENT
+						<br />
+						The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was
+						provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as
+						for software development and support.
+					</p>
+
 					<div className="mt-14">
 						<h3 className="text-2xl font-bold tracking-[-0.015em] text-[#0B1220]">Integrity policy</h3>
 						<dl className="mt-6 grid gap-6 md:grid-cols-2 md:gap-8">
