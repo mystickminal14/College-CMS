@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { fadeUp } from '../../comp/animation';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import decoration from "../../../assets/decoration.webp";
 import useGetJournalsGroupedByYear from '../../../pages/journal/hooks/details/useGetJournalGroupedByYear';
 
@@ -61,7 +61,6 @@ const SkeletonCard = () => (
 const JournalHomeContent = () => {
   const { data, isLoading } = useGetJournalsGroupedByYear();
   const journalsGrouped = data?.data ?? {};
-  const navigate = useNavigate();
 
   if (isLoading) {
     return (
@@ -161,6 +160,7 @@ const JournalHomeContent = () => {
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.08 }}
                     className="
+                      relative
                       w-full
                       sm:w-1/2
                       md:w-1/3
@@ -189,12 +189,13 @@ const JournalHomeContent = () => {
                       </div>
 
                       <div className="mt-6">
-                        <button
-                          onClick={() => navigate(`volume/view/${issue.id}`)}
-                          className="inline-flex items-center px-4 py-2 bg-blue-50 text-blue-600 rounded-lg font-medium hover:bg-blue-100 transition"
+                        {/* after:inset-0 stretches the link over the whole card */}
+                        <Link
+                          to={`volume/view/${issue.id}`}
+                          className="inline-flex items-center px-4 py-2 bg-blue-50 text-blue-600 rounded-lg font-medium group-hover:bg-blue-100 transition after:absolute after:inset-0 after:content-['']"
                         >
                           View Issue <span className="ml-2">→</span>
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   </motion.div>
