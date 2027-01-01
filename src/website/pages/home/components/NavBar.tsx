@@ -176,6 +176,7 @@ export function NavBar() {
         { name: "Academic Holidays", link: "/academic-holidays" },
         { name: "Academic Calendar", link: "/academic-planners" },
         { name: "Event Calendar", link: "/events/" },
+        { name: "LBEF Cup 2027", link: "/lbef-cup" },
         { name: "Downloads", link: "/downloads" },
         { name: "Notice Board", link: "/notice" },
         { name: "Student Access", link: "/online-libraries" },

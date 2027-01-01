@@ -1,0 +1,16 @@
+/* LBEF Cup: the ball arrives once and breaks the wicket. Everything rests in its final place without animation. */
+.cup-ball, .cup-ball-spin, .cup-stump, .cup-bail { transform-box: fill-box; }
+.cup-ball-spin { transform-origin: center; }
+.cup-stump { transform-origin: 50% 100%; }
+.cup-bail { transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cup-ball { animation: cup-arrive 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .cup-ball-spin { animation: cup-spin 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .cup-stump { animation: cup-upright 0.55s 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+  .cup-bail { animation: cup-seated 0.8s 0.5s cubic-bezier(0.15, 0.8, 0.3, 1) backwards; }
+}
+@keyframes cup-arrive { from { transform: translateX(95%); } }
+@keyframes cup-spin { from { transform: rotate(150deg); } }
+@keyframes cup-upright { from { transform: rotate(var(--upright)); } }
+@keyframes cup-seated { from { transform: translate(var(--seat)) rotate(var(--level)); } }

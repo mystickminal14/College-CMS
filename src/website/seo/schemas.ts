@@ -296,3 +296,22 @@ export const nitiSchema = {
   location: { "@type": "Place", name: "LBEF College", address },
   organizer: { "@type": "CollegeOrUniversity", "@id": ORG_ID, name: ORG_NAME, url: `${SITE}/` },
 };
+
+export const lbefCupSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsEvent",
+  name: "LBEF Cup 2027 – Inter-College +2 Level Cricsal Tournament",
+  description:
+    "Inter-college Cricsal tournament for Grade 11 and Grade 12 students, organised by LBEF Event Club. 24 colleges compete for NPR 100,000.",
+  sport: "Cricket",
+  startDate: "2027-01-25",
+  endDate: "2027-01-29",
+  url: `${SITE}/lbef-cup`,
+  image: `${SITE}/og/lbef-cup.jpg`,
+  location: {
+    "@type": "Place",
+    name: "Royal Sports Park",
+    address: { "@type": "PostalAddress", addressLocality: "Budhanilkantha, Kathmandu", addressCountry: "NP" },
+  },
+  organizer: { "@type": "CollegeOrUniversity", "@id": ORG_ID, name: ORG_NAME, url: `${SITE}/` },
+};
