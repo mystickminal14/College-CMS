@@ -1,0 +1,10 @@
+/* Evolve Scholarship: butterflies settle once as they scroll into view, and lift on hover. */
+@media (prefers-reduced-motion: no-preference) {
+  .evolve-butterfly { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1); }
+  .evolve-seat:hover .evolve-butterfly { transform: translateY(-6px) rotate(-7deg) scale(1.05); }
+
+  @supports (animation-timeline: view()) {
+    .evolve-seat { animation: evolve-settle linear backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  }
+}
+@keyframes evolve-settle { from { transform: translate(var(--from, 0px), 70px) rotate(16deg); } }

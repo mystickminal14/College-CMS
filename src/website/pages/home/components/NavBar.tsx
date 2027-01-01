@@ -208,6 +208,7 @@ export function NavBar() {
           name: "Scholarship",
 
           dropdown: [
+            { name: "Evolve Scholarship 2027", link: "/evolve-scholarship-2027" },
             { name: "ICT Scholarship", link: "/ict-scholarship" },
             { name: "Gyandeep Scholarship", link: "/gyandeep-scholarship" },
             { name: "Merit Scholarship", link: "/merit-scholarship" },
